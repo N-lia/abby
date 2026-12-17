@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/*
+ * Tailwind theme = token aliases only. Utilities like `bg-paper`, `text-ink`,
+ * `font-head`, `rounded-card`, `text-md`, `duration-base` all resolve to
+ * variables in styles/tokens.css, so a concept class swaps the whole look.
+ * Spacing utilities use Tailwind's 0.25rem step, identical to --space-* (4px base).
+ */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-surface: var(--surface);
+  --color-photo: var(--photo-ground);
+  --color-rule: var(--rule);
+  --color-field: var(--field-border);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-inverse-muted: var(--on-inverse-muted);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning-ink);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-head: var(--ff-display);
+  --font-body: var(--ff-body);
+  --font-num: var(--ff-mono);
+
+  --text-*: initial;
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-md: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-3xl: var(--fs-3xl);
+  --text-mega: var(--fs-mega);
+
+  --leading-tight: var(--lh-tight);
+  --leading-snug: var(--lh-snug);
+  --leading-body: var(--lh-body);
+
+  --radius-*: initial;
+  --radius-card: var(--radius-surface);
+  --radius-ctl: var(--radius-control);
+  --radius-act: var(--radius-action);
+
+  --shadow-*: initial;
+  --shadow-float: var(--elev-float);
+
+  --container-measure: var(--measure);
+  --container-page: var(--page-max);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--ff-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    line-height: var(--lh-snug);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-halo);
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0ms !important;
+      transition-duration: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page frame */
+  .frame {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  /* Numbers: prices, specs, codes — always tabular so columns line up */
+  .num {
+    font-family: var(--ff-mono);
+    font-variant-numeric: var(--num-variant);
+    letter-spacing: 0;
+  }
+
+  /* Links with the reference's heavy underline */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .link:hover { opacity: var(--hover-dim); }
+
+  .dim-hover { transition: opacity var(--dur-fast) var(--ease); }
+  .dim-hover:hover { opacity: var(--hover-dim); }
+
+  /* ── Buttons: default / hover / pressed / focus-visible / disabled / loading ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-action);
+    font-family: var(--ff-body);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .btn[aria-busy="true"] { cursor: progress; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+  .btn-secondary { background: var(--ink); color: var(--paper); }
+  .btn-secondary:hover:not(:disabled) { opacity: 0.85; }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+    padding-inline: var(--space-2);
+  }
+  .btn-quiet:hover:not(:disabled) { opacity: var(--hover-dim); }
+  .btn-block { width: 100%; }
+  .spinner {
+    width: 1em; height: 1em;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: spin 700ms linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(1turn); } }
+
+  /* ── Form fields: borders allowed here ── */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-3);
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--rule-width) solid var(--field-border);
+    border-radius: var(--radius-control);
+    font: inherit;
+  }
+  .field:hover { border-color: var(--ink); }
+  .field:focus-visible { border-color: var(--focus); }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+  .field:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ── Signature: the rating plate (it is a table, so it may have rules) ── */
+  .plate {
+    border: var(--rule-width) solid var(--rule);
+    border-radius: var(--radius-surface);
+    font-family: var(--ff-mono);
+    font-variant-numeric: var(--num-variant);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+  }
+  .plate caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    padding-bottom: var(--space-1);
+    color: var(--ink-muted);
+  }
+  .plate th, .plate td {
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+    vertical-align: baseline;
+  }
+  .plate th { font-weight: 400; color: var(--ink-muted); white-space: nowrap; }
+  .plate td { font-weight: 600; text-align: right; }
+  .plate tr + tr > * { border-top: var(--hairline) solid var(--rule); }
+
+  /* Plate, inverse version (metal label look) */
+  .plate-inverse {
+    background: var(--inverse);
+    color: var(--on-inverse);
+    border-color: var(--inverse);
+  }
+  .plate-inverse th, .plate-inverse caption { color: var(--on-inverse-muted); }
+  .plate-inverse tr + tr > * { border-top-color: color-mix(in srgb, var(--on-inverse) 22%, transparent); }
+
+  /* Concept C: plate as a riveted metal label (solid dots, no gradients) */
+  .plate-rivets .plate {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    border-radius: var(--radius-control);
+  }
+  .plate-rivets::before,
+  .plate-rivets::after {
+    content: "";
+    position: absolute;
+    top: var(--space-2);
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--on-inverse-muted);
+  }
+  .plate-rivets::before { left: var(--space-2); }
+  .plate-rivets::after { right: var(--space-2); }
+
+  /* Product photo frame: fixed aspect ratio = no layout shift */
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--photo-ground);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: var(--space-2);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-200%);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .skip-link:focus-visible { transform: none; }
+
+  .fade-in {
+    animation: fade-in var(--dur-slow) var(--ease) both;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}

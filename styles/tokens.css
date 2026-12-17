@@ -1,0 +1,193 @@
+/*
+ * ABBY design tokens.
+ *
+ * Source: Taste extraction of https://terms.world/products
+ * (design/system.json, extraction 68636a8b-d7ed-43ea-9b8b-78bcce9e5843).
+ *
+ * What we keep from the reference, mapped to roles below:
+ *   colors.baseline        Ink Black #000 / Paper White #FFF    -> --ink / --paper (concept A uses them as-is)
+ *   layout.grid.gutter     0.5em                                -> --grid-gap
+ *   elevation.borders      2px solid #000                       -> --rule (tables + form fields only)
+ *   elevation.shadows      0 0 2rem rgba(0,0,0,.2)              -> --elev-float (cart drawer only)
+ *   actions.radius         rounded-full pill CTAs               -> --radius-action
+ *   surfaces               flat, no gradients, square corners   -> --radius-surface: 0 (A)
+ *   typography.highlights  tabular-nums, 2.25px underline       -> --num-variant, --underline-thickness
+ *   interactions           0.35s ease-in-out drawer, 0.5s fade  -> tightened to 150–300ms per brief
+ *
+ * What we add, because the brief requires it and the reference has none:
+ *   one accent (main action + focus + active filter), a muted text tone that
+ *   passes AA, a photo ground for flat product shots, and state colours.
+ *
+ * Rule: components read ONLY these variables (directly or through the
+ * Tailwind theme in app/globals.css). No raw colours, sizes or durations
+ * anywhere else.
+ */
+
+:root {
+  /* ── Spacing (4px base; reference grid gap = 0.5em ≈ --space-2) ── */
+  --space-0: 0;
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --grid-gap: var(--space-2);
+  --page-gutter: clamp(var(--space-4), 4vw, var(--space-7));
+  --page-max: 90rem;
+  --measure: 38rem;
+  --tap: 2.75rem;      /* 44px minimum target */
+
+  /* ── Type scale (mobile-first, fluid; 1rem floor for body) ── */
+  --fs-xs: 0.8125rem;                                  /* 13 — legal / captions only */
+  --fs-sm: 0.9375rem;                                  /* 15 */
+  --fs-base: 1rem;                                     /* 16 */
+  --fs-md: clamp(1.0625rem, 0.95rem + 0.4vw, 1.2rem);  /* 17 → 19.2 (reference body 1.2rem) */
+  --fs-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.3rem + 3vw, 3.5rem);
+  --fs-3xl: clamp(2.5rem, 1.2rem + 6vw, 6rem);
+  --fs-mega: clamp(4.5rem, 1rem + 18vw, 18rem);        /* footer logotype (reference) */
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.55;
+  --ls-caps: 0.04em;
+  --num-variant: tabular-nums;
+  --underline-thickness: 2.25px;
+  --underline-offset: 0.18em;
+
+  /* ── Radii ── */
+  --radius-surface: 0;
+  --radius-control: 0;
+  --radius-action: 999px;
+
+  /* ── Lines (borders only for tables + form fields) ── */
+  --rule-width: 2px;
+  --hairline: 1px;
+
+  /* ── Elevation ── */
+  --elev-float: 0 0 2rem rgb(0 0 0 / 0.2);
+
+  /* ── Motion (brief: 150–300ms, opacity/transform only) ── */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 300ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --hover-dim: 0.6; /* reference dims links on hover (0.25 there; 0.6 keeps AA) */
+
+  /* ── Font roles (each concept assigns real families) ── */
+  --ff-display: system-ui, sans-serif;
+  --ff-body: system-ui, sans-serif;
+  --ff-mono: ui-monospace, monospace;
+  --display-weight: 700;
+  --display-stretch: 100%;
+  --display-case: none;
+
+  /* ── Colour roles (concept A defaults = reference monochrome + one accent) ── */
+  --paper: #ffffff;          /* page background (reference Paper White) */
+  --ink: #000000;            /* all text + rules (reference Ink Black) */
+  --ink-muted: #4d4d4d;      /* secondary text */
+  --surface: #f2f2f2;        /* quiet section background */
+  --photo-ground: #ebebeb;   /* flat product photo background */
+  --rule: var(--ink);        /* table + field borders */
+  --field-border: #767676;   /* inputs at rest (3:1 UI min) */
+  --accent: #ffd400;         /* signal yellow, main action only */
+  --on-accent: #000000;
+  --accent-ink: #000000;     /* accent used as text/lines where yellow would fail */
+  --focus: #000000;
+  --focus-halo: var(--accent);
+  --inverse: #000000;        /* plate / footer block */
+  --on-inverse: #ffffff;
+  --on-inverse-muted: #b3b3b3;
+  --success: #0a6b2f;
+  --danger: #b3261e;
+  --warning-ink: #7a4a00;
+  --selection-bg: var(--accent);
+  --selection-ink: #000000;
+}
+
+/* ── Concept A: Rating Plate — the reference, nearly verbatim ── */
+.concept-a {
+  --ff-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --ff-body: var(--font-atkinson), system-ui, sans-serif;
+  --ff-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --display-weight: 800;
+  --display-stretch: 112%;
+  --display-case: uppercase;
+}
+
+/* ── Concept B: Catalogue — cool ink, cobalt action, small radii ── */
+.concept-b {
+  --ff-display: var(--font-schibsted), "Helvetica Neue", sans-serif;
+  --ff-body: var(--font-source-sans), system-ui, sans-serif;
+  --ff-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --display-weight: 800;
+  --display-stretch: 100%;
+  --display-case: none;
+
+  --radius-surface: 0.375rem;
+  --radius-control: 0.375rem;
+  --radius-action: 0.375rem;
+
+  --paper: #ffffff;
+  --ink: #0f1a24;
+  --ink-muted: #4a5866;
+  --surface: #eef2f5;
+  --photo-ground: #e6ebef;
+  --rule: #c3ccd4;
+  --field-border: #6b7885;
+  --accent: #1747d6;
+  --on-accent: #ffffff;
+  --accent-ink: #1747d6;
+  --focus: #1747d6;
+  --focus-halo: #ffffff;
+  --inverse: #0f1a24;
+  --on-inverse: #ffffff;
+  --on-inverse-muted: #aab6c2;
+  --selection-bg: #1747d6;
+  --selection-ink: #ffffff;
+}
+
+/* ── Concept C: Showroom Floor — graphite plates, signal green ── */
+.concept-c {
+  --ff-display: var(--font-barlow-sc), "Arial Narrow", sans-serif;
+  --ff-body: var(--font-public-sans), system-ui, sans-serif;
+  --ff-mono: var(--font-redhat-mono), ui-monospace, monospace;
+  --display-weight: 700;
+  --display-stretch: 100%;
+  --display-case: none;
+
+  --radius-surface: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-action: 0.5rem;
+
+  --paper: #f5f6f6;
+  --ink: #17191b;
+  --ink-muted: #50565c;
+  --surface: #e9ebec;
+  --photo-ground: #ffffff;
+  --rule: #c9cdd0;
+  --field-border: #6d7378;
+  --accent: #0a7a3b;
+  --on-accent: #ffffff;
+  --accent-ink: #0a7a3b;
+  --focus: #0a7a3b;
+  --focus-halo: #ffffff;
+  --inverse: #23272a;
+  --on-inverse: #ffffff;
+  --on-inverse-muted: #b8bec3;
+  --selection-bg: #0a7a3b;
+  --selection-ink: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
