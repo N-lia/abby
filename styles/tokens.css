@@ -118,6 +118,9 @@
   --display-weight: 800;
   --display-stretch: 112%;
   --display-case: uppercase;
+  /* Verify round 1 (P1): reference is strictly #000/#FFF; hierarchy comes from
+     size, weight and case instead of a grey. */
+  --ink-muted: var(--ink);
 }
 
 /* ── Concept B: Catalogue — cool ink, cobalt action, small radii ── */

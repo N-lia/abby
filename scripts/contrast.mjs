@@ -26,8 +26,8 @@ const pairs = [
   ["selection-ink", "selection-bg", 4.5, "::selection"],
 ];
 const out = {};
-for (const [name, sel] of [["A Rating Plate", ":root"], ["B Catalogue", ".concept-b"], ["C Showroom Floor", ".concept-c"]]) {
-  const t = { ...root, ...(sel === ":root" ? {} : block(sel)) };
+for (const [name, sel] of [["A Rating Plate", ".concept-a"], ["B Catalogue", ".concept-b"], ["C Showroom Floor", ".concept-c"]]) {
+  const t = { ...root, ...block(sel) };
   for (const k in t) { let v = t[k]; while (v && v.startsWith("var(")) v = t[v.slice(6, -1)]; if (v) t[k] = v; else delete t[k]; }
   out[name] = pairs.map(([f, b, min, use]) => {
     const r = ratio(t[f], t[b]);
