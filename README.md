@@ -47,7 +47,26 @@ What was added for the brief: one accent colour per concept (used only for the m
 
 ## Taste verify
 
-Verify needs the concepts at a public URL (`candidate_url`); it can't reach localhost. Results will go here once a preview is deployed.
+Live preview: https://n-lia.github.io/abby/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`).
+Reference: https://terms.world/products. Mode: `fast` (10 credits; reports findings by priority, P1 most serious, with no numeric score). Raw reports are in `design/verify/`.
+
+| Round | Concept | Verdict | P1 | P2 | P3 |
+| - | - | - | - | - | - |
+| 1 | A. Rating Plate | off_brand | 3 | 2 | 0 |
+| 1 | B. Catalogue | off_brand | 2 | 3 | 1 |
+| 1 | C. Showroom Floor | off_brand | 2 | 4 | 0 |
+| 2 | A. Rating Plate (grey text → black) | off_brand | 2 | 2 | 0 |
+
+Round 1 → 2 fixed the only finding that didn't conflict with the brief: concept A's grey secondary text (#4D4D4D) is now black, as on the reference.
+The result has plateaued. Every remaining finding is a deliberate choice:
+
+- **Fonts are not NHG (Neue Haas Grotesk), P1.** NHG is a commercial typeface, and matching it exactly would make ABBY a copy of another brand. If the client wants to get closer, licensing Neue Haas Grotesk Display/Text is the route.
+- **Accent colour (#FFD400 / #1747D6 / #0A7A3B), P2.** The brief requires one accent for the main action and focus. The reference has none.
+- **Light-grey photo ground (#EBEBEB), P2.** It matches the grey backgrounds in the reference's product photography. Real product photos will replace it.
+- **Navy/graphite instead of pure black (B, C), P2.** This is what makes those concepts different from A.
+- **Body line-height 23px vs 19.8px (B), P3.** Kept looser for reading long spec tables on phones.
+
+Credits: 1 search + 1 extraction (20) + 4 fast verifies (40) = 61 of the trial's 100.
 
 ## Placeholders to fill
 
