@@ -49,9 +49,9 @@
 
   /* ── Type: one family, a steep Swiss scale ── */
   --fs-xs: 0.8125rem;                                   /* 13 legal only */
-  --fs-sm: 0.9375rem;                                   /* 15 */
-  --fs-base: 1rem;                                      /* 16 */
-  --fs-md: clamp(1.0625rem, 0.97rem + 0.35vw, 1.2rem);  /* reference body 1.2rem */
+  --fs-sm: 1rem;                                        /* 16 (verify round 1: 15px read as off-brand and small on phones) */
+  --fs-base: clamp(1.0625rem, 0.97rem + 0.35vw, 1.2rem); /* body = reference 1.2rem on desktop, 17px on phones */
+  --fs-md: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --fs-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
   --fs-xl: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
   --fs-2xl: clamp(2.125rem, 1.3rem + 3.4vw, 4rem);
