@@ -9,15 +9,15 @@ export const alt = "ABBY: household electronics, delivered with a warranty";
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#ffffff", color: "#000000", padding: 64, fontFamily: "sans-serif" }}>
-        <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -4, lineHeight: 0.95, maxWidth: 900 }}>
-          Fridges, TVs and ACs, delivered and guaranteed.
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#e2f0e7", color: "#12261c", padding: 72, fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 64, fontWeight: 800, color: "#0e5a3a" }}>
+          <span style={{ width: 44, height: 44, borderRadius: 999, background: "#ffc629", border: "7px solid #0e5a3a" }} />
+          abby
         </div>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 200, fontWeight: 700, letterSpacing: -12, lineHeight: 0.8 }}>
-            ABBY<span style={{ color: "#e60000" }}>.</span>
-          </div>
-          <div style={{ fontSize: 28 }}>Warranty and delivery cost shown before you pay</div>
+        <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -3, lineHeight: 1, maxWidth: 900 }}>Hi! What do you need today?</div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ fontSize: 30, color: "#3e5348" }}>Warranty and delivery cost shown before you pay</div>
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 700, background: "#0e5a3a", color: "#ffffff", borderRadius: 999, padding: "14px 30px" }}>Ask us on WhatsApp</div>
         </div>
       </div>
     ),

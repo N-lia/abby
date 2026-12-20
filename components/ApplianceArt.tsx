@@ -1,9 +1,8 @@
 import type { CategoryId } from "@/data/products";
 
 /**
- * Placeholder product art: neutral line drawings that hold the photo slot
- * (same 4:5 frame as the real photography will use) until the client supplies
- * product photos on a flat neutral background.
+ * Line drawings per category, used as icons and as placeholder product art
+ * until the client supplies real photos on a flat light background.
  */
 const paths: Record<CategoryId, React.ReactNode> = {
   fridges: (
@@ -79,6 +78,28 @@ const paths: Record<CategoryId, React.ReactNode> = {
   ),
 };
 
+/** Small line icon for category chips and cards (inherits text colour). */
+export function CategoryIcon({ category, className = "size-5" }: { category: CategoryId; className?: string }) {
+  return (
+    <svg
+      viewBox="0 6 100 112"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {paths[category]}
+    </svg>
+  );
+}
+
+/**
+ * Friendly placeholder illustration: the line drawing sits on a soft sunny
+ * circle. Holds the photo slot until real product photos arrive.
+ */
 export function ApplianceArt({
   category,
   label = true,
@@ -94,17 +115,16 @@ export function ApplianceArt({
         viewBox="0 0 100 120"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className={`w-1/2 h-auto opacity-80 ${className}`}
+        className={`w-3/5 h-auto ${className}`}
       >
+        <circle cx="50" cy="64" r="44" stroke="none" style={{ fill: "var(--sun-soft)" }} />
         {paths[category]}
       </svg>
-      {label && (
-        <span className="absolute bottom-2 left-2 num text-xs">[product photo]</span>
-      )}
+      {label && <span className="absolute bottom-3 left-3 text-xs soft">[product photo]</span>}
     </>
   );
 }

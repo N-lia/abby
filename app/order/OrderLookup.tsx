@@ -13,10 +13,10 @@ export function OrderLookup() {
   const o = orders.find((x) => x.id === id);
   if (!o) {
     return (
-      <div className="frame swiss gap-y-6 py-12">
-        <h1 className="split-head text-2xl">We can’t find that order on this device</h1>
-        <div className="split-body grid gap-4 justify-items-start">
-          <p className="text-md max-w-measure">Orders placed on another phone or computer won’t show here yet. Use the order number and phone number to track it instead.</p>
+      <div className="frame py-8">
+        <div className="card-soft grid gap-4 justify-items-start">
+          <h1 className="text-2xl">We can’t find that order on this device</h1>
+          <p className="text-md soft max-w-measure">Orders placed on another phone or computer won’t show here yet. Use the order number and phone number to track it instead.</p>
           <Link className="btn btn-secondary" href="/track">Track an order</Link>
         </div>
       </div>

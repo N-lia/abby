@@ -28,14 +28,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const items = inCategory(c.id as CategoryId);
   return (
     <main>
-      <nav aria-label="Breadcrumb" className="frame pt-6 text-sm">
-        <ol className="flex gap-2">
-          <li><Link className="link" href="/">Home</Link> /</li>
-          <li aria-current="page">{c.name}</li>
-        </ol>
-      </nav>
-      <PageHead title={c.name}>
-        <p>{c.blurb} Filter by size, brand and price, or tick up to four products to compare them side by side.</p>
+      <PageHead title={c.name} crumbs={[{ href: "/", label: "Home" }]}>
+        <p>{c.blurb} Filter by size, brand and price, or tick up to four to compare side by side. Not sure? <Link className="link" href="/support#contact">Ask us</Link>.</p>
       </PageHead>
       <Suspense fallback={<ListingFallback />}>
         <Listing items={items} />

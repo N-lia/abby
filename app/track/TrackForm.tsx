@@ -21,9 +21,9 @@ export function TrackForm() {
       <PageHead title="Track an order">
         <p>Enter the order number from your confirmation (it starts with AB-) and the phone number you ordered with.</p>
       </PageHead>
-      <div className="frame swiss">
+      <div className="frame">
         <form
-          className="split-body grid gap-5 max-w-xl"
+          className="card grid gap-5 max-w-xl"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
@@ -55,7 +55,7 @@ export function TrackForm() {
           </div>
           <button type="submit" className="btn btn-secondary justify-self-start" aria-busy={busy} disabled={busy}>Track order</button>
           {err.none && (
-            <div role="alert" className="bg-surface p-4 grid gap-2">
+            <div role="alert" className="card-soft !p-4 grid gap-2">
               <p className="strong">We couldn’t find an order with those details.</p>
               <p className="text-sm">
                 Check the number on your confirmation. Orders placed on another device can’t be looked up here until the order system is connected [backend placeholder].

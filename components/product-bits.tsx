@@ -6,11 +6,14 @@ import { ApplianceArt } from "./ApplianceArt";
 export const categoryName = (id: Product["category"]) => categories.find((c) => c.id === id)?.name ?? id;
 export const productHref = (p: Product) => `/p/${p.slug}`;
 
-/** Signature element: key figures set like an appliance rating plate. */
-export function RatingPlate({ product, rows = 4, caption = true }: { product: Product; rows?: number; caption?: boolean }) {
+/** Signature element: "Quick facts", the key figures set like an appliance rating plate. */
+export function RatingPlate({ product, rows = 4, compact = false }: { product: Product; rows?: number; compact?: boolean }) {
   return (
-    <table className="plate">
-      <caption className={caption ? "" : "sr-only"}>Model {product.model}</caption>
+    <table className={`facts ${compact ? "facts-compact" : ""}`}>
+      <caption className={compact ? "sr-only" : ""}>
+        <span>Quick facts</span>
+        <span className="num">{product.model}</span>
+      </caption>
       <tbody>
         {product.plate.slice(0, rows).map((r) => (
           <tr key={r.label}>
@@ -24,14 +27,14 @@ export function RatingPlate({ product, rows = 4, caption = true }: { product: Pr
 }
 
 export function Price({ product, size = "lg" }: { product: Product; size?: "xl" | "lg" | "md" | "sm" }) {
-  const cls = { xl: "text-2xl tracking-heading", lg: "text-xl tracking-heading", md: "text-md", sm: "text-base" }[size];
+  const cls = { xl: "text-2xl tracking-heading", lg: "text-xl tracking-heading", md: "text-lg", sm: "text-base" }[size];
   return (
-    <p className="num flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <span className={`${cls} strong leading-snug`}>{formatPrice(product.price)}</span>
+    <p className="num flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className={`${cls} font-extrabold leading-snug`}>{formatPrice(product.price)}</span>
       {product.oldPrice && (
-        <span className="text-sm">
-          <s aria-label={`was ${formatPrice(product.oldPrice)}`}>{formatPrice(product.oldPrice)}</s>{" "}
-          <span className="text-accent strong">save {formatPrice(product.oldPrice - product.price)}</span>
+        <span className="text-sm flex flex-wrap items-center gap-2">
+          <s className="soft" aria-label={`was ${formatPrice(product.oldPrice)}`}>{formatPrice(product.oldPrice)}</s>
+          <span className="badge">Save {formatPrice(product.oldPrice - product.price)}</span>
         </span>
       )}
     </p>
@@ -40,14 +43,14 @@ export function Price({ product, size = "lg" }: { product: Product; size?: "xl" 
 
 export function StockLine({ product }: { product: Product }) {
   if (product.stock <= 0)
-    return <p className="text-sm strong text-danger">Out of stock. Ask on WhatsApp when it’s due back.</p>;
+    return <p className="dot text-sm strong text-danger">Out of stock. Ask us when it’s due back.</p>;
   if (product.stock <= 5)
     return (
-      <p className="text-sm strong text-warning">
-        Only <span className="num">{product.stock}</span> left.
+      <p className="dot text-sm strong text-warning">
+        Only <span className="num">{product.stock}</span> left
       </p>
     );
-  return <p className="text-sm strong text-success">In stock</p>;
+  return <p className="dot text-sm strong text-success">In stock, ready to deliver</p>;
 }
 
 export function SpecTable({ product }: { product: Product }) {
@@ -68,7 +71,7 @@ export function SpecTable({ product }: { product: Product }) {
         {rows.map(([k, v]) => (
           <tr key={k}>
             <th scope="row" className="w-1/2">{k}</th>
-            <td className="num strong">{v}</td>
+            <td className="num strong text-base">{v}</td>
           </tr>
         ))}
       </tbody>
@@ -80,7 +83,7 @@ export function FitCheck({ product }: { product: Product }) {
   const d = product.dimensions;
   const tall = d.heightCm > 120;
   return (
-    <div className="grid gap-3 max-w-measure">
+    <div className="grid gap-3">
       <p className="text-md">
         Leave a space at least <strong className="num">{d.widthCm + 5} cm</strong> wide and{" "}
         <strong className="num">{d.depthCm + 5} cm</strong> deep, so air can move around it.
@@ -90,7 +93,7 @@ export function FitCheck({ product }: { product: Product }) {
           </>
         )}
       </p>
-      <p className="text-sm num">
+      <p className="text-sm soft num">
         Exact size {d.widthCm} × {d.depthCm} × {d.heightCm} cm (W × D × H), {product.weightKg} kg.
       </p>
     </div>
@@ -99,11 +102,11 @@ export function FitCheck({ product }: { product: Product }) {
 
 export function WarrantyBlock({ product }: { product: Product }) {
   return (
-    <div className="grid gap-3 max-w-measure">
+    <div className="grid gap-3">
       <p className="text-md">
         <strong className="num">{product.warrantyMonths} months</strong> from ABBY. {product.warrantyTerms}
       </p>
-      <p className="text-sm">
+      <p className="text-sm soft">
         To claim, call or WhatsApp us with your order number. <Link className="link" href="/support#warranty">How warranty claims work</Link>.
         {" "}[Confirm terms with each brand.]
       </p>
@@ -111,7 +114,7 @@ export function WarrantyBlock({ product }: { product: Product }) {
   );
 }
 
-export function WhatsAppLink({ product, className = "btn btn-outline btn-block" }: { product: Product; className?: string }) {
+export function WhatsAppLink({ product, className = "btn btn-outline btn-block gap-2" }: { product: Product; className?: string }) {
   const url = `${store.siteUrl}${productHref(product)}`;
   return (
     <a
@@ -120,12 +123,22 @@ export function WhatsAppLink({ product, className = "btn btn-outline btn-block" 
       target="_blank"
       rel="noopener noreferrer"
     >
-      Ask on WhatsApp
+      <WhatsAppIcon />
+      Ask about this on WhatsApp
     </a>
   );
 }
 
-/** Product card for grids. `layout="list"` gives a horizontal row for list view. */
+export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z" />
+      <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z" />
+    </svg>
+  );
+}
+
+/** Rounded product card. `layout="list"` gives a horizontal row for list view. */
 export function ProductCard({
   product: p,
   layout = "grid",
@@ -139,36 +152,36 @@ export function ProductCard({
 }) {
   const list = layout === "list";
   return (
-    <article className={list ? "grid grid-cols-[7rem_1fr] sm:grid-cols-[12rem_1fr_16rem] gap-x-4 gap-y-3 items-start" : "grid gap-3 content-start"}>
+    <article
+      className={`group relative bg-paper rounded-card shadow-card lift p-3 h-full ${
+        list ? "grid grid-cols-[7rem_1fr] sm:grid-cols-[11rem_1fr_17rem] gap-x-4 gap-y-3 items-start" : "grid gap-3 content-start"
+      }`}
+    >
       <Link
         href={productHref(p)}
-        className={`group block ${list ? "row-span-2 sm:row-span-1" : ""}`}
+        className={`block ${list ? "row-span-2 sm:row-span-1" : ""}`}
         aria-label={`${p.brand} ${p.name}, ${formatPrice(p.price)}`}
         prefetch={priority ? true : undefined}
       >
-        <div className={`photo ${list ? "aspect-square" : ""}`}>
-          <ApplianceArt category={p.category} label={!list} className="transition-transform duration-[var(--dur-base)] group-hover:scale-[1.04]" />
-          {p.oldPrice && (
-            <span className="absolute top-2 left-2 bg-accent text-on-accent num text-xs strong px-2 py-1">
-              −{formatPrice(p.oldPrice - p.price)}
-            </span>
-          )}
+        <div className="photo">
+          <ApplianceArt category={p.category} label={!list} className="transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.05]" />
+          {p.oldPrice && <span className="badge badge-sun absolute top-3 left-3">On offer</span>}
         </div>
       </Link>
-      <div className="grid gap-1 min-w-0">
-        <p className="num text-xs uppercase tracking-[var(--ls-caps)]">
-          {p.brand} / {p.model}
+      <div className={`grid gap-1 min-w-0 ${list ? "pt-1" : "px-2"}`}>
+        <p className="num text-xs soft">
+          {p.brand}, {p.model}
         </p>
         <h3 className="text-md leading-snug break-words">
-          <Link href={productHref(p)} className="dim-hover">
+          <Link href={productHref(p)} className="hover:text-brand transition-colors duration-[var(--dur-fast)]">
             {p.name}
           </Link>
         </h3>
         <Price product={p} size="md" />
         <StockLine product={p} />
       </div>
-      <div className={list ? "col-start-2 sm:col-start-3 grid gap-3" : "grid gap-3"}>
-        <RatingPlate product={p} rows={3} caption={false} />
+      <div className={list ? "col-start-2 sm:col-start-3 grid gap-2" : "grid gap-2 px-2 pb-1 mt-auto"}>
+        <RatingPlate product={p} rows={3} compact />
         {children}
       </div>
     </article>
@@ -202,11 +215,57 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-export function PageHead({ title, children }: { title: string; children?: React.ReactNode }) {
+export function PageHead({ title, children, crumbs }: { title: string; children?: React.ReactNode; crumbs?: { href: string; label: string }[] }) {
   return (
-    <header className="frame swiss pt-8 pb-10 sm:pt-12 sm:pb-14 gap-y-4">
-      <h1 className="split-head text-2xl">{title}</h1>
-      {children && <div className="split-body self-end max-w-measure text-md">{children}</div>}
+    <header className="frame pt-6 pb-8 sm:pt-8 sm:pb-10 grid gap-3">
+      {crumbs && <Breadcrumbs items={crumbs} current={title} />}
+      <h1 className="text-2xl">{title}</h1>
+      {children && <div className="max-w-measure text-md soft">{children}</div>}
     </header>
+  );
+}
+
+export function Breadcrumbs({ items, current }: { items: { href: string; label: string }[]; current: string }) {
+  return (
+    <nav aria-label="Breadcrumb" className="text-sm">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        {items.map((c) => (
+          <li key={c.href} className="flex items-center gap-2">
+            <Link className="link font-semibold" href={c.href}>{c.label}</Link>
+            <span aria-hidden="true" className="soft">›</span>
+          </li>
+        ))}
+        <li aria-current="page" className="soft">{current}</li>
+      </ol>
+    </nav>
+  );
+}
+
+/** Big green help strip: the "Not sure? Ask us" moment. */
+export function HelpStrip({
+  title = "Not sure which one? Ask us.",
+  text = "Send a photo of your space and tell us what you need. A real person will tell you what fits, what your wiring can carry, and what it costs to deliver.",
+  message = "Hello ABBY, I need help choosing.",
+}: {
+  title?: string;
+  text?: string;
+  message?: string;
+}) {
+  return (
+    <section className="frame section" aria-label="Help from a person">
+      <div className="card-brand grid gap-6 md:grid-cols-[1fr_auto] md:items-center relative overflow-hidden">
+        <div className="grid gap-3 max-w-measure relative">
+          <h2 className="text-2xl">{title}</h2>
+          <p className="text-md soft">{text}</p>
+        </div>
+        <div className="grid gap-3 sm:flex sm:flex-wrap md:grid relative">
+          <a className="btn btn-primary btn-lg gap-2" href={waLink(message)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon />
+            Chat on WhatsApp
+          </a>
+          <a className="btn btn-outline btn-lg" href={store.phoneHref}>Call {store.phone}</a>
+        </div>
+      </div>
+    </section>
   );
 }

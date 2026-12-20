@@ -1,6 +1,6 @@
 # ABBY: household electronics store
 
-An online store for household electronics in Nigeria (₦, Paystack), in a **neo-Swiss** style: one grotesque typeface, a strict 12-column grid, flush-left asymmetric layouts, black on white, and Swiss red used only for the main action.
+An online store for household electronics in Nigeria (₦, Paystack), in a **warm and helpful** style: soft rounded cards on a faintly green page, a calm deep green for trust, one sunny yellow for the main action, simple line illustrations, and helper text that talks like a person (“Not sure? Ask us”).
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4. All products, brands and prices are **mock data** (`data/products.ts`, `mock: true`).
 
@@ -56,57 +56,56 @@ Orders, addresses, wishlist and warranty registrations are saved in the browser�
 
 ## Design system
 
-- `design/system.json`: Taste Engine extraction of terms.world/products. A later Taste search for “neo-Swiss e-commerce” returned terms.world as the strongest Swiss match, so it stayed the reference.
-- `styles/tokens.css`: every colour, size, radius, line, shadow and duration, each mapped back to the extraction in the header comment. Components use only these, via the Tailwind aliases in `app/globals.css`.
-- Signature element: the **rating plate**, a black-ruled table of model, capacity, wattage, warranty and size, styled like the metal label on the back of an appliance. It appears on every product card, product page, order summary and share image.
+Direction: a friendly neighbourhood appliance shop. The page greets you (“Hi! What do you need today?”), puts search and category chips first, helps you choose a size, and offers a person on WhatsApp at every step where people hesitate.
+
+- `styles/tokens.css`: every colour, size, radius, shadow and duration. Components use only these, through the Tailwind aliases in `app/globals.css`.
+- **Signature elements:**
+  - The **Quick facts** card: a rounded rating-plate panel with a green header band (model on the right), set in tabular figures. It appears on product cards, the product page, order summaries and share images.
+  - The **green WhatsApp help strip**: “Not sure which one? Ask us.”, with a yellow “Chat on WhatsApp” button and a call button.
+- **Shape and motion:**
+  - 24px cards, 16px photo frames, and pill-shaped buttons, chips and search.
+  - Surfaces are separated by background colour and soft green-tinted shadows. Borders appear only on form fields and table rows.
+  - Hover lifts cards by 3px (220ms, transform only). Reduced-motion turns all motion off.
+- **Layouts:**
+  - Main column plus a 24rem side column (`.cols`) for the product, cart, checkout and order pages.
+  - A filter sidebar on listings.
+  - Rows that scroll sideways on phones (category chips, deals).
+- **Illustrations:** each category has a line drawing (`components/ApplianceArt.tsx`) on a soft yellow circle. It is a placeholder until real photos arrive, and also serves as the category icon.
+
+This round was designed by hand. There was no Taste search, extract or verify, as asked. `design/system.json` and `design/verify/` are kept from the earlier neo-Swiss rounds.
 
 ### Type
 
-**Archivo**, one family throughout, which is the neo-Swiss way:
-- Display: semi-condensed (`wdth 88`), weight 650, tight negative tracking. It reads like stamped label type.
-- Body: normal width. Open shapes keep it legible on low-end phone screens.
-- Numbers: Archivo’s own tabular figures, so prices and specs line up in columns. It is also the only candidate checked that has the ₦ glyph (in the `latin-ext` subset, which is loaded).
+- **Bricolage Grotesque** for headings, prices and every number:
+  - Friendly, slightly quirky shapes that feel local rather than corporate.
+  - A width axis (headings use `wdth 92`).
+  - Real tabular figures, so prices and specs line up.
+  - It has the ₦ glyph.
+- **Nunito** for body text: rounded terminals read warm, and its open shapes stay clear at 16–17px on low-end phone screens. It has ₦ but no tabular figures, so numbers (`.num`) switch to Bricolage.
+- Both load the `latin` and `latin-ext` subsets, because ₦ (U+20A6) lives in `latin-ext`.
+- Neither font is on the brief’s banned list.
 
-### Colour (WCAG 2.2, from `node scripts/contrast.mjs`)
+### Colour (WCAG 2.2, from `node scripts/contrast.mjs`, 23 pairs, all pass)
 
 | Pair | Ratio | Needs |
 | - | - | - |
-| Ink `#000000` on paper `#FFFFFF` | 21:1 | 4.5 |
-| Ink on surface `#F2F2F2` | 18.76:1 | 4.5 |
-| Ink on photo ground `#EBEBEB` | 17.62:1 | 4.5 |
-| White on Swiss red `#E60000` (main button) | 4.81:1 | 4.5 |
-| Red `#E60000` focus ring / active filter on paper | 4.81:1 | 3 |
-| Field border `#000000` on paper | 21:1 | 3 |
-| White on black (footer) | 21:1 | 4.5 |
-| Success `#0A6B2F` / danger `#B3261E` / low-stock `#7A4A00` on paper | 6.65 / 6.54 / 7.48:1 | 4.5 |
+| Ink `#12261C` on paper `#FFFFFF` / canvas `#F4F7F4` / mint `#E2F0E7` | 15.91 / 14.74 / 13.53:1 | 4.5 |
+| Helper text `#3E5348` on paper / canvas / mint | 8.28 / 7.67 / 7.04:1 | 4.5 |
+| Brand green `#0E5A3A` (links, outline buttons, focus ring) on paper / canvas / mint | 8.26 / 7.65 / 7.02:1 | 4.5 |
+| White on brand green (footer, help strip, secondary buttons) | 8.26:1 | 4.5 |
+| Soft text `#CDE5D7` on brand green | 6.21:1 | 4.5 |
+| Ink on sun yellow `#FFC629` (Add to cart, Pay) | 10.12:1 | 4.5 |
+| Ink on deal badge `#FFF1C2` | 14.1:1 | 4.5 |
+| Yellow focus ring on green | 5.26:1 | 3 |
+| Field border `#6B7F74` on paper / canvas | 4.27 / 3.96:1 | 3 |
+| Success `#17703F` / danger `#B3261E` / low-stock `#7A4A00` on paper | 6.13 / 6.54 / 7.48:1 | 4.5 |
+| Danger on error panel `#FDECEA` | 5.72:1 | 4.5 |
 
-There is no grey text anywhere. Hierarchy comes from size and weight.
+Screenshots: `design/previews/warm-*.png` (`-d` is 1440px desktop, `-m` is 390px phone).
 
-## Taste verify
+## Earlier rounds (neo-Swiss, Taste verify)
 
-Reference: https://terms.world/products, fast mode, 10 credits per check. Raw reports are in `design/verify/`.
-
-Concept stage:
-
-| Round | Page | Verdict | P1 | P2 | P3 |
-| - | - | - | - | - | - |
-| 1 | Concept A | off_brand | 3 | 2 | 0 |
-| 1 | Concept B | off_brand | 2 | 3 | 1 |
-| 1 | Concept C | off_brand | 2 | 4 | 0 |
-| 2 | Concept A, grey text → black | off_brand | 2 | 2 | 0 |
-
-Neo-Swiss store (live GitHub Pages URLs):
-
-| Round | Page | Verdict | P1 | P2 | P3 |
-| - | - | - | - | - | - |
-| 1 | Home | off_brand | 1 | 3 | 1 |
-| 1 | Product (AB-RF345) | off_brand | 1 | 3 | 1 |
-| 2 | Home, body 1.2rem and small text 16px | off_brand | 1 | 3 | 0 |
-
-Round 1 → 2: body text raised to the reference’s 1.2rem (19.2px), which cleared the line-height finding. The P2 “paragraph size 16px vs 19.2px” finding remains because most paragraphs on the page are 16px card text (stock lines, blurbs). Making those 19.2px would crowd product cards on 360px phones, so they stay at 16px.
-Verify was stopped there: the trial account has 8 credits left, and a check costs 10.
-
-The remaining findings are deliberate: the fonts aren’t NHG (Neue Haas Grotesk, a commercial typeface; copying it would make ABBY a lookalike), the brief requires one accent colour, and the grey photo ground matches the reference’s photography.
+The previous neo-Swiss version was checked against https://terms.world/products with Taste verify. The best result was “off_brand” with 1 P1, 3 P2 and 0 P3 findings; raw reports are in `design/verify/`. The trial account has 8 credits left, which is less than one fast check (10). The warm redesign was not verified with Taste.
 
 ## Placeholders to fill
 
@@ -117,3 +116,4 @@ Search the code for `[` … `]`. In short:
 - **Delivery:** fees and day ranges per area, and the one-delivery-per-order fee rule.
 - **Policies:** returns windows, warranty terms per brand, AC installation, trade-in, privacy policy, “VAT included”, and pay on delivery in Lagos.
 - **Content:** the About story and shop photo; claims such as “carried inside and switched on” and “every fridge on show”.
+- **Sizing guides on the home page:** fridge litres by household size and AC horsepower by room size are general rules of thumb, marked “[Confirm with ABBY.]”.

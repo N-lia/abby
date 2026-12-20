@@ -84,10 +84,10 @@ export function CheckoutView() {
   }
   if (!active.length) {
     return (
-      <div className="frame swiss gap-y-6 py-12">
-        <h1 className="split-head text-2xl">Your cart is empty</h1>
-        <div className="split-body grid gap-4 justify-items-start">
-          <p className="text-md">There’s nothing to check out yet.</p>
+      <div className="frame py-8">
+        <div className="card-soft grid gap-4 justify-items-start">
+          <h1 className="text-2xl">Your cart is empty</h1>
+          <p className="text-md soft">There’s nothing to check out yet.</p>
           <Link className="btn btn-secondary" href="/">Start shopping</Link>
         </div>
       </div>
@@ -191,46 +191,50 @@ export function CheckoutView() {
   const payLabel = payment === "paystack" ? `Pay ${formatPrice(totals.total)}` : `Place order, pay ${formatPrice(totals.total)} on delivery`;
 
   return (
-    <div className="frame swiss gap-y-8 pt-8">
-      <h1 className="col-span-4 lg:col-span-12 text-2xl">Checkout</h1>
+    <div className="frame pt-6 grid gap-6">
+      <div className="grid gap-1">
+        <h1 className="text-2xl">Checkout</h1>
+        <p className="soft">Your details, delivery and payment. No account needed.</p>
+      </div>
+      <div className="cols">
 
       {/* Summary first on mobile (collapsible), sticky on desktop: always visible */}
-      <aside className="col-span-4 lg:col-start-9 lg:col-span-4 lg:row-start-2 lg:row-span-3 self-start lg:sticky lg:top-28 grid gap-3" aria-label="Order summary">
-        <details className="lg:hidden bg-surface p-4">
+      <aside className="lg:col-start-2 lg:row-start-1 sticky-aside grid gap-3" aria-label="Order summary">
+        <details className="lg:hidden card !p-4">
           <summary className="cursor-pointer strong flex justify-between gap-4 min-h-[var(--tap)] items-center">
             <span>Show order summary</span>
             <span className="num">{formatPrice(totals.total)}</span>
           </summary>
           <div className="mt-4"><SummaryTable {...totals} pickup={method === "pickup"} /></div>
         </details>
-        <div className="hidden lg:block"><SummaryTable {...totals} pickup={method === "pickup"} /></div>
-        <Link href="/cart" className="link text-sm justify-self-start">Change items in your cart</Link>
+        <div className="hidden lg:block card !p-4"><SummaryTable {...totals} pickup={method === "pickup"} /></div>
+        <Link href="/cart" className="link text-sm justify-self-start px-2">Change items in your cart</Link>
       </aside>
 
-      <form className="col-span-4 lg:col-span-7 grid gap-12" noValidate onSubmit={placeOrder} aria-label="Checkout">
+      <form className="lg:col-start-1 lg:row-start-1 grid gap-4 min-w-0" noValidate onSubmit={placeOrder} aria-label="Checkout">
         {errorList.length > 0 && (
-          <div role="alert" className="p-4 shadow-[inset_0_0_0_var(--rule-width)_var(--danger)] grid gap-2">
+          <div role="alert" className="p-5 rounded-card bg-danger-soft grid gap-2">
             <h2 className="text-md text-danger">Check {errorList.length === 1 ? "this field" : `these ${errorList.length} fields`}</h2>
             <ul className="grid gap-1 text-sm">
               {errorList.map(([k, msg]) => (
-                <li key={k}><a className="link" href={`#co-${k}`}>{msg}</a></li>
+                <li key={k}><a className="underline underline-offset-4 decoration-2 text-danger font-semibold" href={`#co-${k}`}>{msg}</a></li>
               ))}
             </ul>
           </div>
         )}
 
-        <fieldset className="grid gap-4">
-          <legend className="text-xl mb-4 strong tracking-heading">Your details</legend>
+        <fieldset className="card grid gap-4">
+          <legend className="h float-left w-full text-xl">Your details</legend>
           {field("name", { autoComplete: "name", required: true })}
           <div className="grid gap-4 sm:grid-cols-2">
             {field("phone", { type: "tel", inputMode: "tel", autoComplete: "tel", required: true, placeholder: "0803 123 4567" })}
             {field("email", { type: "email", inputMode: "email", autoComplete: "email", required: true })}
           </div>
-          <p className="text-sm">No account needed. We’ll text and email your order number. [Confirm.]</p>
+          <p className="text-sm soft">We’ll text and email your order number. [Confirm.]</p>
         </fieldset>
 
-        <fieldset className="grid gap-4">
-          <legend className="text-xl mb-4 strong tracking-heading">Delivery</legend>
+        <fieldset className="card grid gap-4">
+          <legend className="h float-left w-full text-xl">Delivery</legend>
           <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Delivery option">
             {(
               [
@@ -238,11 +242,11 @@ export function CheckoutView() {
                 ["pickup", "Collect from the shop", "Free. Usually ready the same day [confirm]"],
               ] as const
             ).map(([v, label, hint]) => (
-              <label key={v} className={`flex gap-3 p-4 cursor-pointer ${method === v ? "shadow-[inset_0_0_0_var(--rule-width)_var(--ink)]" : "shadow-[inset_0_0_0_var(--hairline)_var(--ink)]"}`}>
+              <label key={v} className="choice">
                 <input type="radio" className="check mt-0.5" name="method" value={v} checked={method === v} onChange={() => setMethod(v)} />
                 <span>
                   <span className="strong block">{label}</span>
-                  <span className="text-sm">{hint}</span>
+                  <span className="text-sm soft">{hint}</span>
                 </span>
               </label>
             ))}
@@ -262,12 +266,12 @@ export function CheckoutView() {
               {field("notes", { autoComplete: "off", placeholder: "Landmark, gate code, best time to call" })}
             </>
           ) : (
-            <p className="text-md">Collect from {store.address}, {store.hours}. Bring your order number and ID.</p>
+            <p className="text-md card-soft !p-4">Collect from {store.address}, {store.hours}. Bring your order number and ID.</p>
           )}
         </fieldset>
 
-        <fieldset className="grid gap-4" id="co-payment" tabIndex={-1} aria-describedby={errors.payment ? "co-payment-err" : undefined}>
-          <legend className="text-xl mb-4 strong tracking-heading">Payment</legend>
+        <fieldset className="card grid gap-4" id="co-payment" tabIndex={-1} aria-describedby={errors.payment ? "co-payment-err" : undefined}>
+          <legend className="h float-left w-full text-xl">Payment</legend>
           <div className="grid gap-2" role="radiogroup" aria-label="Payment method">
             {(
               [
@@ -275,11 +279,11 @@ export function CheckoutView() {
                 ["pay-on-delivery", "Pay on delivery", podAllowed ? "Pay by transfer or card when it arrives. Lagos only [confirm]." : "Only available for Lagos deliveries or shop collection.", !podAllowed],
               ] as const
             ).map(([v, label, hint, disabled]) => (
-              <label key={v} className={`flex gap-3 p-4 ${disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer"} ${payment === v ? "shadow-[inset_0_0_0_var(--rule-width)_var(--ink)]" : "shadow-[inset_0_0_0_var(--hairline)_var(--ink)]"}`}>
+              <label key={v} className="choice">
                 <input type="radio" className="check mt-0.5" name="payment" value={v} checked={payment === v} disabled={disabled} onChange={() => setPayment(v)} />
                 <span>
                   <span className="strong block">{label}</span>
-                  <span className="text-sm">{hint}</span>
+                  <span className="text-sm soft">{hint}</span>
                 </span>
               </label>
             ))}
@@ -287,17 +291,19 @@ export function CheckoutView() {
           {errors.payment && <span id="co-payment-err" className="error-text">{errors.payment}</span>}
         </fieldset>
 
-        <div className="grid gap-3">
-          {notice && <p role="alert" className="strong text-danger">{notice}</p>}
+        <div className="grid gap-3 px-1">
+          {notice && <p role="alert" className="strong text-danger bg-danger-soft rounded-inner p-4">{notice}</p>}
           <button type="submit" className="btn btn-primary btn-lg btn-block" aria-busy={busy} disabled={busy}>
             {busy && <span className="spinner" aria-hidden="true" />}
             {busy ? "Placing your order…" : payLabel}
           </button>
-          <p className="text-sm">
+          <p className="text-sm soft">
             By placing the order you agree to our <Link className="link" href="/support#returns">returns policy</Link>.
           </p>
         </div>
       </form>
+      </div>
     </div>
   );
 }
+

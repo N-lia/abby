@@ -13,58 +13,49 @@ const help = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-inverse text-on-inverse overflow-hidden">
-      <div className="frame swiss gap-y-10 pt-14 pb-10">
-        <section aria-labelledby="f-talk" className="col-span-4 lg:col-span-4">
-          <h2 id="f-talk" className="text-xl max-w-[16ch]">Not sure what fits? Ask a person.</h2>
-          <p className="mt-3 max-w-measure">
-            Send a photo of the space on WhatsApp and we’ll tell you what fits and what your wiring can carry.
-          </p>
-          <ul className="mt-5 grid text-md">
-            <li><a className="link tap" href={`https://wa.me/${store.whatsapp}`}>WhatsApp {store.whatsappDisplay}</a></li>
-            <li><a className="link tap" href={store.phoneHref}>Call {store.phone}</a></li>
-            <li><a className="link tap" href={`mailto:${store.email}`}>{store.email}</a></li>
+    <footer className="section on-brand bg-brand text-on-brand rounded-t-[calc(var(--radius-card)*1.5)] [--focus:var(--focus-on-brand)]">
+      <div className="frame grid gap-10 pt-12 pb-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <section aria-labelledby="f-talk" className="grid gap-4 content-start">
+          <p className="logo">abby</p>
+          <h2 id="f-talk" className="text-lg max-w-[20ch]">Household electronics, delivered with a warranty.</h2>
+          <ul className="grid gap-1">
+            <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={`https://wa.me/${store.whatsapp}`}>WhatsApp {store.whatsappDisplay}</a></li>
+            <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={store.phoneHref}>Call {store.phone}</a></li>
+            <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={`mailto:${store.email}`}>{store.email}</a></li>
           </ul>
         </section>
-        <nav aria-labelledby="f-shop" className="col-span-2 lg:col-start-6 lg:col-span-2 text-sm">
-          <h2 id="f-shop" className="text-sm mark mb-2">Shop</h2>
+        <nav aria-labelledby="f-shop" className="text-sm">
+          <h2 id="f-shop" className="text-md mb-2">Shop</h2>
           <ul className="grid">
             {categories.map((c) => (
-              <li key={c.id}><Link className="tap dim-hover" href={`/c/${c.id}`}>{c.name}</Link></li>
+              <li key={c.id}><Link className="tap text-on-brand-soft hover:text-on-brand transition-colors duration-[var(--dur-fast)]" href={`/c/${c.id}`}>{c.name}</Link></li>
             ))}
           </ul>
         </nav>
-        <nav aria-labelledby="f-help" className="col-span-2 lg:col-span-2 text-sm">
-          <h2 id="f-help" className="text-sm mark mb-2">Help</h2>
+        <nav aria-labelledby="f-help" className="text-sm">
+          <h2 id="f-help" className="text-md mb-2">Help</h2>
           <ul className="grid">
             {help.map((h) => (
-              <li key={h.href}><Link className="tap dim-hover" href={h.href}>{h.label}</Link></li>
+              <li key={h.href}><Link className="tap text-on-brand-soft hover:text-on-brand transition-colors duration-[var(--dur-fast)]" href={h.href}>{h.label}</Link></li>
             ))}
           </ul>
         </nav>
-        <section aria-labelledby="f-visit" className="col-span-4 lg:col-span-3 text-sm">
-          <h2 id="f-visit" className="text-sm mark mb-2">Visit the shop</h2>
-          <address className="not-italic grid gap-1">
+        <section aria-labelledby="f-visit" className="text-sm grid gap-3 content-start">
+          <h2 id="f-visit" className="text-md">Visit the shop</h2>
+          <address className="not-italic grid gap-1 text-on-brand-soft">
             <span>{store.address}</span>
             <span>{store.hours}</span>
           </address>
-          <p className="mt-4">Pay by card, bank transfer or USSD through Paystack, or pay on delivery in Lagos. [Confirm.]</p>
+          <p className="text-on-brand-soft">Pay by card, bank transfer or USSD through Paystack, or pay on delivery in Lagos. [Confirm.]</p>
         </section>
       </div>
-      <div className="frame flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs pb-4">
+      <div className="frame flex flex-wrap justify-between gap-x-6 gap-y-2 text-xs text-on-brand-soft pb-8">
         <p>© {new Date().getFullYear()} {store.legalName}. Prices in naira (₦), VAT included [confirm].</p>
-        <p>
-          <Link className="link" href="/support#returns">Returns policy</Link>{" "}
-          <Link className="link ml-3" href="/support#privacy">Privacy</Link>
+        <p className="flex gap-4">
+          <Link className="underline underline-offset-4 hover:text-on-brand" href="/support#returns">Returns policy</Link>
+          <Link className="underline underline-offset-4 hover:text-on-brand" href="/support#privacy">Privacy</Link>
         </p>
       </div>
-      <p
-        aria-hidden="true"
-        className="frame text-mega strong leading-[0.78] tracking-display select-none -mb-[0.1em] whitespace-nowrap"
-        style={{ fontVariationSettings: '"wdth" var(--wdth-display)' }}
-      >
-        ABBY<span className="text-accent">.</span>
-      </p>
     </footer>
   );
 }

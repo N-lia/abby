@@ -18,14 +18,19 @@ import {
 } from "@/lib/shop";
 import { popularSearches, searchProducts } from "@/lib/search";
 import { formatPrice } from "@/lib/store";
-import { ApplianceArt } from "./ApplianceArt";
+import { ApplianceArt, CategoryIcon } from "./ApplianceArt";
 
 /* ── Header cart count ───────────────────────────────────── */
 export function CartLink() {
   const { count, ready } = useCart();
   return (
-    <Link href="/cart" className="tap dim-hover strong gap-1" aria-label={ready ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}>
-      Cart <span className="num">({ready ? count : "–"})</span>
+    <Link
+      href="/cart"
+      className="btn btn-secondary btn-sm gap-2 pl-4 pr-2"
+      aria-label={ready ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
+    >
+      Cart
+      <span className="num grid place-items-center min-w-7 h-7 px-1 rounded-pill bg-sun text-on-sun text-xs">{ready ? count : "–"}</span>
     </Link>
   );
 }
@@ -39,7 +44,7 @@ export function AddToCart({ product, size = "lg" }: { product: Product; size?: "
 
   if (product.stock <= 0) {
     return (
-      <button type="button" className={`${cls} btn-secondary`} disabled>
+      <button type="button" className={`${cls} btn-soft`} disabled>
         Out of stock
       </button>
     );
@@ -64,9 +69,9 @@ export function AddToCart({ product, size = "lg" }: { product: Product; size?: "
       </button>
       <p role="status" className="text-sm min-h-[1.5em]">
         {state === "done" && (
-          <>
-            Added. <Link href="/cart" className="link strong">Go to cart</Link>
-          </>
+          <span className="fade-in inline-block">
+            Added to your cart. <Link href="/cart" className="link">Go to cart</Link>
+          </span>
         )}
       </p>
     </div>
@@ -93,7 +98,7 @@ export function CompareToggle({ product }: { product: Product }) {
         />
         Compare
         {on && (list?.length ?? 0) > 1 && (
-          <Link href="/compare" className="link strong ml-auto">
+          <Link href="/compare" className="link ml-auto">
             Compare {list?.length}
           </Link>
         )}
@@ -109,11 +114,14 @@ export function WishlistToggle({ product }: { product: Product }) {
   return (
     <button
       type="button"
-      className="btn btn-quiet text-sm"
+      className="btn btn-quiet text-sm gap-2"
       aria-pressed={on}
       disabled={list === undefined}
       onClick={() => toggleWishlist(product.id)}
     >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+      </svg>
       {on ? "Saved to wishlist" : "Save to wishlist"}
     </button>
   );
@@ -139,14 +147,20 @@ export function DeliveryEstimate({ product }: { product: Product }) {
   return (
     <div className="grid gap-2">
       <label htmlFor={id} className="label">
-        Deliver to
+        Where should we deliver?
       </label>
       <ZoneSelect id={id} value={zone} onChange={(z) => zoneStore.write(z)} />
-      <p className="text-sm" aria-live="polite">
-        Arrives in <strong className="num">{est.days[0]}–{est.days[1]} working days</strong>. Delivery{" "}
-        <strong className="num">{est.fee === 0 ? "is free" : `costs ${formatPrice(est.fee)}`}</strong>, or collect free from the shop.
-        {" "}[Confirm rates.]
-      </p>
+      <div className="grid grid-cols-2 gap-2" aria-live="polite">
+        <p className="bg-paper rounded-inner p-3 grid">
+          <span className="text-xs soft">Arrives in</span>
+          <strong className="num text-md">{est.days[0]}–{est.days[1]} days</strong>
+        </p>
+        <p className="bg-paper rounded-inner p-3 grid">
+          <span className="text-xs soft">Delivery</span>
+          <strong className="num text-md">{est.fee === 0 ? "Free" : formatPrice(est.fee)}</strong>
+        </p>
+      </div>
+      <p className="text-sm soft">Working days. Or collect free from the shop. [Confirm rates.]</p>
     </div>
   );
 }
@@ -156,18 +170,18 @@ export function Gallery({ product }: { product: Product }) {
   const [i, setI] = useState(0);
   const views = ["Front", "Open", "Detail"];
   return (
-    <div className="grid gap-[var(--grid-gap)]">
-      <div className="photo" role="img" aria-label={product.images[i].alt}>
+    <div className="grid gap-3">
+      <div className="photo rounded-card bg-paper shadow-card lg:aspect-[5/4]" role="img" aria-label={product.images[i].alt}>
         <ApplianceArt
           category={product.category}
           className={`fade-in ${i === 1 ? "scale-x-[-1]" : i === 2 ? "w-3/4" : ""}`}
           key={i}
         />
-        <span className="absolute top-2 right-2 num text-xs">
+        <span className="absolute top-3 right-3 num text-xs badge bg-mint">
           {i + 1}/{product.images.length}
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-[var(--grid-gap)]" role="group" aria-label="Product photos">
+      <div className="grid grid-cols-3 gap-3" role="group" aria-label="Product photos">
         {product.images.map((img, n) => (
           <button
             key={n}
@@ -175,8 +189,8 @@ export function Gallery({ product }: { product: Product }) {
             onClick={() => setI(n)}
             aria-pressed={i === n}
             aria-label={`${views[n]} view`}
-            className={`photo aspect-square transition-opacity duration-[var(--dur-fast)] ${
-              i === n ? "outline-[length:var(--rule-width)] outline-solid outline-ink -outline-offset-2" : "opacity-60 hover:opacity-100"
+            className={`photo bg-paper transition-opacity duration-[var(--dur-fast)] ${
+              i === n ? "shadow-[inset_0_0_0_var(--field-width)_var(--brand)]" : "opacity-70 hover:opacity-100"
             }`}
           >
             <ApplianceArt category={product.category} label={false} className="w-2/5" />
@@ -190,10 +204,10 @@ export function Gallery({ product }: { product: Product }) {
 /* ── Quantity stepper ────────────────────────────────────── */
 export function QtyStepper({ id, qty, name }: { id: string; qty: number; name: string }) {
   return (
-    <div className="inline-flex items-stretch" role="group" aria-label={`Quantity of ${name}`}>
+    <div className="inline-flex items-stretch bg-mint rounded-pill" role="group" aria-label={`Quantity of ${name}`}>
       <button
         type="button"
-        className="btn btn-outline px-0 w-[var(--tap)] rounded-none"
+        className="btn btn-soft px-0 w-[var(--tap)] text-lg"
         onClick={() => cart.setQty(id, qty - 1)}
         disabled={qty <= 1}
         aria-label="One fewer"
@@ -205,7 +219,7 @@ export function QtyStepper({ id, qty, name }: { id: string; qty: number; name: s
       </output>
       <button
         type="button"
-        className="btn btn-outline px-0 w-[var(--tap)] rounded-none"
+        className="btn btn-soft px-0 w-[var(--tap)] text-lg"
         onClick={() => cart.setQty(id, qty + 1)}
         disabled={qty >= MAX_QTY}
         aria-label="One more"
@@ -251,7 +265,11 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
       <label htmlFor={id} className="sr-only">
         Search products
       </label>
-      <div className="flex">
+      <div className={`search-pill ${size === "lg" ? "p-1.5 shadow-card" : ""}`}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 ml-3 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
         <input
           id={id}
           name="q"
@@ -260,7 +278,7 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
           autoComplete="off"
           enterKeyHint="search"
           autoFocus={autoFocus}
-          placeholder="Search fridges, TVs, 1.5HP AC…"
+          placeholder="Try “fridge”, “55 inch TV” or “1.5HP AC”"
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -280,14 +298,14 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${id}-o${active}` : undefined}
-          className={`field border-r-0 ${size === "lg" ? "min-h-14 text-md" : ""}`}
+          className={size === "lg" ? "min-h-12 text-md" : ""}
         />
-        <button type="submit" className={`btn btn-secondary rounded-none shrink-0 ${size === "lg" ? "min-h-14 px-6" : "px-4"}`}>
+        <button type="submit" className={`btn btn-secondary shrink-0 ${size === "lg" ? "min-h-12 px-6" : "btn-sm"}`}>
           Search
         </button>
       </div>
       {show && (
-        <div id={`${id}-list`} className="absolute left-0 right-0 top-full z-50 bg-paper shadow-float fade-in">
+        <div id={`${id}-list`} className="absolute left-0 right-0 top-full mt-2 z-50 bg-paper rounded-card shadow-float overflow-hidden p-2 fade-in">
           {results.length ? (
             <ul role="listbox" aria-label="Suggestions">
               {results.map((p, n) => (
@@ -295,8 +313,9 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
                   <Link
                     href={`/p/${p.slug}`}
                     onClick={() => rememberSearch(q)}
-                    className={`grid grid-cols-[1fr_auto] gap-x-4 px-3 py-2 min-h-[var(--tap)] items-center hover:bg-surface ${n === active ? "bg-surface" : ""}`}
+                    className={`grid grid-cols-[auto_1fr_auto] gap-x-3 px-3 py-2 min-h-[var(--tap)] items-center rounded-inner hover:bg-mint ${n === active ? "bg-mint" : ""}`}
                   >
+                    <span className="chip-icon"><CategoryIcon category={p.category} className="size-4" /></span>
                     <span className="min-w-0 truncate">
                       {p.brand} {p.name}
                     </span>
@@ -305,7 +324,7 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
                 </li>
               ))}
               <li>
-                <button type="submit" className="w-full text-left px-3 py-2 min-h-[var(--tap)] link text-sm">
+                <button type="submit" className="w-full text-left px-3 py-2 min-h-[var(--tap)] link text-sm rounded-inner">
                   See all results for “{q.trim()}”
                 </button>
               </li>
@@ -313,9 +332,9 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
           ) : (
             <div className="p-3 text-sm grid gap-2">
               <p>Nothing matches “{q.trim()}”. Try one of these:</p>
-              <p className="flex flex-wrap gap-x-4">
+              <p className="flex flex-wrap gap-2">
                 {popularSearches.slice(0, 4).map((s) => (
-                  <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="link tap">
+                  <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="chip chip-soft">
                     {s}
                   </Link>
                 ))}

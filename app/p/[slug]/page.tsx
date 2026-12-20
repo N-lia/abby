@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { byId, bySlug, products, type Product } from "@/data/products";
 import { AddToCart, CompareToggle, DeliveryEstimate, Gallery, WishlistToggle } from "@/components/client";
+import { ShieldIcon, TruckIcon } from "@/components/icons";
 import {
+  Breadcrumbs,
   FitCheck,
+  HelpStrip,
   JsonLd,
   Price,
   ProductCard,
@@ -39,29 +41,37 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = bySlug((await params).slug);
   if (!p) notFound();
   const related = p.relatedIds.map(byId).filter((x): x is Product => Boolean(x));
+  const cold = p.category === "fridges" || p.category === "freezers";
 
   return (
     <main>
       <JsonLd data={productJsonLd(p)} />
-      <nav aria-label="Breadcrumb" className="frame pt-6 text-sm">
-        <ol className="flex flex-wrap gap-2">
-          <li><Link className="link" href="/">Home</Link> /</li>
-          <li><Link className="link" href={`/c/${p.category}`}>{categoryName(p.category)}</Link> /</li>
-          <li aria-current="page" className="num">{p.model}</li>
-        </ol>
-      </nav>
+      <div className="frame pt-4">
+        <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: `/c/${p.category}`, label: categoryName(p.category) }]} current={p.model} />
+      </div>
 
-      <div className="frame swiss gap-y-10 pt-6">
-        <div className="col-span-4 lg:col-span-7">
+      <div className="frame cols pt-5">
+        <div className="grid gap-5 min-w-0">
           <Gallery product={p} />
+          {/* Quick reassurance under the photos */}
+          <ul className="hidden lg:grid sm:grid-cols-2 gap-3">
+            <li className="card-soft !p-4 flex gap-3 items-center">
+              <span className="grid place-items-center size-10 shrink-0 rounded-pill bg-paper text-brand"><ShieldIcon className="size-5" /></span>
+              <span><strong className="num">{p.warrantyMonths}-month</strong> warranty from ABBY</span>
+            </li>
+            <li className="card-soft !p-4 flex gap-3 items-center">
+              <span className="grid place-items-center size-10 shrink-0 rounded-pill bg-paper text-brand"><TruckIcon className="size-5" /></span>
+              <span>Carried in and switched on for you [confirm]</span>
+            </li>
+          </ul>
         </div>
 
-        <div className="col-span-4 lg:col-start-9 lg:col-span-4 grid gap-6 content-start lg:sticky lg:top-28 self-start">
+        <aside className="card grid gap-5 content-start sticky-aside" aria-label="Buy this product">
           <div className="grid gap-2">
-            <p className="num text-sm uppercase tracking-[var(--ls-caps)]">{p.brand} / {p.model}</p>
+            <p className="num text-sm soft">{p.brand}, {p.model}</p>
             <h1 className="text-2xl">{p.name}</h1>
           </div>
-          <div className="grid gap-1">
+          <div className="grid gap-2">
             <Price product={p} size="xl" />
             <StockLine product={p} />
           </div>
@@ -74,44 +84,52 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="min-w-40"><CompareToggle product={p} /></div>
             </div>
           </div>
-          <div className="bg-surface p-4">
+          <div className="card-soft !p-4">
             <DeliveryEstimate product={p} />
           </div>
+        </aside>
+      </div>
+
+      <div className="frame section grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
+        <section className="card" aria-labelledby="h-specs">
+          <h2 id="h-specs" className="text-xl mb-4">Specifications</h2>
+          <SpecTable product={p} />
+        </section>
+        <div className="grid gap-4">
+          <section className="card grid gap-4" aria-labelledby="h-fit">
+            <h2 id="h-fit" className="text-xl">Will it fit?</h2>
+            <FitCheck product={p} />
+          </section>
+          <section className="card grid gap-4" aria-labelledby="h-warranty">
+            <h2 id="h-warranty" className="text-xl">Warranty</h2>
+            <WarrantyBlock product={p} />
+          </section>
         </div>
       </div>
 
-      <section className="frame swiss gap-y-6 mt-24" aria-labelledby="h-specs">
-        <h2 id="h-specs" className="split-head text-xl">Specifications</h2>
-        <div className="split-body"><SpecTable product={p} /></div>
-      </section>
-
-      <section className="frame swiss gap-y-6 mt-20" aria-labelledby="h-fit">
-        <h2 id="h-fit" className="split-head text-xl">Will it fit?</h2>
-        <div className="split-body"><FitCheck product={p} /></div>
-      </section>
-
-      <section className="frame swiss gap-y-6 mt-20" aria-labelledby="h-warranty">
-        <h2 id="h-warranty" className="split-head text-xl">Warranty</h2>
-        <div className="split-body"><WarrantyBlock product={p} /></div>
-      </section>
-
       {related.length > 0 && (
-        <section className="frame swiss gap-y-6 mt-24" aria-labelledby="h-related">
-          <div className="split-head grid gap-2 content-start">
-            <h2 id="h-related" className="text-xl">
-              {p.category === "fridges" || p.category === "freezers" ? "Protect it from power surges" : "Goes well with"}
-            </h2>
-            {(p.category === "fridges" || p.category === "freezers") && (
-              <p className="text-sm max-w-[30ch]">A stabiliser holds the voltage steady. Without one, surge damage isn’t covered by the warranty.</p>
-            )}
+        <section className="frame section" aria-labelledby="h-related">
+          <div className="section-head">
+            <div className="grid gap-1">
+              <h2 id="h-related" className="text-xl">{cold ? "Protect it from power surges" : "Goes well with"}</h2>
+              {cold && (
+                <p className="soft max-w-measure">A stabiliser holds the voltage steady. Without one, surge damage isn’t covered by the warranty.</p>
+              )}
+            </div>
           </div>
-          <ul className="split-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[var(--grid-gap)] gap-y-10">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {related.map((r) => (
               <li key={r.id}><ProductCard product={r} /></li>
             ))}
           </ul>
         </section>
       )}
+
+      <HelpStrip
+        title="Still deciding? Ask us."
+        text={`Send us a photo of where the ${p.name.toLowerCase()} will go. We’ll check it fits and tell you the delivery cost to your door.`}
+        message={`Hello ABBY, I have a question about the ${p.brand} ${p.name} (${p.model}).`}
+      />
     </main>
   );
 }

@@ -37,53 +37,59 @@ export function CartView() {
       </PageHead>
 
       {count === 0 ? (
-        <div className="frame swiss gap-y-6">
-          <div className="split-body grid gap-6 justify-items-start">
-            <div className="flex flex-wrap gap-3">
-              <Link className="btn btn-secondary" href="/">Start shopping</Link>
-              <Link className="btn btn-outline" href="/c/fridges">Browse fridges</Link>
+        <div className="frame grid gap-6">
+          <div className="card-soft grid gap-5 md:grid-cols-[auto_1fr] md:items-center">
+            <div aria-hidden="true" className="photo bg-paper rounded-card size-28 hidden md:grid">
+              <ApplianceArt category="small-kitchen" label={false} className="w-3/4" />
             </div>
-            {saved.length > 0 && <SavedList ids={saved.map((l) => l.id)} />}
+            <div className="grid gap-4 justify-items-start">
+              <p className="text-md">Not sure where to start? Tell us what you need on WhatsApp and we’ll suggest a few.</p>
+              <div className="flex flex-wrap gap-3">
+                <Link className="btn btn-secondary" href="/">Start shopping</Link>
+                <Link className="btn btn-outline" href="/c/fridges">Browse fridges</Link>
+              </div>
+            </div>
           </div>
+          {saved.length > 0 && <div className="card"><SavedList ids={saved.map((l) => l.id)} /></div>}
         </div>
       ) : (
-        <div className="frame swiss gap-y-10">
-          <section className="col-span-4 lg:col-span-7" aria-label="Items in your cart">
-            <ul className="grid gap-8">
+        <div className="frame cols">
+          <section className="grid gap-4 min-w-0" aria-label="Items in your cart">
+            <ul className="grid gap-4">
               {active.map((l) => {
                 const p = byId(l.id)!;
                 return (
-                  <li key={l.id} className="grid grid-cols-[6rem_1fr] sm:grid-cols-[9rem_1fr_auto] gap-x-4 gap-y-3 items-start">
-                    <Link href={`/p/${p.slug}`} className="photo aspect-square row-span-2 sm:row-span-1">
+                  <li key={l.id} className="card !p-3 sm:!p-4 grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr_auto] gap-x-4 gap-y-3 items-start">
+                    <Link href={`/p/${p.slug}`} className="photo row-span-2 sm:row-span-1">
                       <ApplianceArt category={p.category} label={false} className="w-2/5" />
                     </Link>
                     <div className="grid gap-1 min-w-0">
-                      <p className="num text-xs uppercase">{p.brand} / {p.model}</p>
-                      <Link href={`/p/${p.slug}`} className="text-md strong leading-snug dim-hover break-words">{p.name}</Link>
-                      <p className="num text-sm">{formatPrice(p.price)} each</p>
+                      <p className="num text-xs soft">{p.brand}, {p.model}</p>
+                      <Link href={`/p/${p.slug}`} className="text-md font-display strong leading-snug hover:text-brand break-words">{p.name}</Link>
+                      <p className="num text-sm soft">{formatPrice(p.price)} each</p>
                       {p.stock > 0 && p.stock < l.qty && (
                         <p className="text-sm strong text-warning">Only {p.stock} in stock. We’ll call you about the rest.</p>
                       )}
                       {p.stock <= 0 && <p className="text-sm strong text-danger">Now out of stock. Save it for later or remove it.</p>}
-                      <div className="flex flex-wrap gap-x-4 mt-1">
+                      <div className="flex flex-wrap gap-x-4">
                         <button type="button" className="btn btn-quiet text-sm" onClick={() => cart.toggleSaved(l.id)}>Save for later</button>
                         <button type="button" className="btn btn-quiet text-sm" onClick={() => cart.remove(l.id)}>Remove</button>
                       </div>
                     </div>
                     <div className="col-start-2 sm:col-start-3 flex sm:flex-col items-center sm:items-end justify-between gap-3">
                       <QtyStepper id={l.id} qty={l.qty} name={p.name} />
-                      <p className="num strong text-md">{formatPrice(p.price * l.qty)}</p>
+                      <p className="num font-extrabold text-lg">{formatPrice(p.price * l.qty)}</p>
                     </div>
                   </li>
                 );
               })}
             </ul>
-            {saved.length > 0 && <div className="mt-16"><SavedList ids={saved.map((l) => l.id)} /></div>}
+            {saved.length > 0 && <div className="card mt-4"><SavedList ids={saved.map((l) => l.id)} /></div>}
           </section>
 
-          <aside className="col-span-4 lg:col-start-9 lg:col-span-4 grid gap-4 content-start lg:sticky lg:top-28 self-start" aria-label="Totals">
+          <aside className="card grid gap-4 content-start sticky-aside" aria-label="Totals">
             <div>
-              <label htmlFor={zid} className="label">Deliver to</label>
+              <label htmlFor={zid} className="label">Where should we deliver?</label>
               <ZoneSelect id={zid} value={zone} onChange={(z) => zoneStore.write(z)} />
             </div>
             <SummaryTable {...totals} />
@@ -100,7 +106,7 @@ export function CartView() {
             {active.some((l) => (byId(l.id)?.stock ?? 0) <= 0) && (
               <p className="text-sm strong text-danger">Remove or save the out-of-stock item to continue.</p>
             )}
-            <p className="text-sm">One delivery per order: the fee is set by your largest item. [Confirm with ABBY.]</p>
+            <p className="text-sm soft">One delivery per order: the fee is set by your largest item. [Confirm with ABBY.]</p>
           </aside>
         </div>
       )}
@@ -117,10 +123,10 @@ function SavedList({ ids }: { ids: string[] }) {
           const p = byId(id)!;
           return (
             <li key={id} className="flex flex-wrap items-center justify-between gap-3">
-              <Link href={`/p/${p.slug}`} className="link">{p.brand} {p.name}</Link>
+              <Link href={`/p/${p.slug}`} className="link font-semibold">{p.brand} {p.name}</Link>
               <span className="flex items-center gap-4">
                 <span className="num strong">{formatPrice(p.price)}</span>
-                <button type="button" className="btn btn-outline min-h-9 px-4 text-sm" onClick={() => cart.toggleSaved(id)} disabled={p.stock <= 0}>
+                <button type="button" className="btn btn-soft btn-sm" onClick={() => cart.toggleSaved(id)} disabled={p.stock <= 0}>
                   Move to cart
                 </button>
                 <button type="button" className="btn btn-quiet text-sm" onClick={() => cart.remove(id)}>Remove</button>

@@ -80,12 +80,12 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
   const clearAll = () => set((p) => ["brand", "size", "energy", "stock", "min", "max"].forEach((k) => p.delete(k)));
 
   const filters = (
-    <form className="grid gap-8 content-start" onSubmit={(e) => e.preventDefault()} aria-label="Filters">
+    <form className="grid gap-7 content-start" onSubmit={(e) => e.preventDefault()} aria-label="Filters">
       <fieldset key={`price-${min}-${max}`}>
-        <legend className="strong mb-2">Price (₦)</legend>
+        <legend className="font-display strong text-md mb-2">Price (₦)</legend>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label htmlFor={`${fid}-min`} className="text-sm">From</label>
+            <label htmlFor={`${fid}-min`} className="text-sm soft">From</label>
             <input
               id={`${fid}-min`}
               className="field num"
@@ -99,7 +99,7 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
             />
           </div>
           <div>
-            <label htmlFor={`${fid}-max`} className="text-sm">To</label>
+            <label htmlFor={`${fid}-max`} className="text-sm soft">To</label>
             <input
               id={`${fid}-max`}
               className="field num"
@@ -129,7 +129,7 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
         In stock only
       </label>
       {activeCount > 0 && (
-        <button type="button" className="btn btn-outline" onClick={clearAll}>
+        <button type="button" className="btn btn-soft" onClick={clearAll}>
           Clear all filters
         </button>
       )}
@@ -137,9 +137,9 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
   );
 
   return (
-    <div className="frame swiss gap-y-6">
+    <div className="frame cols cols-flip lg:[--aside-w:17rem]">
       {/* Filters: sidebar on desktop, toggled panel on mobile */}
-      <aside className="col-span-4 lg:col-span-3" aria-label="Filter products">
+      <aside className="sticky-aside" aria-label="Filter products">
         <button
           type="button"
           className="lg:hidden btn btn-outline btn-block"
@@ -149,32 +149,32 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
         >
           {filtersOpen ? "Hide filters" : `Filter${activeCount ? ` (${activeCount})` : ""}`}
         </button>
-        <div id={`${fid}-filters`} className={`${filtersOpen ? "block mt-6" : "hidden"} lg:block lg:sticky lg:top-28`}>
+        <div id={`${fid}-filters`} className={`${filtersOpen ? "block mt-4" : "hidden"} lg:block card !p-5`}>
           {filters}
         </div>
       </aside>
 
-      <section className="col-span-4 lg:col-start-4 lg:col-span-9 grid gap-6 content-start" aria-label="Products">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <section className="grid gap-5 content-start min-w-0" aria-label="Products">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-paper rounded-card shadow-card px-4 py-2">
           <p role="status" className="strong num">
             {results.length} {results.length === 1 ? "product" : "products"}
-            {activeCount > 0 && <span className="font-normal"> (filtered from {items.length})</span>}
+            {activeCount > 0 && <span className="font-normal soft"> (filtered from {items.length})</span>}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <label className="flex items-center gap-2 text-sm">
-              <span>Sort</span>
-              <select className="field w-auto min-w-48" value={sort} onChange={(e) => set((p) => (e.target.value === "recommended" ? p.delete("sort") : p.set("sort", e.target.value)))}>
+              <span className="soft">Sort</span>
+              <select className="field w-auto min-w-48 min-h-[var(--tap)] rounded-pill" value={sort} onChange={(e) => set((p) => (e.target.value === "recommended" ? p.delete("sort") : p.set("sort", e.target.value)))}>
                 {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
               </select>
             </label>
-            <div role="group" aria-label="Layout" className="flex">
+            <div role="group" aria-label="Layout" className="flex bg-mint rounded-pill p-1">
               {(["grid", "list"] as const).map((v) => (
                 <button
                   key={v}
                   type="button"
                   aria-pressed={view === v}
                   onClick={() => set((p) => (v === "grid" ? p.delete("view") : p.set("view", v)))}
-                  className={`btn rounded-none px-4 ${view === v ? "btn-secondary" : "btn-outline"}`}
+                  className={`btn btn-sm min-h-9 ${view === v ? "btn-secondary" : "bg-transparent text-ink"}`}
                 >
                   {v === "grid" ? "Grid" : "List"}
                 </button>
@@ -183,30 +183,30 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
           </div>
         </div>
 
-        {/* Active filter chips: red outline = active (accent for small details) */}
+        {/* Active filter chips: tap to remove */}
         {activeCount > 0 && (
           <ul className="flex flex-wrap gap-2" aria-label="Active filters">
             {[...brands.map((v) => ["brand", v, v]), ...sizes.map((v) => ["size", v, items.find((p) => sizeKey(p) === v) ? sizeLabel(items.find((p) => sizeKey(p) === v)!) : v]), ...energy.map((v) => ["energy", v, `Energy ${v}`])].map(([k, v, label]) => (
               <li key={`${k}-${v}`}>
-                <button type="button" className="btn btn-outline min-h-9 px-3 text-sm shadow-[inset_0_0_0_var(--rule-width)_var(--accent)]" onClick={() => toggleMulti(k, v)} aria-label={`Remove filter ${label}`}>
+                <button type="button" className="chip chip-soft min-h-9 px-4" onClick={() => toggleMulti(k, v)} aria-label={`Remove filter ${label}`}>
                   {label} ×
                 </button>
               </li>
             ))}
             {inStock && (
-              <li><button type="button" className="btn btn-outline min-h-9 px-3 text-sm shadow-[inset_0_0_0_var(--rule-width)_var(--accent)]" onClick={() => set((p) => p.delete("stock"))}>In stock ×</button></li>
+              <li><button type="button" className="chip chip-soft min-h-9 px-4" onClick={() => set((p) => p.delete("stock"))}>In stock ×</button></li>
             )}
             {(min || max) ? (
-              <li><button type="button" className="btn btn-outline min-h-9 px-3 text-sm num shadow-[inset_0_0_0_var(--rule-width)_var(--accent)]" onClick={() => set((p) => { p.delete("min"); p.delete("max"); })}>{formatPrice(min)}–{max ? formatPrice(max) : "any"} ×</button></li>
+              <li><button type="button" className="chip chip-soft min-h-9 px-4 num" onClick={() => set((p) => { p.delete("min"); p.delete("max"); })}>{formatPrice(min)}–{max ? formatPrice(max) : "any"} ×</button></li>
             ) : null}
           </ul>
         )}
 
         {results.length === 0 ? (
-          <div className="bg-surface p-6 sm:p-10 grid gap-4 justify-items-start">
+          <div className="card-soft grid gap-4 justify-items-start">
             <h2 className="text-xl">No products match these filters</h2>
-            <p className="max-w-measure">
-              Try a wider price range or fewer brands. {emptyHint}
+            <p className="max-w-measure soft">
+              Try a wider price range or fewer brands. Or tell us what you’re after and we’ll check stock for you. {emptyHint}
             </p>
             <div className="flex flex-wrap gap-3">
               <button type="button" className="btn btn-secondary" onClick={clearAll}>Clear all filters</button>
@@ -217,8 +217,8 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
           <ul
             className={
               view === "grid"
-                ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-[var(--grid-gap)] gap-y-12"
-                : "grid gap-8"
+                ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
+                : "grid gap-4"
             }
           >
             {results.map((p, i) => (
@@ -249,7 +249,7 @@ function Facet({
   if (options.length < 2) return null;
   return (
     <fieldset>
-      <legend className="strong mb-2">{legend}</legend>
+      <legend className="font-display strong text-md mb-1">{legend}</legend>
       <ul className="grid">
         {options.map((o) => (
           <li key={o.value}>
@@ -266,12 +266,12 @@ function Facet({
 
 export function ListingFallback() {
   return (
-    <div className="frame swiss gap-y-6" aria-busy="true" aria-label="Loading products">
-      <div className="col-span-4 lg:col-span-3 skeleton h-64" />
-      <ul className="col-span-4 lg:col-start-4 lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-[var(--grid-gap)]">
+    <div className="frame cols cols-flip lg:[--aside-w:17rem]" aria-busy="true" aria-label="Loading products">
+      <div className="skeleton h-64 rounded-card" />
+      <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} className="grid gap-2">
-            <div className="skeleton aspect-[4/5]" />
+          <li key={i} className="grid gap-2 bg-paper rounded-card p-3">
+            <div className="skeleton aspect-square" />
             <div className="skeleton h-5 w-2/3" />
             <div className="skeleton h-5 w-1/3" />
           </li>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { categories } from "@/data/products";
+import { categories, type CategoryId } from "@/data/products";
+import { ApplianceArt, CategoryIcon } from "./ApplianceArt";
 
 /** Shared layout for 404 / offline / error: same care as the home page. */
 export function StatePage({
@@ -7,32 +8,40 @@ export function StatePage({
   title,
   children,
   actions,
+  art = "fans",
 }: {
   code?: string;
   title: string;
   children: React.ReactNode;
   actions?: React.ReactNode;
+  art?: CategoryId;
 }) {
   return (
-    <main className="frame swiss gap-y-10 pt-10 pb-6 sm:pt-16">
-      {code && (
-        <p aria-hidden="true" className="col-span-4 lg:col-span-12 display text-mega leading-[0.8] num">
-          {code}
-          <span className="text-accent">.</span>
-        </p>
-      )}
-      <h1 className="split-head text-2xl">{title}</h1>
-      <div className="split-body grid gap-6 content-start">
-        <div className="text-md max-w-measure grid gap-3">{children}</div>
-        {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
-        <nav aria-label="Categories">
-          <ul className="flex flex-wrap gap-x-6">
-            {categories.map((c) => (
-              <li key={c.id}><Link className="link tap" href={`/c/${c.id}`}>{c.name}</Link></li>
-            ))}
-          </ul>
-        </nav>
+    <main className="frame pt-6">
+      <div className="card grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_16rem] md:items-center lg:p-12">
+        <div className="grid grid-cols-1 gap-5 content-start min-w-0">
+          {code && <p className="badge justify-self-start num">Error {code}</p>}
+          <h1 className="text-2xl">{title}</h1>
+          <div className="text-md grid grid-cols-1 gap-3 max-w-measure">{children}</div>
+          {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+        </div>
+        <div aria-hidden="true" className="photo hidden md:grid bg-mint rounded-card">
+          <ApplianceArt category={art} label={false} className="w-3/4" />
+        </div>
       </div>
+      <nav aria-label="Categories" className="mt-8">
+        <h2 className="text-lg mb-3">Or pick a category</h2>
+        <ul className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <li key={c.id}>
+              <Link className="chip" href={`/c/${c.id}`}>
+                <span className="chip-icon"><CategoryIcon category={c.id} className="size-4" /></span>
+                {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </main>
   );
 }

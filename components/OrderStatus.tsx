@@ -23,41 +23,42 @@ export function OrderDetail({ order: o, isNew }: { order: Order; isNew?: boolean
   const at = STEPS.findIndex((s) => s.id === o.status);
   const zone = zones.find((z) => z.id === o.address.zone)?.name;
   return (
-    <div className="frame swiss gap-y-12">
-      <header className="col-span-4 lg:col-span-12 grid gap-3 pt-8">
-        <h1 className="text-2xl">{isNew ? "Thank you. Your order is in." : `Order ${o.id}`}</h1>
-        <p className="text-xl num">
-          Order number <strong>{o.id}</strong>
+    <div className="frame grid gap-5 pt-6">
+      <header className="card-soft grid gap-3">
+        <h1 className="text-2xl">{isNew ? "Thank you! Your order is in." : `Order ${o.id}`}</h1>
+        <p className="text-lg num">
+          Order number <strong className="bg-sun rounded-pill px-3 py-0.5">{o.id}</strong>
         </p>
-        <p className="text-md max-w-measure">
+        <p className="text-md soft max-w-measure">
           Keep this number. You’ll need it to track the order or claim the warranty. {isNew && "We’ve also sent it to your email and phone [confirm]."}
         </p>
       </header>
 
-      <section className="split-head" aria-labelledby="h-status">
+      <div className="cols cols-flip">
+      <section className="card" aria-labelledby="h-status">
         <h2 id="h-status" className="text-xl mb-6">Status</h2>
         <ol className="grid gap-6">
           {STEPS.map((s, i) => {
             const done = i <= at;
             return (
               <li key={s.id} aria-current={i === at ? "step" : undefined} className="grid grid-cols-[1.25rem_1fr] gap-3">
-                <span aria-hidden="true" className={`mt-1 size-4 ${done ? (i === at ? "bg-accent" : "bg-ink") : "shadow-[inset_0_0_0_var(--rule-width)_var(--ink)]"}`} />
+                <span aria-hidden="true" className={`mt-1 size-5 rounded-pill ${done ? (i === at ? "bg-sun shadow-[inset_0_0_0_var(--field-width)_var(--brand)]" : "bg-brand") : "bg-mint"}`} />
                 <span>
                   <span className="strong block">
                     {s.label}
                     <span className="sr-only">{done ? (i === at ? " (current step)" : " (done)") : " (not yet)"}</span>
                   </span>
-                  <span className="text-sm">{s.text}</span>
+                  <span className="text-sm soft">{s.text}</span>
                 </span>
               </li>
             );
           })}
         </ol>
-        <p className="text-sm mt-6">Live status updates need the order system to be connected. [Backend placeholder.]</p>
+        <p className="text-sm soft mt-6">Live status updates need the order system to be connected. [Backend placeholder.]</p>
       </section>
 
-      <div className="split-body grid gap-10 content-start">
-        <section aria-labelledby="h-next" className="grid gap-3">
+      <div className="grid gap-5 content-start min-w-0">
+        <section aria-labelledby="h-next" className="card grid gap-3">
           <h2 id="h-next" className="text-xl">What happens next</h2>
           <p className="text-md">
             {o.delivery === "pickup"
@@ -67,29 +68,34 @@ export function OrderDetail({ order: o, isNew }: { order: Order; isNew?: boolean
           <p className="text-md">{PAY[o.paymentState]}</p>
         </section>
 
-        <table className="plate">
-          <caption>Order {o.id}</caption>
+        <div className="card !p-4">
+        <table className="facts">
+          <caption><span>Your order</span><span className="num">{o.id}</span></caption>
           <tbody>
             {o.lines.map((l) => (
               <tr key={l.id}>
-                <th scope="row" className="!whitespace-normal">{l.name} <span className="num">× {l.qty}</span></th>
+                <th scope="row">{l.name} <span className="num">× {l.qty}</span></th>
                 <td>{formatPrice(l.price * l.qty)}</td>
               </tr>
             ))}
             <tr><th scope="row">{o.delivery === "pickup" ? "Collection" : "Delivery"}</th><td>{o.deliveryFee ? formatPrice(o.deliveryFee) : "Free"}</td></tr>
-            <tr><th scope="row" className="strong">Total</th><td>{formatPrice(o.total)}</td></tr>
             {o.paymentRef && <tr><th scope="row">Paystack reference</th><td className="break-all">{o.paymentRef}</td></tr>}
           </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td>{formatPrice(o.total)}</td></tr>
+          </tfoot>
         </table>
+        </div>
 
-        <section aria-labelledby="h-help" className="grid gap-2">
+        <section aria-labelledby="h-help" className="card-brand grid gap-3">
           <h2 id="h-help" className="text-lg">Questions about this order?</h2>
-          <p>
-            <a className="link" href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`Hello ABBY, about order ${o.id}`)}`}>WhatsApp {store.whatsappDisplay}</a>
-            {" "}or <a className="link" href={store.phoneHref}>call {store.phone}</a>.
+          <p className="flex flex-wrap gap-3">
+            <a className="btn btn-primary" href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`Hello ABBY, about order ${o.id}`)}`}>Chat on WhatsApp</a>
+            <a className="btn btn-outline" href={store.phoneHref}>Call {store.phone}</a>
           </p>
           <p><Link className="link" href="/">Continue shopping</Link></p>
         </section>
+      </div>
       </div>
     </div>
   );

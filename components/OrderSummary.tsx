@@ -23,12 +23,12 @@ export function SummaryTable({
   pickup,
 }: ReturnType<typeof useTotals> & { pickup?: boolean }) {
   return (
-    <table className="plate">
-      <caption>Order summary</caption>
+    <table className="facts">
+      <caption><span>Order summary</span></caption>
       <tbody>
         {items.map(({ product: p, qty }) => (
           <tr key={p.id}>
-            <th scope="row" className="!whitespace-normal">
+            <th scope="row">
               {p.brand} {p.name} <span className="num">× {qty}</span>
             </th>
             <td className="whitespace-nowrap">{formatPrice(p.price * qty)}</td>
@@ -39,16 +39,18 @@ export function SummaryTable({
           <td>{formatPrice(subtotal)}</td>
         </tr>
         <tr>
-          <th scope="row" className="!whitespace-normal">
+          <th scope="row">
             {pickup ? "Collect from the shop" : <>Delivery, <span className="num">{days[0]}–{days[1]}</span> working days</>}
           </th>
           <td>{fee === 0 ? "Free" : formatPrice(fee)}</td>
         </tr>
-        <tr>
-          <th scope="row" className="strong text-md">Total</th>
-          <td className="text-md">{formatPrice(total)}</td>
-        </tr>
       </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Total</th>
+          <td>{formatPrice(total)}</td>
+        </tr>
+      </tfoot>
     </table>
   );
 }

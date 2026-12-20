@@ -1,33 +1,23 @@
 /*
- * ABBY design tokens: neo-Swiss.
+ * ABBY design tokens: "Warm & helpful".
  *
- * Source: Taste extraction of https://terms.world/products
- * (design/system.json, extraction 68636a8b-d7ed-43ea-9b8b-78bcce9e5843).
- * terms.world/ was also Taste's top "Swiss" match for the neo-Swiss search
- * (search session ses_cf8aaa077b7d49a5a167f5496343b3ff).
+ * Direction: a friendly neighbourhood appliance shop. Calm deep green for
+ * trust, one sunny yellow for the thing you came to do (add to cart, pay),
+ * soft rounded cards on a faintly green page, and helper text that talks
+ * like a person ("Not sure? Ask us").
  *
- * From the reference, mapped to roles below:
- *   colors.baseline        Ink Black #000 / Paper White #FFF  -> --ink / --paper (strict: no grey text)
- *   search palette         secondary #FF0000                  -> --accent #E60000 (nearest red with AA white text)
- *   typography             one neo-grotesque, tabular-nums    -> one family (Archivo), --num-variant
- *   typography.highlights  2.25px underlines                  -> --underline-thickness
- *   layout.grid.gutter     0.5em, strict grid                 -> --grid-gap, 12-column --grid-cols
- *   elevation.borders      2px solid #000                     -> --rule-width (tables + form fields only)
- *   elevation.shadows      0 0 2rem rgba(0,0,0,.2)            -> --elev-float (drawers / menus only)
- *   actions                rounded-full pills                 -> --radius-action
- *   surfaces               flat, square, no gradients         -> --radius-surface: 0
- *   brand_signature        oversized logotype, tight tracking -> --fs-mega, --ls-display
+ * Signature: the "Quick facts" card, a rounded rating-plate panel with a
+ * green header band on every product, plus a big green WhatsApp help strip.
  *
- * Neo-Swiss rules layered on top: flush-left, ragged-right; asymmetric
- * 4/8 column splits; hierarchy from size and weight, never from grey;
- * tight negative tracking on display sizes; red only for the main action.
+ * Designed by hand (no Taste reference for this round). Every colour pair the
+ * site uses is checked by scripts/contrast.mjs, which reads this file.
  *
  * Components read ONLY these variables (directly, or through the Tailwind
  * aliases in app/globals.css). No raw colours, sizes or durations elsewhere.
  */
 
 :root {
-  /* ── Spacing (4px base; reference gutter 0.5em = --space-2) ── */
+  /* ── Spacing (4px base) ── */
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -39,78 +29,85 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --space-10: 8rem;
-  --grid-cols: 12;
-  --grid-gap: var(--space-2);
-  --page-gutter: clamp(var(--space-4), 3.5vw, var(--space-7));
-  --page-max: 96rem;
-  --measure: 36rem;
+  --grid-gap: var(--space-4);
+  --page-gutter: clamp(var(--space-4), 3vw, var(--space-6));
+  --page-max: 80rem;
+  --measure: 38rem;
   --tap: 2.75rem; /* 44px */
-  --header-h: 3.5rem;
+  --header-h: 4rem;
+  --aside-w: 24rem;
 
-  /* ── Type: one family, a steep Swiss scale ── */
-  --fs-xs: 0.8125rem;                                   /* 13 legal only */
-  --fs-sm: 1rem;                                        /* 16 (verify round 1: 15px read as off-brand and small on phones) */
-  --fs-base: clamp(1.0625rem, 0.97rem + 0.35vw, 1.2rem); /* body = reference 1.2rem on desktop, 17px on phones */
-  --fs-md: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --fs-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
-  --fs-xl: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
-  --fs-2xl: clamp(2.125rem, 1.3rem + 3.4vw, 4rem);
-  --fs-3xl: clamp(2.75rem, 1.2rem + 6.6vw, 7.5rem);
-  --fs-mega: clamp(5rem, 0.5rem + 23vw, 24rem);
-  --lh-tight: 0.92;
-  --lh-snug: 1.15;
-  --lh-body: 1.5;
-  --ls-display: -0.045em;
-  --ls-heading: -0.02em;
-  --ls-caps: 0.02em;
-  --wdth-display: 88;   /* Archivo width axis: semi-condensed for display */
-  --wdth-body: 100;
-  --wght-display: 650;
-  --wght-strong: 600;
+  /* ── Type: Bricolage Grotesque for headings and prices, Nunito for reading ── */
+  --fs-xs: 0.875rem;                                    /* 14 small print */
+  --fs-sm: 1rem;                                        /* 16 helper text */
+  --fs-base: 1.0625rem;                                 /* 17 body */
+  --fs-md: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);   /* 18–20 */
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20–24 */
+  --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);          /* 24–32 */
+  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);     /* 30–44 */
+  --fs-3xl: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);    /* 36–60 */
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+  --ls-display: -0.025em;
+  --ls-heading: -0.015em;
+  --wght-body: 500;
+  --wght-strong: 700;
+  --wght-display: 700;
+  --wdth-display: 92;  /* Bricolage width axis: a touch narrower for big headings */
   --num-variant: tabular-nums;
-  --underline-thickness: 2.25px;
-  --underline-offset: 0.16em;
+  --underline-thickness: 2px;
+  --underline-offset: 0.18em;
 
-  /* ── Radii ── */
-  --radius-surface: 0;
-  --radius-control: 0;
-  --radius-action: 999px;
+  /* ── Radii: soft and rounded ── */
+  --radius-card: 1.5rem;      /* 24 cards and panels */
+  --radius-inner: 1rem;       /* 16 photo frames inside cards */
+  --radius-control: 0.875rem; /* 14 fields */
+  --radius-pill: 999px;       /* buttons, chips, search */
 
   /* ── Lines: tables + form fields only ── */
-  --rule-width: 2px;
+  --field-width: 2px;
   --hairline: 1px;
 
-  /* ── Elevation ── */
-  --elev-float: 0 0 2rem rgb(0 0 0 / 0.2);
+  /* ── Elevation: soft green-tinted shadows ── */
+  --elev-card: 0 1px 2px rgb(18 38 28 / 0.05), 0 6px 20px rgb(18 38 28 / 0.06);
+  --elev-lift: 0 2px 4px rgb(18 38 28 / 0.06), 0 14px 32px rgb(18 38 28 / 0.1);
+  --elev-float: 0 12px 40px rgb(18 38 28 / 0.18);
+  --lift: -3px;
 
   /* ── Motion: 150–300ms, opacity/transform only ── */
   --dur-fast: 150ms;
   --dur-base: 220ms;
   --dur-slow: 300ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-  --hover-dim: 0.6;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* ── Font role ── */
-  --ff-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  /* ── Font roles ── */
+  --ff-display: var(--font-bricolage), "Trebuchet MS", sans-serif;
+  --ff-body: var(--font-nunito), "Segoe UI", system-ui, sans-serif;
 
   /* ── Colour roles ── */
-  --paper: #ffffff;
-  --ink: #000000;
-  --surface: #f2f2f2;        /* quiet section ground */
-  --photo-ground: #ebebeb;   /* flat product-photo ground (matches reference photography) */
-  --rule: #000000;
-  --field-border: #000000;   /* reference: 2px black form borders */
-  --accent: #e60000;         /* Swiss red: main action, focus, active filter, footer marks */
-  --on-accent: #ffffff;
-  --focus: #e60000;
-  --inverse: #000000;
-  --on-inverse: #ffffff;
-  --success: #0a6b2f;
+  --paper: #ffffff;          /* cards */
+  --canvas: #f4f7f4;         /* page background, faint green */
+  --mint: #e2f0e7;           /* soft panels, chips */
+  --photo-ground: #edf2ee;   /* product photo frame */
+  --ink: #12261c;            /* text: deep green-black */
+  --ink-soft: #3e5348;       /* helper text (7:1+ on every light ground) */
+  --brand: #0e5a3a;          /* deep green: links, secondary buttons, footer, help strip */
+  --on-brand: #ffffff;
+  --on-brand-soft: #cde5d7;  /* helper text on green */
+  --sun: #ffc629;            /* sunny yellow: the main action only, plus small highlights */
+  --on-sun: #12261c;
+  --sun-soft: #fff1c2;       /* deal badge ground */
+  --field-border: #6b7f74;   /* 3:1+ on paper and canvas */
+  --focus: #0e5a3a;
+  --focus-on-brand: #ffc629;
+  --success: #17703f;
   --danger: #b3261e;
+  --danger-soft: #fdecea;
   --warning-ink: #7a4a00;
-  --selection-bg: #000000;
-  --selection-ink: #ffffff;
-  --scrim: rgb(0 0 0 / 0.5);
+  --selection-bg: #ffc629;
+  --selection-ink: #12261c;
+  --scrim: rgb(18 38 28 / 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,5 +115,6 @@
     --dur-fast: 0ms;
     --dur-base: 0ms;
     --dur-slow: 0ms;
+    --lift: 0px;
   }
 }

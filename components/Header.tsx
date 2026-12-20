@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "@/data/products";
-import { store } from "@/lib/store";
+import { store, waLink } from "@/lib/store";
+import { CategoryIcon } from "./ApplianceArt";
 import { CartLink, SearchBox } from "./client";
 
 const secondary = [
@@ -43,50 +44,53 @@ export function Header() {
   const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
-    <header className="sticky top-0 z-40 bg-paper">
-      <div className="frame swiss items-center min-h-[var(--header-h)]">
-        <Link
-          href="/"
-          className="col-span-2 lg:col-span-2 text-xl tracking-display leading-none strong tap"
-          style={{ fontVariationSettings: '"wdth" var(--wdth-display)' }}
-          aria-label="ABBY, home"
-        >
-          ABBY
-        </Link>
-        <div className="hidden lg:block lg:col-start-3 lg:col-span-5">
+    <>
+      <header className="sticky top-0 z-40 bg-canvas">
+        <div className="frame flex items-center gap-3 sm:gap-6 min-h-[var(--header-h)]">
+          <Link href="/" className="logo tap shrink-0" aria-label="abby, home">
+            abby
+          </Link>
+          <div className="hidden lg:block flex-1 max-w-2xl">
+            <SearchBox />
+          </div>
+          <nav aria-label="Account and help" className="ml-auto flex items-center gap-1 sm:gap-2">
+            {secondary.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={current(l.href)}
+                className="hidden lg:inline-flex tap px-3 rounded-pill strong text-sm hover:bg-mint aria-[current=page]:bg-mint aria-[current=page]:text-brand transition-colors duration-[var(--dur-fast)]"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <CartLink />
+            <button
+              ref={toggle}
+              type="button"
+              className="lg:hidden btn btn-soft btn-sm"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </nav>
+        </div>
+        {/* Phones: search always visible under the bar */}
+        <div className={`lg:hidden frame pb-3 ${path === "/" ? "hidden" : ""}`}>
           <SearchBox />
         </div>
-        <nav aria-label="Account and help" className="col-span-2 lg:col-span-5 flex justify-end items-center gap-5 text-sm">
-          {secondary.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={current(l.href)} className="hidden lg:inline-flex tap dim-hover aria-[current=page]:underline underline-offset-4 decoration-[length:var(--underline-thickness)]">
-              {l.label}
-            </Link>
-          ))}
-          <CartLink />
-          <button
-            ref={toggle}
-            type="button"
-            className="lg:hidden tap strong"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-        </nav>
-      </div>
+      </header>
 
-      <nav aria-label="Categories" className="hidden lg:block frame">
-        <ul className="flex flex-wrap gap-x-6 text-sm">
+      <nav aria-label="Categories" className="frame">
+        <ul className="scroll-row xl:justify-between">
           {categories.map((c) => {
             const href = `/c/${c.id}`;
             return (
               <li key={c.id}>
-                <Link
-                  href={href}
-                  aria-current={current(href)}
-                  className="tap dim-hover aria-[current=page]:text-accent aria-[current=page]:strong"
-                >
+                <Link href={href} aria-current={current(href)} className="chip">
+                  <span className="chip-icon xl:max-2xl:hidden"><CategoryIcon category={c.id} className="size-4" /></span>
                   {c.name}
                 </Link>
               </li>
@@ -95,46 +99,47 @@ export function Header() {
         </ul>
       </nav>
 
-      {/* Mobile: search always visible under the bar */}
-      <div className="lg:hidden frame pb-2">
-        <SearchBox />
-      </div>
-
       {open && (
         <div
           id="mobile-menu"
           ref={panel}
-          className="lg:hidden fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 bg-paper overflow-y-auto fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="lg:hidden fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 bg-canvas overflow-y-auto fade-in"
         >
-          <div className="frame py-6 grid gap-8">
+          <div className="frame py-5 grid gap-6">
             <nav aria-label="Categories (menu)">
-              <ul className="grid">
+              <ul className="grid grid-cols-2 gap-2">
                 {categories.map((c) => (
                   <li key={c.id}>
-                    <Link href={`/c/${c.id}`} aria-current={current(`/c/${c.id}`)} className="tap w-full text-xl tracking-heading aria-[current=page]:text-accent">
+                    <Link href={`/c/${c.id}`} aria-current={current(`/c/${c.id}`)} className="chip w-full whitespace-normal">
+                      <span className="chip-icon"><CategoryIcon category={c.id} className="size-4" /></span>
                       {c.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-            <ul className="grid text-md">
-              {[...secondary, { href: "/compare", label: "Compare" }, { href: "/about", label: "About ABBY" }].map((l) => (
+            <ul className="card grid py-3">
+              {[...secondary, { href: "/compare", label: "Compare products" }, { href: "/about", label: "About ABBY" }].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} aria-current={current(l.href)} className="tap w-full">
+                  <Link href={l.href} aria-current={current(l.href)} className="tap w-full text-md strong aria-[current=page]:text-brand">
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="text-sm">
-              <a className="link" href={store.phoneHref}>Call {store.phone}</a>
-              <br />
-              <a className="link" href={`https://wa.me/${store.whatsapp}`}>WhatsApp {store.whatsappDisplay}</a>
-            </p>
+            <div className="card-brand grid gap-3">
+              <p className="text-lg font-display strong">Not sure? Ask us.</p>
+              <a className="btn btn-primary" href={waLink("Hello ABBY, I need help choosing.")} target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </a>
+              <a className="link justify-self-start" href={store.phoneHref}>Call {store.phone}</a>
+            </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
