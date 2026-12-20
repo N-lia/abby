@@ -95,7 +95,16 @@ Concept stage:
 | 1 | Concept C | off_brand | 2 | 4 | 0 |
 | 2 | Concept A, grey text → black | off_brand | 2 | 2 | 0 |
 
-Neo-Swiss store: see “Verify, neo-Swiss” below.
+Neo-Swiss store (live GitHub Pages URLs):
+
+| Round | Page | Verdict | P1 | P2 | P3 |
+| - | - | - | - | - | - |
+| 1 | Home | off_brand | 1 | 3 | 1 |
+| 1 | Product (AB-RF345) | off_brand | 1 | 3 | 1 |
+| 2 | Home, body 1.2rem and small text 16px | off_brand | 1 | 3 | 0 |
+
+Round 1 → 2: body text raised to the reference’s 1.2rem (19.2px), which cleared the line-height finding. The P2 “paragraph size 16px vs 19.2px” finding remains because most paragraphs on the page are 16px card text (stock lines, blurbs). Making those 19.2px would crowd product cards on 360px phones, so they stay at 16px.
+Verify was stopped there: the trial account has 8 credits left, and a check costs 10.
 
 The remaining findings are deliberate: the fonts aren’t NHG (Neue Haas Grotesk, a commercial typeface; copying it would make ABBY a lookalike), the brief requires one accent colour, and the grey photo ground matches the reference’s photography.
 
