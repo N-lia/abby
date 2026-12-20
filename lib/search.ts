@@ -23,6 +23,26 @@ const ALIASES: Record<string, string> = {
   washer: "washing machine",
   stabilizer: "stabiliser",
   microwave: "microwaves",
+  phone: "smartphone",
+  phones: "smartphone",
+  mobile: "smartphone",
+  handset: "smartphone",
+  laptop: "laptops",
+  notebook: "laptops",
+  computer: "laptops",
+  pc: "laptops",
+  tablet: "tablets",
+  tab: "tablets",
+  ipad: "tablets",
+  earbuds: "earbuds",
+  earpiece: "earbuds",
+  airpods: "earbuds",
+  headphone: "headphones",
+  headset: "headphones",
+  speaker: "speaker",
+  watch: "smartwatch",
+  powerbank: "power bank",
+  charger: "charger",
 };
 
 const index = products.map((p) => ({
@@ -83,4 +103,4 @@ export function searchProducts(q: string, limit = 50): Product[] {
     .map((r) => r.p);
 }
 
-export const popularSearches = ["Double-door fridge", "1.5HP inverter AC", "55 inch TV", "Chest freezer", "Stabiliser", "Generator"];
+export const popularSearches = ["Double-door fridge", "Phone", "1.5HP inverter AC", "Laptop", "Power bank", "55 inch TV", "Chest freezer", "Stabiliser", "Earbuds", "Generator"];

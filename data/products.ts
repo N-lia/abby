@@ -12,13 +12,21 @@ export type CategoryId =
   | "air-conditioners"
   | "fans"
   | "small-kitchen"
-  | "power";
+  | "power"
+  | "phones"
+  | "laptops"
+  | "tablets"
+  | "audio"
+  | "wearables"
+  | "accessories";
 
 export type ZoneId = "lagos-mainland" | "lagos-island" | "abuja" | "other-states";
 
 export interface Category {
   id: CategoryId;
   name: string;
+  /** "home" = large household appliances; "gadgets" = phones, laptops and personal electronics. */
+  group: "home" | "gadgets";
   /** One-line plain description used on category tiles. */
   blurb: string;
 }
@@ -67,20 +75,34 @@ export const zones: { id: ZoneId; name: string }[] = [
 ];
 
 export const categories: Category[] = [
-  { id: "fridges", name: "Fridges", blurb: "Single door, double door and side-by-side." },
-  { id: "freezers", name: "Freezers", blurb: "Chest and upright, for home and shop." },
-  { id: "tvs", name: "TVs", blurb: "From 32-inch bedroom sets to 75-inch smart TVs." },
-  { id: "washing-machines", name: "Washing machines", blurb: "Top load, front load and twin tub." },
-  { id: "air-conditioners", name: "Air conditioners", blurb: "Split units from 1HP to 2.5HP." },
-  { id: "fans", name: "Fans", blurb: "Standing, ceiling and rechargeable." },
-  { id: "small-kitchen", name: "Blenders & microwaves", blurb: "Blenders, microwaves and kettles." },
-  { id: "power", name: "Generators & inverters", blurb: "Backup power for light and heavy loads." },
+  { id: "fridges", group: "home", name: "Fridges", blurb: "Single door, double door and side-by-side." },
+  { id: "freezers", group: "home", name: "Freezers", blurb: "Chest and upright, for home and shop." },
+  { id: "tvs", group: "home", name: "TVs", blurb: "From 32-inch bedroom sets to 75-inch smart TVs." },
+  { id: "washing-machines", group: "home", name: "Washing machines", blurb: "Top load, front load and twin tub." },
+  { id: "air-conditioners", group: "home", name: "Air conditioners", blurb: "Split units from 1HP to 2.5HP." },
+  { id: "fans", group: "home", name: "Fans", blurb: "Standing, ceiling and rechargeable." },
+  { id: "small-kitchen", group: "home", name: "Blenders & microwaves", blurb: "Blenders, microwaves and kettles." },
+  { id: "power", group: "home", name: "Generators & inverters", blurb: "Backup power for light and heavy loads." },
+  { id: "phones", group: "gadgets", name: "Phones", blurb: "Smartphones for every budget, dual SIM." },
+  { id: "laptops", group: "gadgets", name: "Laptops", blurb: "For school, work and design." },
+  { id: "tablets", group: "gadgets", name: "Tablets", blurb: "For reading, classes and kids." },
+  { id: "audio", group: "gadgets", name: "Headphones & speakers", blurb: "Earbuds, headphones and Bluetooth speakers." },
+  { id: "wearables", group: "gadgets", name: "Smartwatches", blurb: "Fitness bands and smartwatches." },
+  { id: "accessories", group: "gadgets", name: "Power banks & chargers", blurb: "Stay charged through power cuts." },
 ];
+
+export const categoryGroups = [
+  { id: "home", name: "Home appliances" },
+  { id: "gadgets", name: "Phones & gadgets" },
+] as const;
 
 const STD_WARRANTY =
   "Covers manufacturing faults in parts and labour. Does not cover power-surge damage without a stabiliser, physical damage or unauthorised repairs.";
 const COMPRESSOR_WARRANTY =
   "Parts and labour for manufacturing faults; the compressor is covered for the full term. Power-surge damage is covered only when used with a stabiliser.";
+
+const GADGET_WARRANTY =
+  "Covers manufacturing faults in parts and labour. Does not cover cracked screens, liquid damage or unauthorised repairs. Batteries are covered for 6 months [confirm].";
 
 function delivery(base: number, heavy = false): Record<ZoneId, DeliveryEstimate> {
   const k = heavy ? 2 : 1;
@@ -514,6 +536,260 @@ const seeds: Seed[] = [
     dimensions: { widthCm: 44, depthCm: 36, heightCm: 38 }, weightKg: 23,
     warrantyMonths: 6, warrantyTerms: STD_WARRANTY, deliveryBase: 5000,
     related: ["ab-sv1000"],
+  },
+  // ── Phones ───────────────────────────────────────────────
+  {
+    model: "AB-PH128", name: "6.7\" smartphone, 128GB, 5G", brand: "Brand A",
+    category: "phones", price: 389000, oldPrice: 419000, stock: 18,
+    plate: [
+      { label: "Storage", value: "128 GB" }, { label: "RAM", value: "8 GB" },
+      { label: "Battery", value: "5,000 mAh" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Screen": "6.7\", 120 Hz", "Storage": "128 GB, microSD up to 1 TB", "RAM": "8 GB",
+      "Network": "5G, dual SIM", "Main camera": "50 MP", "Front camera": "16 MP",
+      "Battery": "5,000 mAh, 33 W fast charging", "In the box": "Phone, cable, charger, case",
+    },
+    dimensions: { widthCm: 7.7, depthCm: 0.8, heightCm: 16.5 }, weightKg: 0.2,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 2000,
+    related: ["ab-pb20", "ab-eb30", "ab-sw7"],
+  },
+  {
+    model: "AB-PH64", name: "6.5\" smartphone, 64GB, 4G", brand: "Brand B",
+    category: "phones", price: 129000, stock: 40,
+    plate: [
+      { label: "Storage", value: "64 GB" }, { label: "RAM", value: "4 GB" },
+      { label: "Battery", value: "5,000 mAh" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Screen": "6.5\", 90 Hz", "Storage": "64 GB, microSD up to 512 GB", "RAM": "4 GB",
+      "Network": "4G, dual SIM", "Main camera": "13 MP", "Front camera": "8 MP",
+      "Battery": "5,000 mAh, 18 W charging", "In the box": "Phone, cable, charger",
+    },
+    dimensions: { widthCm: 7.6, depthCm: 0.9, heightCm: 16.4 }, weightKg: 0.19,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 2000,
+    related: ["ab-pb10", "ab-eb30"],
+  },
+  {
+    model: "AB-PH256", name: "6.8\" smartphone, 256GB, 5G, triple camera", brand: "Brand C",
+    category: "phones", price: 749000, stock: 4,
+    plate: [
+      { label: "Storage", value: "256 GB" }, { label: "RAM", value: "12 GB" },
+      { label: "Battery", value: "5,000 mAh" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Screen": "6.8\", 120 Hz AMOLED", "Storage": "256 GB", "RAM": "12 GB",
+      "Network": "5G, dual SIM + eSIM", "Main camera": "200 MP + 12 MP ultra-wide + 10 MP zoom",
+      "Front camera": "12 MP", "Battery": "5,000 mAh, 45 W fast charging", "Water resistance": "IP68",
+    },
+    dimensions: { widthCm: 7.9, depthCm: 0.9, heightCm: 16.3 }, weightKg: 0.23,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 2000,
+    related: ["ab-pb20", "ab-hp40", "ab-sw7"],
+  },
+  // ── Laptops ──────────────────────────────────────────────
+  {
+    model: "AB-LT14", name: "14\" laptop, Core i5, 8GB, 512GB SSD", brand: "Brand A",
+    category: "laptops", price: 649000, oldPrice: 699000, stock: 9,
+    plate: [
+      { label: "Screen", value: "14\"" }, { label: "RAM", value: "8 GB" },
+      { label: "Storage", value: "512 GB SSD" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Processor": "Intel Core i5 (12th gen)", "RAM": "8 GB, upgradable to 16 GB", "Storage": "512 GB SSD",
+      "Screen": "14\" Full HD, anti-glare", "Battery": "Up to 9 hours", "Ports": "2× USB-A, USB-C, HDMI",
+      "Operating system": "Windows 11 Home",
+    },
+    dimensions: { widthCm: 32, depthCm: 22, heightCm: 1.8 }, weightKg: 1.4,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 3000,
+    related: ["ab-pb20", "ab-hp40"],
+  },
+  {
+    model: "AB-LT15", name: "15.6\" laptop, Celeron, 4GB, 128GB", brand: "Brand B",
+    category: "laptops", price: 289000, stock: 15,
+    plate: [
+      { label: "Screen", value: "15.6\"" }, { label: "RAM", value: "4 GB" },
+      { label: "Storage", value: "128 GB SSD" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Processor": "Intel Celeron", "RAM": "4 GB", "Storage": "128 GB SSD",
+      "Screen": "15.6\" HD", "Battery": "Up to 6 hours", "Ports": "2× USB-A, HDMI, SD card",
+      "Operating system": "Windows 11 Home",
+    },
+    dimensions: { widthCm: 36, depthCm: 24, heightCm: 2 }, weightKg: 1.7,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 3000,
+    related: ["ab-pb20"],
+  },
+  {
+    model: "AB-LT16", name: "16\" laptop, Core i7, 16GB, 1TB SSD, graphics card", brand: "Brand C",
+    category: "laptops", price: 1389000, stock: 3,
+    plate: [
+      { label: "Screen", value: "16\"" }, { label: "RAM", value: "16 GB" },
+      { label: "Storage", value: "1 TB SSD" }, { label: "Warranty", value: "24 mo" },
+    ],
+    specs: {
+      "Processor": "Intel Core i7 (13th gen)", "Graphics": "Dedicated 6 GB", "RAM": "16 GB", "Storage": "1 TB SSD",
+      "Screen": "16\" 2.5K, 165 Hz", "Battery": "Up to 7 hours", "Operating system": "Windows 11 Home",
+    },
+    dimensions: { widthCm: 36, depthCm: 26, heightCm: 2.3 }, weightKg: 2.3,
+    warrantyMonths: 24, warrantyTerms: GADGET_WARRANTY, deliveryBase: 3000,
+    related: ["ab-hp40", "ab-pb20"],
+  },
+  // ── Tablets ──────────────────────────────────────────────
+  {
+    model: "AB-TB10", name: "10.1\" tablet, 64GB, Wi-Fi + SIM", brand: "Brand A",
+    category: "tablets", price: 189000, stock: 12,
+    plate: [
+      { label: "Screen", value: "10.1\"" }, { label: "Storage", value: "64 GB" },
+      { label: "Battery", value: "6,000 mAh" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Screen": "10.1\" HD", "Storage": "64 GB, microSD", "RAM": "4 GB", "Network": "Wi-Fi + 4G SIM",
+      "Battery": "6,000 mAh", "Cameras": "8 MP rear, 5 MP front",
+    },
+    dimensions: { widthCm: 24, depthCm: 0.9, heightCm: 16 }, weightKg: 0.5,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 2000,
+    related: ["ab-pb10", "ab-eb30"],
+  },
+  {
+    model: "AB-TB11", name: "11\" tablet with keyboard and pen, 128GB", brand: "Brand C",
+    category: "tablets", price: 459000, oldPrice: 489000, stock: 6,
+    plate: [
+      { label: "Screen", value: "11\"" }, { label: "Storage", value: "128 GB" },
+      { label: "Battery", value: "8,000 mAh" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Screen": "11\" 2K, 90 Hz", "Storage": "128 GB", "RAM": "6 GB", "Network": "Wi-Fi",
+      "Battery": "8,000 mAh", "In the box": "Tablet, keyboard cover, pen, charger",
+    },
+    dimensions: { widthCm: 25, depthCm: 0.7, heightCm: 16.5 }, weightKg: 0.5,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 2000,
+    related: ["ab-pb20"],
+  },
+  {
+    model: "AB-TB8K", name: "8\" kids’ tablet with protective case", brand: "Brand B",
+    category: "tablets", price: 84000, stock: 22,
+    plate: [
+      { label: "Screen", value: "8\"" }, { label: "Storage", value: "32 GB" },
+      { label: "Battery", value: "4,500 mAh" }, { label: "Warranty", value: "12 mo" },
+    ],
+    specs: {
+      "Screen": "8\" HD", "Storage": "32 GB", "RAM": "2 GB", "Network": "Wi-Fi",
+      "Parental controls": "Yes, with time limits", "Case": "Shock-proof foam with handle",
+    },
+    dimensions: { widthCm: 21, depthCm: 2.5, heightCm: 13 }, weightKg: 0.45,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 2000,
+    related: ["ab-pb10"],
+  },
+  // ── Audio ────────────────────────────────────────────────
+  {
+    model: "AB-EB30", name: "Wireless earbuds with noise cancelling", brand: "Brand A",
+    category: "audio", price: 39000, stock: 50,
+    plate: [
+      { label: "Battery", value: "30 h" }, { label: "Noise cancelling", value: "Yes" },
+      { label: "Warranty", value: "6 mo" },
+    ],
+    specs: { "Type": "In-ear, true wireless", "Battery": "7 h, 30 h with case", "Bluetooth": "5.3", "Water resistance": "IPX4", "Charging": "USB-C" },
+    dimensions: { widthCm: 6, depthCm: 3, heightCm: 5 }, weightKg: 0.05,
+    warrantyMonths: 6, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-ph128", "ab-pb10"],
+  },
+  {
+    model: "AB-HP40", name: "Over-ear Bluetooth headphones", brand: "Brand C",
+    category: "audio", price: 74000, oldPrice: 82000, stock: 11,
+    plate: [
+      { label: "Battery", value: "40 h" }, { label: "Noise cancelling", value: "Yes" },
+      { label: "Warranty", value: "12 mo" },
+    ],
+    specs: { "Type": "Over-ear, foldable", "Battery": "40 h", "Bluetooth": "5.2, two devices at once", "Wired": "3.5 mm cable included" },
+    dimensions: { widthCm: 17, depthCm: 8, heightCm: 19 }, weightKg: 0.26,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-lt14", "ab-ph256"],
+  },
+  {
+    model: "AB-SP20", name: "Portable Bluetooth speaker, 20W", brand: "Brand B",
+    category: "audio", price: 46000, stock: 27,
+    plate: [
+      { label: "Battery", value: "12 h" }, { label: "Output", value: "20 W" },
+      { label: "Warranty", value: "12 mo" },
+    ],
+    specs: { "Output": "20 W", "Battery": "12 h", "Bluetooth": "5.3", "Water resistance": "IPX7", "Extras": "FM radio, USB and memory card playback" },
+    dimensions: { widthCm: 20, depthCm: 8, heightCm: 8 }, weightKg: 0.7,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-pb20"],
+  },
+  // ── Wearables ────────────────────────────────────────────
+  {
+    model: "AB-SW7", name: "Smartwatch with calls and heart-rate", brand: "Brand A",
+    category: "wearables", price: 68000, stock: 16,
+    plate: [
+      { label: "Battery", value: "7 days" }, { label: "Screen", value: "1.9\"" },
+      { label: "Warranty", value: "12 mo" },
+    ],
+    specs: { "Screen": "1.9\" AMOLED", "Battery": "Up to 7 days", "Calls": "Bluetooth calling", "Health": "Heart rate, SpO2, sleep, steps", "Water resistance": "5 ATM", "Works with": "Android and iPhone" },
+    dimensions: { widthCm: 4.5, depthCm: 1.1, heightCm: 5 }, weightKg: 0.04,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-ph128"],
+  },
+  {
+    model: "AB-FB14", name: "Fitness band, 14-day battery", brand: "Brand B",
+    category: "wearables", price: 24000, stock: 35,
+    plate: [
+      { label: "Battery", value: "14 days" }, { label: "Screen", value: "1.5\"" },
+      { label: "Warranty", value: "6 mo" },
+    ],
+    specs: { "Screen": "1.5\" colour", "Battery": "Up to 14 days", "Health": "Heart rate, sleep, steps", "Water resistance": "5 ATM", "Works with": "Android and iPhone" },
+    dimensions: { widthCm: 2.2, depthCm: 1, heightCm: 4.4 }, weightKg: 0.03,
+    warrantyMonths: 6, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-ph64"],
+  },
+  {
+    model: "AB-SW14", name: "Rugged GPS smartwatch", brand: "Brand C",
+    category: "wearables", price: 159000, stock: 0,
+    plate: [
+      { label: "Battery", value: "14 days" }, { label: "Screen", value: "1.4\"" },
+      { label: "Warranty", value: "12 mo" },
+    ],
+    specs: { "Screen": "1.4\" always-on", "Battery": "Up to 14 days, 30 h with GPS", "GPS": "Built in", "Water resistance": "10 ATM", "Works with": "Android and iPhone" },
+    dimensions: { widthCm: 4.7, depthCm: 1.4, heightCm: 4.7 }, weightKg: 0.06,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-sw7"],
+  },
+  // ── Power banks & chargers ───────────────────────────────
+  {
+    model: "AB-PB20", name: "20,000mAh power bank, fast charging", brand: "Brand A",
+    category: "accessories", price: 28000, stock: 60,
+    plate: [
+      { label: "Capacity", value: "20,000 mAh" }, { label: "Output", value: "22.5 W" },
+      { label: "Warranty", value: "6 mo" },
+    ],
+    specs: { "Capacity": "20,000 mAh", "Output": "22.5 W fast charging", "Ports": "2× USB-A, 1× USB-C", "Charges a phone": "About 4 times", "Display": "Battery % screen" },
+    dimensions: { widthCm: 7, depthCm: 2.6, heightCm: 15 }, weightKg: 0.4,
+    warrantyMonths: 6, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-ph128", "ab-lt14"],
+  },
+  {
+    model: "AB-PB10", name: "10,000mAh slim power bank", brand: "Brand B",
+    category: "accessories", price: 14500, stock: 80,
+    plate: [
+      { label: "Capacity", value: "10,000 mAh" }, { label: "Output", value: "18 W" },
+      { label: "Warranty", value: "6 mo" },
+    ],
+    specs: { "Capacity": "10,000 mAh", "Output": "18 W", "Ports": "USB-A, USB-C", "Charges a phone": "About 2 times" },
+    dimensions: { widthCm: 6.8, depthCm: 1.5, heightCm: 14 }, weightKg: 0.22,
+    warrantyMonths: 6, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-ph64"],
+  },
+  {
+    model: "AB-CH65", name: "65W USB-C charger, 3 ports", brand: "Brand C",
+    category: "accessories", price: 32000, stock: 25,
+    plate: [
+      { label: "Output", value: "65 W" }, { label: "Ports", value: "2× USB-C, 1× USB-A" },
+      { label: "Warranty", value: "12 mo" },
+    ],
+    specs: { "Output": "65 W total", "Ports": "2× USB-C, 1× USB-A", "Charges": "Laptops, tablets and phones", "Plug": "UK 3-pin" },
+    dimensions: { widthCm: 5, depthCm: 3, heightCm: 6 }, weightKg: 0.12,
+    warrantyMonths: 12, warrantyTerms: GADGET_WARRANTY, deliveryBase: 1500,
+    related: ["ab-lt14", "ab-ph256"],
   },
 ];
 

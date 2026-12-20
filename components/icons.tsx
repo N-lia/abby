@@ -58,3 +58,9 @@ export const ArrowIcon = ({ className = "size-5" }: P) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+
+export const BoltIcon = ({ className = "size-6" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z" />
+  </svg>
+);

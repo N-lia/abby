@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/data/products";
+import { categories, categoryGroups } from "@/data/products";
 import { store } from "@/lib/store";
 
 const help = [
@@ -14,24 +14,26 @@ const help = [
 export function Footer() {
   return (
     <footer className="section on-brand bg-brand text-on-brand rounded-t-[calc(var(--radius-card)*1.5)] [--focus:var(--focus-on-brand)]">
-      <div className="frame grid gap-10 pt-12 pb-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="frame grid gap-10 pt-12 pb-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.1fr]">
         <section aria-labelledby="f-talk" className="grid gap-4 content-start">
           <p className="logo">abby</p>
-          <h2 id="f-talk" className="text-lg max-w-[20ch]">Household electronics, delivered with a warranty.</h2>
+          <h2 id="f-talk" className="text-lg max-w-[20ch]">Home appliances and gadgets, delivered with a warranty.</h2>
           <ul className="grid gap-1">
             <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={`https://wa.me/${store.whatsapp}`}>WhatsApp {store.whatsappDisplay}</a></li>
             <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={store.phoneHref}>Call {store.phone}</a></li>
             <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={`mailto:${store.email}`}>{store.email}</a></li>
           </ul>
         </section>
-        <nav aria-labelledby="f-shop" className="text-sm">
-          <h2 id="f-shop" className="text-md mb-2">Shop</h2>
-          <ul className="grid">
-            {categories.map((c) => (
-              <li key={c.id}><Link className="tap text-on-brand-soft hover:text-on-brand transition-colors duration-[var(--dur-fast)]" href={`/c/${c.id}`}>{c.name}</Link></li>
-            ))}
-          </ul>
-        </nav>
+        {categoryGroups.map((g) => (
+          <nav key={g.id} aria-labelledby={`f-${g.id}`} className="text-sm">
+            <h2 id={`f-${g.id}`} className="text-md mb-2">{g.name}</h2>
+            <ul className="grid">
+              {categories.filter((c) => c.group === g.id).map((c) => (
+                <li key={c.id}><Link className="tap text-on-brand-soft hover:text-on-brand transition-colors duration-[var(--dur-fast)]" href={`/c/${c.id}`}>{c.name}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
         <nav aria-labelledby="f-help" className="text-sm">
           <h2 id="f-help" className="text-md mb-2">Help</h2>
           <ul className="grid">

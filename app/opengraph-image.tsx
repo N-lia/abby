@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
-export const alt = "ABBY: household electronics, delivered with a warranty";
+export const alt = "ABBY: home appliances and gadgets, delivered with a warranty";
 
 // Colours mirror styles/tokens.css (ImageResponse can't read CSS variables).
 export default function Image() {

@@ -24,9 +24,9 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   metadataBase: new URL(store.siteUrl),
-  title: { default: "ABBY: household electronics, delivered with a warranty", template: "%s | ABBY" },
+  title: { default: "ABBY: home appliances and gadgets, delivered with a warranty", template: "%s | ABBY" },
   description:
-    "Fridges, freezers, TVs, washing machines, air conditioners and backup power. See the warranty and delivery cost to your area before you pay.",
+    "Fridges, TVs, air conditioners, phones, laptops, tablets, earbuds and backup power. See the warranty and delivery cost to your area before you pay.",
   applicationName: "ABBY",
   openGraph: { siteName: "ABBY", type: "website", locale: "en_NG" },
   twitter: { card: "summary_large_image" },

@@ -76,6 +76,50 @@ const paths: Record<CategoryId, React.ReactNode> = {
       <line x1="14" y1="40" x2="86" y2="40" />
     </>
   ),
+  phones: (
+    <>
+      <rect x="32" y="14" width="36" height="92" rx="7" />
+      <line x1="44" y1="22" x2="56" y2="22" />
+      <line x1="45" y1="96" x2="55" y2="96" />
+    </>
+  ),
+  laptops: (
+    <>
+      <rect x="20" y="36" width="60" height="42" rx="3" />
+      <path d="M10 82 h80 l-6 8 h-68 z" />
+      <line x1="44" y1="86" x2="56" y2="86" />
+    </>
+  ),
+  tablets: (
+    <>
+      <rect x="20" y="20" width="60" height="84" rx="6" />
+      <rect x="27" y="28" width="46" height="64" rx="2" />
+      <circle cx="50" cy="98" r="1.5" />
+    </>
+  ),
+  audio: (
+    <>
+      <path d="M24 72 V60 a26 26 0 0 1 52 0 V72" />
+      <rect x="16" y="64" width="16" height="28" rx="6" />
+      <rect x="68" y="64" width="16" height="28" rx="6" />
+    </>
+  ),
+  wearables: (
+    <>
+      <path d="M40 40 L42 18 h16 l2 22 M40 80 L42 102 h16 l2 -22" />
+      <rect x="32" y="40" width="36" height="40" rx="9" />
+      <line x1="68" y1="56" x2="72" y2="56" />
+      <path d="M42 62 h5 l3 -6 l4 12 l3 -6 h4" />
+    </>
+  ),
+  accessories: (
+    <>
+      <rect x="30" y="18" width="40" height="86" rx="7" />
+      <path d="M53 42 l-9 18 h12 l-8 18" />
+      <line x1="44" y1="18" x2="44" y2="12" />
+      <line x1="56" y1="18" x2="56" y2="12" />
+    </>
+  ),
 };
 
 /** Small line icon for category chips and cards (inherits text colour). */

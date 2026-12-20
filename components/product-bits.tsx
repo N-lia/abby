@@ -60,7 +60,7 @@ export function SpecTable({ product }: { product: Product }) {
     ["Model", product.model],
     ...Object.entries(product.specs),
     ["Dimensions (W × D × H)", `${d.widthCm} × ${d.depthCm} × ${d.heightCm} cm`],
-    ["Weight", `${product.weightKg} kg`],
+    ["Weight", product.weightKg < 1 ? `${Math.round(product.weightKg * 1000)} g` : `${product.weightKg} kg`],
     ...(product.energyRating ? ([["Energy rating", product.energyRating]] as [string, string][]) : []),
     ["Warranty", `${product.warrantyMonths} months`],
   ];

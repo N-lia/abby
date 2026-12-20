@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { categories, deals, inCategory, products, zones } from "@/data/products";
+import { categories, categoryGroups, deals, inCategory, products, zones } from "@/data/products";
 import { ApplianceArt, CategoryIcon } from "@/components/ApplianceArt";
 import { SearchBox, CompareToggle } from "@/components/client";
-import { ArrowIcon, BoxIcon, PeopleIcon, RoomIcon, ShieldIcon, StoreIcon, TruckIcon } from "@/components/icons";
+import { ArrowIcon, BoltIcon, BoxIcon, PeopleIcon, RoomIcon, ShieldIcon, StoreIcon, TruckIcon } from "@/components/icons";
 import { HelpStrip, JsonLd, ProductCard } from "@/components/product-bits";
 import { popularSearches } from "@/lib/search";
 import { formatPrice, store } from "@/lib/store";
@@ -35,6 +35,19 @@ const guides = [
     href: "/c/air-conditioners",
     cta: "See air conditioners",
   },
+  {
+    id: "powerbank",
+    title: "Which power bank?",
+    icon: BoltIcon,
+    head: "You need to charge",
+    rows: [
+      ["One phone, through the day", "10,000 mAh"],
+      ["Phone and tablet, or long power cuts", "20,000 mAh"],
+      ["A laptop too", "20,000 mAh, 65W USB-C"],
+    ],
+    href: "/c/accessories",
+    cta: "See power banks",
+  },
 ] as const;
 
 const promises = [
@@ -44,8 +57,8 @@ const promises = [
 ];
 
 export default function Home() {
-  const offers = deals();
-  const asked = ["ab-rf345", "ab-ac15i", "ab-tv55u", "ab-cf300", "ab-wf8", "ab-sv1000", "ab-gn35", "ab-mw25"]
+  const offers = deals().slice(0, 6);
+  const asked = ["ab-rf345", "ab-ph128", "ab-ac15i", "ab-lt14", "ab-tv55u", "ab-pb20", "ab-sv1000", "ab-eb30"]
     .map((id) => products.find((p) => p.id === id)!)
     .filter(Boolean);
   const fees = zones.map((z) => {
@@ -80,7 +93,7 @@ export default function Home() {
               Hi! What do you need today?
             </h1>
             <p className="text-md soft max-w-measure">
-              Fridges, TVs, ACs and backup power. Every product shows the warranty and what delivery costs to your area, before you pay.
+              Fridges, ACs, TVs, phones, laptops and backup power. Every product shows the warranty and what delivery costs to your area, before you pay.
             </p>
             <SearchBox size="lg" />
             <div className="flex flex-wrap items-center gap-2">
@@ -98,10 +111,10 @@ export default function Home() {
               <ApplianceArt category="fridges" label={false} className="w-3/4" />
             </div>
             <div className="photo bg-paper rounded-card shadow-card aspect-[4/3]">
-              <ApplianceArt category="tvs" label={false} className="w-3/4" />
+              <ApplianceArt category="laptops" label={false} className="w-3/4" />
             </div>
             <div className="photo bg-sun rounded-card aspect-[4/3]">
-              <ApplianceArt category="air-conditioners" label={false} className="w-3/4 [&_circle:first-child]:hidden" />
+              <ApplianceArt category="phones" label={false} className="w-3/4 [&_circle:first-child]:hidden" />
             </div>
           </div>
         </div>
@@ -112,8 +125,12 @@ export default function Home() {
         <div className="section-head">
           <h2 id="h-cats" className="text-xl">What are you shopping for?</h2>
         </div>
-        <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          {categories.map((c) => (
+        <div className="grid gap-8">
+        {categoryGroups.map((g) => (
+        <div key={g.id} className="grid gap-3">
+        <h3 className="text-lg">{g.name}</h3>
+        <ul className={`grid grid-cols-2 gap-3 sm:gap-4 ${g.id === "home" ? "md:grid-cols-4" : "md:grid-cols-3 lg:grid-cols-6"}`}>
+          {categories.filter((c) => c.group === g.id).map((c) => (
             <li key={c.id}>
               <Link href={`/c/${c.id}`} className="card lift grid gap-3 content-start h-full p-4 sm:p-5">
                 <span className="grid place-items-center size-14 rounded-pill bg-mint text-brand">
@@ -128,6 +145,9 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        </div>
+        ))}
+        </div>
       </section>
 
       {/* 3. Help me choose */}
@@ -138,7 +158,7 @@ export default function Home() {
             <p className="soft">A quick guide to start with. We’re happy to check your space too.</p>
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {guides.map((g) => (
             <article key={g.id} className="card grid gap-4 content-start">
               <div className="flex items-center gap-3">

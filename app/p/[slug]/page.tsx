@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { byId, bySlug, products, type Product } from "@/data/products";
+import { byId, bySlug, categories, products, type Product } from "@/data/products";
 import { AddToCart, CompareToggle, DeliveryEstimate, Gallery, WishlistToggle } from "@/components/client";
 import { ShieldIcon, TruckIcon } from "@/components/icons";
 import {
@@ -42,6 +42,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const related = p.relatedIds.map(byId).filter((x): x is Product => Boolean(x));
   const cold = p.category === "fridges" || p.category === "freezers";
+  const gadget = categories.find((c) => c.id === p.category)?.group === "gadgets";
 
   return (
     <main>
@@ -61,7 +62,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </li>
             <li className="card-soft !p-4 flex gap-3 items-center">
               <span className="grid place-items-center size-10 shrink-0 rounded-pill bg-paper text-brand"><TruckIcon className="size-5" /></span>
-              <span>Carried in and switched on for you [confirm]</span>
+              <span>{gadget ? "Sealed box, opened and checked with you on delivery [confirm]" : "Carried in and switched on for you [confirm]"}</span>
             </li>
           </ul>
         </div>
@@ -97,8 +98,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </section>
         <div className="grid gap-4">
           <section className="card grid gap-4" aria-labelledby="h-fit">
-            <h2 id="h-fit" className="text-xl">Will it fit?</h2>
-            <FitCheck product={p} />
+            <h2 id="h-fit" className="text-xl">{gadget ? "Size and weight" : "Will it fit?"}</h2>
+            {gadget ? (
+              <p className="text-md num">
+                {p.dimensions.widthCm} × {p.dimensions.heightCm} × {p.dimensions.depthCm} cm (W × H × D),{" "}
+                {p.weightKg < 1 ? `${Math.round(p.weightKg * 1000)} g` : `${p.weightKg} kg`}.
+              </p>
+            ) : (
+              <FitCheck product={p} />
+            )}
           </section>
           <section className="card grid gap-4" aria-labelledby="h-warranty">
             <h2 id="h-warranty" className="text-xl">Warranty</h2>
@@ -127,7 +135,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <HelpStrip
         title="Still deciding? Ask us."
-        text={`Send us a photo of where the ${p.name.toLowerCase()} will go. We’ll check it fits and tell you the delivery cost to your door.`}
+        text={
+          gadget
+            ? "Tell us what you’ll use it for and your budget. We’ll compare a few options with you and tell you the delivery cost to your door."
+            : `Send us a photo of where the ${p.name.toLowerCase()} will go. We’ll check it fits and tell you the delivery cost to your door.`
+        }
         message={`Hello ABBY, I have a question about the ${p.brand} ${p.name} (${p.model}).`}
       />
     </main>

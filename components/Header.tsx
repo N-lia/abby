@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { categories } from "@/data/products";
+import { categories, categoryGroups } from "@/data/products";
 import { store, waLink } from "@/lib/store";
 import { CategoryIcon } from "./ApplianceArt";
 import { CartLink, SearchBox } from "./client";
@@ -84,13 +84,13 @@ export function Header() {
       </header>
 
       <nav aria-label="Categories" className="frame">
-        <ul className="scroll-row xl:justify-between">
+        <ul className="scroll-row lg:flex-wrap lg:overflow-visible lg:gap-2">
           {categories.map((c) => {
             const href = `/c/${c.id}`;
             return (
               <li key={c.id}>
                 <Link href={href} aria-current={current(href)} className="chip">
-                  <span className="chip-icon xl:max-2xl:hidden"><CategoryIcon category={c.id} className="size-4" /></span>
+                  <span className="chip-icon lg:hidden"><CategoryIcon category={c.id} className="size-4" /></span>
                   {c.name}
                 </Link>
               </li>
@@ -109,17 +109,22 @@ export function Header() {
           className="lg:hidden fixed inset-x-0 bottom-0 top-[var(--header-h)] z-50 bg-canvas overflow-y-auto fade-in"
         >
           <div className="frame py-5 grid gap-6">
-            <nav aria-label="Categories (menu)">
-              <ul className="grid grid-cols-2 gap-2">
-                {categories.map((c) => (
-                  <li key={c.id}>
-                    <Link href={`/c/${c.id}`} aria-current={current(`/c/${c.id}`)} className="chip w-full whitespace-normal">
-                      <span className="chip-icon"><CategoryIcon category={c.id} className="size-4" /></span>
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <nav aria-label="Categories (menu)" className="grid gap-5">
+              {categoryGroups.map((g) => (
+                <div key={g.id} className="grid gap-2">
+                  <h2 className="text-md">{g.name}</h2>
+                  <ul className="grid grid-cols-2 gap-2">
+                    {categories.filter((c) => c.group === g.id).map((c) => (
+                      <li key={c.id}>
+                        <Link href={`/c/${c.id}`} aria-current={current(`/c/${c.id}`)} className="chip w-full whitespace-normal">
+                          <span className="chip-icon"><CategoryIcon category={c.id} className="size-4" /></span>
+                          {c.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </nav>
             <ul className="card grid py-3">
               {[...secondary, { href: "/compare", label: "Compare products" }, { href: "/about", label: "About ABBY" }].map((l) => (

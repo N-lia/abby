@@ -1,6 +1,6 @@
 # ABBY: household electronics store
 
-An online store for household electronics in Nigeria (₦, Paystack), in a **warm and helpful** style: soft rounded cards on a faintly green page, a calm deep green for trust, one sunny yellow for the main action, simple line illustrations, and helper text that talks like a person (“Not sure? Ask us”).
+An online store for home appliances and gadgets (phones, laptops, tablets, audio, smartwatches, power banks) in Nigeria (₦, Paystack), in a **warm and helpful** style: soft rounded cards on a faintly green page, a calm deep green for trust, one sunny yellow for the main action, simple line illustrations, and helper text that talks like a person (“Not sure? Ask us”).
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4. All products, brands and prices are **mock data** (`data/products.ts`, `mock: true`).
 
@@ -112,8 +112,12 @@ The previous neo-Swiss version was checked against https://terms.world/products 
 Search the code for `[` … `]`. In short:
 
 - **Catalogue:** real products, brands, prices, stock, specs and photos (`data/products.ts`, `public/`).
+  - 48 mock products in 14 categories, in two groups:
+    - **Home appliances:** fridges, freezers, TVs, washing machines, ACs, fans, kitchen, and generators and inverters.
+    - **Phones & gadgets:** phones, laptops, tablets, headphones and speakers, smartwatches, and power banks and chargers.
+  - Gadget warranty terms (including the 6-month battery cover) are placeholders.
 - **Store facts:** legal name, phone, WhatsApp number, email, address and hours (`lib/store.ts`).
 - **Delivery:** fees and day ranges per area, and the one-delivery-per-order fee rule.
 - **Policies:** returns windows, warranty terms per brand, AC installation, trade-in, privacy policy, “VAT included”, and pay on delivery in Lagos.
 - **Content:** the About story and shop photo; claims such as “carried inside and switched on” and “every fridge on show”.
-- **Sizing guides on the home page:** fridge litres by household size and AC horsepower by room size are general rules of thumb, marked “[Confirm with ABBY.]”.
+- **Sizing guides on the home page:** fridge litres by household size, AC horsepower by room size and power bank capacity are general rules of thumb, marked “[Confirm with ABBY.]”.

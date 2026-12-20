@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export default function manifest(): MetadataRoute.Manifest {
   const base = process.env.BASE_PATH ?? "";
   return {
-    name: "ABBY household electronics",
+    name: "ABBY home appliances and gadgets",
     short_name: "ABBY",
     start_url: `${base}/`,
     scope: `${base}/`,

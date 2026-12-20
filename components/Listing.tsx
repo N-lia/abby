@@ -17,7 +17,7 @@ const SORTS: { id: Sort; label: string }[] = [
 ];
 
 const sizeKey = (p: Product) => `${p.size.value}${p.size.unit}`;
-const sizeLabel = (p: Product) => `${p.size.value}${/^["a-z]/i.test(p.size.unit) && p.size.unit !== '"' ? " " : ""}${p.size.unit}`;
+const sizeLabel = (p: Product) => `${p.size.value.toLocaleString("en-NG")}${/^["a-z]/i.test(p.size.unit) && p.size.unit !== '"' ? " " : ""}${p.size.unit}`;
 
 export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: React.ReactNode }) {
   const params = useSearchParams();
