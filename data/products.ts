@@ -53,6 +53,8 @@ export interface Product {
   warrantyTerms: string;
   deliveryEstimateByZone: Record<ZoneId, DeliveryEstimate>;
   relatedIds: string[];
+  /** Headline size used by the "capacity / size" filter, parsed from plate[0]. */
+  size: { label: string; value: number; unit: string };
   /** Marks every record as placeholder data until the real catalogue lands. */
   mock: true;
 }
@@ -92,7 +94,7 @@ function delivery(base: number, heavy = false): Record<ZoneId, DeliveryEstimate>
 
 type Seed = Omit<
   Product,
-  "id" | "slug" | "currency" | "images" | "deliveryEstimateByZone" | "mock" | "relatedIds"
+  "id" | "slug" | "currency" | "images" | "deliveryEstimateByZone" | "mock" | "relatedIds" | "size"
 > & { heavy?: boolean; deliveryBase?: number; related?: string[] };
 
 function slugify(s: string) {
@@ -515,6 +517,11 @@ const seeds: Seed[] = [
   },
 ];
 
+function parseSize({ label, value }: { label: string; value: string }) {
+  const m = value.replace(/,/g, "").match(/([\d.]+)\s*(.*)/);
+  return { label, value: m ? parseFloat(m[1]) : 0, unit: m ? m[2].replace(/^[–-][\d.]+/, "").trim() : "" };
+}
+
 export const products: Product[] = seeds.map(({ heavy, deliveryBase = 5000, related = [], ...s }) => {
   const id = slugify(s.model);
   return {
@@ -529,6 +536,7 @@ export const products: Product[] = seeds.map(({ heavy, deliveryBase = 5000, rela
     ],
     deliveryEstimateByZone: delivery(deliveryBase, heavy),
     relatedIds: related,
+    size: parseSize(s.plate[0]),
     mock: true as const,
   };
 });

@@ -1,49 +1,158 @@
 import Link from "next/link";
+import { categories, deals, inCategory, products, zones } from "@/data/products";
+import { ApplianceArt } from "@/components/ApplianceArt";
+import { SearchBox, CompareToggle } from "@/components/client";
+import { JsonLd, ProductCard } from "@/components/product-bits";
+import { popularSearches } from "@/lib/search";
+import { formatPrice, store } from "@/lib/store";
 
-const concepts = [
-  {
-    href: "/concept-a",
-    name: "A. Rating Plate",
-    fonts: "Archivo (expanded, uppercase) / Atkinson Hyperlegible Next / IBM Plex Mono",
-    colour: "Pure black on white, signal yellow #FFD400 for the main action only",
-    text: "The closest to the Taste reference (terms.world). Black type on white, square corners, a tight 8px product grid with flat photo grounds, and a huge ABBY logotype at the foot of every page. The rating plate is a black-ruled table of model code, capacity, wattage, warranty and size, under every product. It feels like a well-kept stockroom catalogue: serious, exact and hard to mistake for a template. Risk: on a busy page the stark style can feel cold, so the copy has to be warm.",
-  },
-  {
-    href: "/concept-b",
-    name: "B. Catalogue",
-    fonts: "Schibsted Grotesk / Source Sans 3 / JetBrains Mono",
-    colour: "Navy ink #0F1A24 on white and cool grey, cobalt #1747D6 for the main action",
-    text: "Built for the price-checker. Search sits in the header on every page, this week's offers appear as a table beside the main search, and product cards carry a 3-figure plate strip and a Compare tick-box. It keeps the reference's restraint (one accent, no decoration) but trades the brutal black for softer navy and 6px corners so long comparison sessions are easier on the eye. The most practical of the three; less memorable as a brand.",
-  },
-  {
-    href: "/concept-c",
-    name: "C. Showroom Floor",
-    fonts: "Barlow Semi Condensed / Public Sans / Red Hat Mono",
-    colour: "Graphite #23272A plates on light grey, signal green #0A7A3B for the main action",
-    text: "Leans on ABBY being a real shop. A graphite header and search wall, products on white floor tiles, and the rating plate rendered as a dark riveted metal label, like the one on the back of a fridge. Signage-style condensed headings and warmer, rounder shapes make it the friendliest of the three and the strongest signal of a physical, trustworthy store. Further from the reference's look; needs real store photos to deliver on its promise.",
-  },
-];
+export default function Home() {
+  const offers = deals();
+  const asked = ["ab-rf345", "ab-ac15i", "ab-tv55u", "ab-cf300", "ab-wf8", "ab-sv1000", "ab-gn35", "ab-mw25"]
+    .map((id) => products.find((p) => p.id === id)!)
+    .filter(Boolean);
+  const fees = zones.map((z) => {
+    const all = products.map((p) => p.deliveryEstimateByZone[z.id]);
+    return {
+      ...z,
+      from: Math.min(...all.map((e) => e.fee)),
+      days: [Math.min(...all.map((e) => e.days[0])), Math.max(...all.map((e) => e.days[1]))],
+    };
+  });
 
-export default function Index() {
   return (
-    <main className="frame py-12 max-w-4xl">
-      <h1 className="text-2xl leading-tight">ABBY: three homepage and product-page directions</h1>
-      <p className="mt-4 text-ink-muted max-w-measure">
-        All three take their base tokens from the Taste extraction of terms.world (design/system.json) and follow the house rules.
-        Each opens on its homepage; click any product to see its product page.
-      </p>
-      <ol className="mt-10 grid gap-10">
-        {concepts.map((c) => (
-          <li key={c.href} className="grid gap-2">
-            <h2 className="text-xl">
-              <Link className="link" href={c.href}>{c.name}</Link>
-            </h2>
-            <p className="text-sm num text-ink-muted">{c.fonts}</p>
-            <p className="text-sm text-ink-muted">{c.colour}</p>
-            <p className="max-w-measure">{c.text}</p>
-          </li>
-        ))}
-      </ol>
+    <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ElectronicsStore",
+          name: store.name,
+          url: store.siteUrl,
+          telephone: store.phone,
+          address: store.address,
+          openingHours: store.hours,
+          currenciesAccepted: "NGN",
+        }}
+      />
+
+      {/* 1. Search first */}
+      <section className="frame swiss gap-y-8 pt-8 pb-14 sm:pt-14 sm:pb-20" aria-labelledby="h-hero">
+        <h1 id="h-hero" className="display col-span-4 lg:col-span-9">
+          Fridges, TVs and ACs, delivered and guaranteed.
+        </h1>
+        <div className="col-span-4 lg:col-span-6 grid gap-4">
+          <p className="text-md max-w-measure">
+            Search by product, brand or size. Every listing shows the warranty, the measurements and what delivery costs to your area, before you pay.
+          </p>
+          <SearchBox size="lg" />
+          <p className="text-sm flex flex-wrap gap-x-4">
+            <span>Popular:</span>
+            {popularSearches.map((s) => (
+              <Link key={s} className="link" href={`/search?q=${encodeURIComponent(s)}`}>
+                {s}
+              </Link>
+            ))}
+          </p>
+        </div>
+      </section>
+
+      {/* 2. Shop by category: tight reference grid */}
+      <section className="frame swiss gap-y-6" aria-labelledby="h-cats">
+        <h2 id="h-cats" className="split-head text-xl">Shop by category</h2>
+        <ul className="col-span-4 lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-[var(--grid-gap)] gap-y-5">
+          {categories.map((c) => (
+            <li key={c.id}>
+              <Link href={`/c/${c.id}`} className="group grid gap-2">
+                <span className="photo aspect-[4/3]">
+                  <ApplianceArt category={c.id} label={false} className="w-1/3 transition-transform duration-[var(--dur-base)] group-hover:scale-[1.05]" />
+                </span>
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="text-md strong leading-snug">{c.name}</span>
+                  <span className="num text-sm">{inCategory(c.id).length}</span>
+                </span>
+                <span className="text-sm">{c.blurb}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 3. Current deals (only products with a genuine old price) */}
+      {offers.length > 0 && (
+        <section className="frame swiss gap-y-6 mt-24" aria-labelledby="h-deals">
+          <div className="split-head grid gap-2 content-start">
+            <h2 id="h-deals" className="text-xl">On offer this week</h2>
+            <p className="text-sm max-w-[28ch]">The crossed-out price is what we charged before the offer.</p>
+          </div>
+          <ul className="split-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[var(--grid-gap)] gap-y-10">
+            {offers.map((p) => (
+              <li key={p.id}><ProductCard product={p}><CompareToggle product={p} /></ProductCard></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="frame swiss gap-y-6 mt-24" aria-labelledby="h-asked">
+        <h2 id="h-asked" className="split-head text-xl">Most asked about</h2>
+        <ul className="col-span-4 lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-[var(--grid-gap)] gap-y-10">
+          {asked.map((p) => (
+            <li key={p.id}><ProductCard product={p}><CompareToggle product={p} /></ProductCard></li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 4. Delivery + warranty promise */}
+      <section className="bg-surface mt-24 py-16 sm:py-20" aria-labelledby="h-promise">
+        <div className="frame swiss gap-y-10">
+          <h2 id="h-promise" className="split-head text-xl max-w-[14ch]">What every order comes with</h2>
+          <div className="split-body grid gap-10 md:grid-cols-2">
+            <div className="grid gap-4 content-start text-md">
+              <p>
+                <strong>Delivery you can price up front.</strong> Choose your area on any product to see the fee and the arrival window. Our own team carries big appliances inside and switches them on before leaving. [Confirm.]
+              </p>
+              <p>
+                <strong>A written warranty from ABBY.</strong> Each product lists its warranty length and what it covers. Claim it by phone or WhatsApp with your order number.
+              </p>
+              <p>
+                <strong>Damaged on arrival?</strong> Refuse it at the door and we replace it. <Link className="link" href="/support#returns">Returns policy</Link>
+              </p>
+            </div>
+            <table className="plate self-start">
+              <caption>Delivery from the shop [confirm]</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col" className="text-right">Arrives</th>
+                  <th scope="col" className="text-right">From</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fees.map((z) => (
+                  <tr key={z.id}>
+                    <th scope="row">{z.name}</th>
+                    <td>{z.days[0]}–{z.days[1]} days</td>
+                    <td>{formatPrice(z.from)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Store contact */}
+      <section className="frame swiss gap-y-6 mt-24" aria-labelledby="h-visit">
+        <h2 id="h-visit" className="split-head text-xl">Visit or talk to us</h2>
+        <div className="split-body grid gap-8 md:grid-cols-3 text-md">
+          <p>{store.address}<br />{store.hours}</p>
+          <p>
+            <a className="link" href={`https://wa.me/${store.whatsapp}`}>WhatsApp {store.whatsappDisplay}</a>
+            <br />
+            <a className="link" href={store.phoneHref}>Call {store.phone}</a>
+          </p>
+          <p>Every fridge and AC listed here can be seen working at the shop. [Confirm.]</p>
+        </div>
+      </section>
     </main>
   );
 }

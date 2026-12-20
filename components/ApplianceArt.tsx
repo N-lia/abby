@@ -98,12 +98,12 @@ export function ApplianceArt({
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className={`w-1/2 h-auto opacity-70 ${className}`}
+        className={`w-1/2 h-auto opacity-80 ${className}`}
       >
         {paths[category]}
       </svg>
       {label && (
-        <span className="absolute bottom-2 left-2 num text-xs text-ink-muted">[product photo]</span>
+        <span className="absolute bottom-2 left-2 num text-xs">[product photo]</span>
       )}
     </>
   );

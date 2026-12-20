@@ -1,73 +1,110 @@
-# ABBY: household electronics store (concept stage)
+# ABBY: household electronics store
 
-Next.js (App Router) + TypeScript + Tailwind CSS v4. This stage contains **three homepage + product-page directions** for the client to choose from. The full store (listing, compare, cart, checkout with Paystack, account, support) gets built on the chosen direction.
+An online store for household electronics in Nigeria (₦, Paystack), in a **neo-Swiss** style: one grotesque typeface, a strict 12-column grid, flush-left asymmetric layouts, black on white, and Swiss red used only for the main action.
 
-| Route | What it is |
+Next.js (App Router) + TypeScript + Tailwind CSS v4. All products, brands and prices are **mock data** (`data/products.ts`, `mock: true`).
+
+Live preview: https://n-lia.github.io/abby/ (a static export on GitHub Pages; card payments are off there, see below).
+
+## Pages
+
+| Route | Job |
 | - | - |
-| `/` | Index of the three concepts, with a one-paragraph rationale for each |
-| `/concept-a` | A. Rating Plate: closest to the Taste reference |
-| `/concept-b` | B. Catalogue: built for price comparison |
-| `/concept-c` | C. Showroom Floor: physical-shop trust |
-| `/concept-x/p/[slug]` | Product page for each of the 30 mock products |
+| `/` | Search first, categories, real offers only, delivery and warranty promise, store contact |
+| `/c/[category]` | Listing: price, brand, size, energy and stock filters (kept in the URL), sorting, grid/list, result count, empty state |
+| `/p/[slug]` | Product: gallery, price and was-price, stock, rating plate, delivery estimate by area, add to cart, WhatsApp, wishlist, compare, specs, “Will it fit?”, warranty, related items, JSON-LD, share image |
+| `/compare` | 2–4 products side by side, differences marked, “show only differences” |
+| `/search?q=` | Typo-tolerant search, recent searches, suggestions, no-results help |
+| `/cart` | Quantities, delivery by area, totals, save for later, empty state |
+| `/checkout` | Guest checkout, delivery or collection, Paystack or pay on delivery, summary always visible, errors next to fields |
+| `/order?id=` | Confirmation: order number, status timeline, what happens next, contact |
+| `/track` | Look up an order by number and phone |
+| `/account` | Orders (reorder), addresses, warranty registrations, wishlist |
+| `/support` | Delivery, returns, warranty claims, questions, contact, privacy |
+| `/about` | Placeholder for ABBY’s real story and shop photo |
+| 404, `/offline`, error | Designed state pages; a service worker serves `/offline` when the network drops |
 
 ## Run it
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000
-npm run build && npm start
-node scripts/contrast.mjs   # WCAG contrast report for every token pair (fails if any pair fails)
+cp .env.example .env.local   # then add your Paystack TEST keys
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production, includes the Paystack verify API
+node scripts/contrast.mjs    # WCAG report for every colour pair (exits 1 on any failure)
 ```
 
-Static export (for a preview host such as GitHub Pages):
+### Environment variables (`.env.local`)
 
-```bash
-STATIC_EXPORT=1 BASE_PATH=/abby npm run build   # outputs ./out
-```
-
-Environment variables (`.env.local`):
-
-| Name | Used for |
+| Name | Where it’s used |
 | - | - |
-| `NEXT_PUBLIC_SITE_URL` | Absolute links in WhatsApp messages, Open Graph and JSON-LD |
-| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` / `PAYSTACK_SECRET_KEY` | Checkout, full build only. Use TEST keys; never commit them |
+| `NEXT_PUBLIC_SITE_URL` | Absolute URLs: sitemap, Open Graph, JSON-LD, WhatsApp links |
+| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | `pk_test_…`: opens the Paystack payment window in the browser |
+| `PAYSTACK_SECRET_KEY` | `sk_test_…`: **server only**, used by `/api/paystack/verify` to confirm payments |
+| `PAYSTACK_ALLOW_LIVE` | Leave unset. The verify route refuses `sk_live_` keys until this is `1` |
+
+Without a public key, checkout offers only pay on delivery (Lagos) and collection, and says why.
 
 ## Deploy
 
-Any Node host works (Vercel, Render, a VPS running `npm start`). For a static preview, use the export above. Set `NEXT_PUBLIC_SITE_URL` to the real domain.
+- **Full store (recommended):** any Node host (Vercel, Render, Railway, a VPS with `npm run build && npm start`). Set the variables above in the host’s dashboard. This includes the Paystack verify route.
+- **Static preview:** `STATIC_EXPORT=1 BASE_PATH=/abby npm run build` writes `./out`. `.github/workflows/pages.yml` does this on every push to `main`. Server-only files (`*.server.ts`) are left out, so Paystack payments are marked “unverified” and must be checked in the Paystack dashboard.
+
+## What still needs a backend
+
+Orders, addresses, wishlist and warranty registrations are saved in the browser’s localStorage (wrapped in try/catch), so they live on one device only. The order status stays at “Order placed”. Connect a database or order system and replace `lib/shop.ts` stores and `data/products.ts` with API calls that return the same types.
 
 ## Design system
 
-- `design/system.json`: the Taste Engine extraction of **terms.world/products** (extraction `68636a8b-d7ed-43ea-9b8b-78bcce9e5843`), chosen from a Taste search for a clean, industrial showroom style.
-- `styles/tokens.css`: every colour, size, radius, shadow and duration. The header comment maps each value back to the extraction. `.concept-a/b/c` override the colour, font and radius roles.
-- `app/globals.css`: Tailwind theme entries that only alias the tokens, plus the shared components (buttons, fields, rating plate, photo frame). Components contain no raw values.
+- `design/system.json`: Taste Engine extraction of terms.world/products. A later Taste search for “neo-Swiss e-commerce” returned terms.world as the strongest Swiss match, so it stayed the reference.
+- `styles/tokens.css`: every colour, size, radius, line, shadow and duration, each mapped back to the extraction in the header comment. Components use only these, via the Tailwind aliases in `app/globals.css`.
+- Signature element: the **rating plate**, a black-ruled table of model, capacity, wattage, warranty and size, styled like the metal label on the back of an appliance. It appears on every product card, product page, order summary and share image.
 
-What came from the reference: black on white, a single grotesque typeface style, tabular figures, 2px black rules used only on tables and forms, square corners with pill-shaped buttons, an 8px product grid with flat photo backgrounds, uppercase product codes, a fixed header, and a huge logotype in the footer.
-What was added for the brief: one accent colour per concept (used only for the main action and focus states), an AA-passing muted text colour, and stock/error colours.
+### Type
+
+**Archivo**, one family throughout, which is the neo-Swiss way:
+- Display: semi-condensed (`wdth 88`), weight 650, tight negative tracking. It reads like stamped label type.
+- Body: normal width. Open shapes keep it legible on low-end phone screens.
+- Numbers: Archivo’s own tabular figures, so prices and specs line up in columns. It is also the only candidate checked that has the ₦ glyph (in the `latin-ext` subset, which is loaded).
+
+### Colour (WCAG 2.2, from `node scripts/contrast.mjs`)
+
+| Pair | Ratio | Needs |
+| - | - | - |
+| Ink `#000000` on paper `#FFFFFF` | 21:1 | 4.5 |
+| Ink on surface `#F2F2F2` | 18.76:1 | 4.5 |
+| Ink on photo ground `#EBEBEB` | 17.62:1 | 4.5 |
+| White on Swiss red `#E60000` (main button) | 4.81:1 | 4.5 |
+| Red `#E60000` focus ring / active filter on paper | 4.81:1 | 3 |
+| Field border `#000000` on paper | 21:1 | 3 |
+| White on black (footer) | 21:1 | 4.5 |
+| Success `#0A6B2F` / danger `#B3261E` / low-stock `#7A4A00` on paper | 6.65 / 6.54 / 7.48:1 | 4.5 |
+
+There is no grey text anywhere. Hierarchy comes from size and weight.
 
 ## Taste verify
 
-Live preview: https://n-lia.github.io/abby/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`).
-Reference: https://terms.world/products. Mode: `fast` (10 credits; reports findings by priority, P1 most serious, with no numeric score). Raw reports are in `design/verify/`.
+Reference: https://terms.world/products, fast mode, 10 credits per check. Raw reports are in `design/verify/`.
 
-| Round | Concept | Verdict | P1 | P2 | P3 |
+Concept stage:
+
+| Round | Page | Verdict | P1 | P2 | P3 |
 | - | - | - | - | - | - |
-| 1 | A. Rating Plate | off_brand | 3 | 2 | 0 |
-| 1 | B. Catalogue | off_brand | 2 | 3 | 1 |
-| 1 | C. Showroom Floor | off_brand | 2 | 4 | 0 |
-| 2 | A. Rating Plate (grey text → black) | off_brand | 2 | 2 | 0 |
+| 1 | Concept A | off_brand | 3 | 2 | 0 |
+| 1 | Concept B | off_brand | 2 | 3 | 1 |
+| 1 | Concept C | off_brand | 2 | 4 | 0 |
+| 2 | Concept A, grey text → black | off_brand | 2 | 2 | 0 |
 
-Round 1 → 2 fixed the only finding that didn't conflict with the brief: concept A's grey secondary text (#4D4D4D) is now black, as on the reference.
-The result has plateaued. Every remaining finding is a deliberate choice:
+Neo-Swiss store: see “Verify, neo-Swiss” below.
 
-- **Fonts are not NHG (Neue Haas Grotesk), P1.** NHG is a commercial typeface, and matching it exactly would make ABBY a copy of another brand. If the client wants to get closer, licensing Neue Haas Grotesk Display/Text is the route.
-- **Accent colour (#FFD400 / #1747D6 / #0A7A3B), P2.** The brief requires one accent for the main action and focus. The reference has none.
-- **Light-grey photo ground (#EBEBEB), P2.** It matches the grey backgrounds in the reference's product photography. Real product photos will replace it.
-- **Navy/graphite instead of pure black (B, C), P2.** This is what makes those concepts different from A.
-- **Body line-height 23px vs 19.8px (B), P3.** Kept looser for reading long spec tables on phones.
-
-Credits: 1 search + 1 extraction (20) + 4 fast verifies (40) = 61 of the trial's 100.
+The remaining findings are deliberate: the fonts aren’t NHG (Neue Haas Grotesk, a commercial typeface; copying it would make ABBY a lookalike), the brief requires one accent colour, and the grey photo ground matches the reference’s photography.
 
 ## Placeholders to fill
 
-See the list in the hand-off message, and search the code for `[` + `]` strings and `Brand A/B/C`. The whole catalogue in `data/products.ts` is mock data (`mock: true`).
+Search the code for `[` … `]`. In short:
+
+- **Catalogue:** real products, brands, prices, stock, specs and photos (`data/products.ts`, `public/`).
+- **Store facts:** legal name, phone, WhatsApp number, email, address and hours (`lib/store.ts`).
+- **Delivery:** fees and day ranges per area, and the one-delivery-per-order fee rule.
+- **Policies:** returns windows, warranty terms per brand, AC installation, trade-in, privacy policy, “VAT included”, and pay on delivery in Lagos.
+- **Content:** the About story and shop photo; claims such as “carried inside and switched on” and “every fridge on show”.

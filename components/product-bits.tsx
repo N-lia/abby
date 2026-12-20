@@ -1,56 +1,38 @@
+import Link from "next/link";
 import { categories, type Product } from "@/data/products";
 import { formatPrice, store, waLink } from "@/lib/store";
+import { ApplianceArt } from "./ApplianceArt";
 
-/** The signature element: spec figures set like an appliance rating plate. */
-export function RatingPlate({
-  product,
-  inverse = false,
-  compact = false,
-  rivets = false,
-}: {
-  product: Product;
-  inverse?: boolean;
-  compact?: boolean;
-  rivets?: boolean;
-}) {
-  const rows = compact ? product.plate.slice(0, 3) : product.plate;
+export const categoryName = (id: Product["category"]) => categories.find((c) => c.id === id)?.name ?? id;
+export const productHref = (p: Product) => `/p/${p.slug}`;
+
+/** Signature element: key figures set like an appliance rating plate. */
+export function RatingPlate({ product, rows = 4, caption = true }: { product: Product; rows?: number; caption?: boolean }) {
   return (
-    <div className={`relative ${rivets ? "plate-rivets" : ""}`}>
-      <table className={`plate ${inverse ? "plate-inverse" : ""}`}>
-        <caption className={compact || rivets ? "sr-only" : ""}>
-          Model {product.model}
-        </caption>
-        <tbody>
-          {rivets && !compact && (
-            <tr>
-              <th scope="row">Model</th>
-              <td>{product.model}</td>
-            </tr>
-          )}
-          {rows.map((r) => (
-            <tr key={r.label}>
-              <th scope="row">{r.label}</th>
-              <td>{r.value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <table className="plate">
+      <caption className={caption ? "" : "sr-only"}>Model {product.model}</caption>
+      <tbody>
+        {product.plate.slice(0, rows).map((r) => (
+          <tr key={r.label}>
+            <th scope="row">{r.label}</th>
+            <td>{r.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
-export function Price({ product, size = "lg" }: { product: Product; size?: "lg" | "md" | "sm" }) {
-  const cls = size === "lg" ? "text-xl" : size === "md" ? "text-md" : "text-sm";
+export function Price({ product, size = "lg" }: { product: Product; size?: "xl" | "lg" | "md" | "sm" }) {
+  const cls = { xl: "text-2xl tracking-heading", lg: "text-xl tracking-heading", md: "text-md", sm: "text-base" }[size];
   return (
-    <p className="num flex flex-wrap items-baseline gap-x-3">
-      <span className={`${cls} font-bold`}>{formatPrice(product.price)}</span>
+    <p className="num flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span className={`${cls} strong leading-snug`}>{formatPrice(product.price)}</span>
       {product.oldPrice && (
-        <>
-          <s className="text-sm text-ink-muted" aria-label={`was ${formatPrice(product.oldPrice)}`}>
-            {formatPrice(product.oldPrice)}
-          </s>
-          <span className="text-sm">save {formatPrice(product.oldPrice - product.price)}</span>
-        </>
+        <span className="text-sm">
+          <s aria-label={`was ${formatPrice(product.oldPrice)}`}>{formatPrice(product.oldPrice)}</s>{" "}
+          <span className="text-accent strong">save {formatPrice(product.oldPrice - product.price)}</span>
+        </span>
       )}
     </p>
   );
@@ -58,14 +40,14 @@ export function Price({ product, size = "lg" }: { product: Product; size?: "lg" 
 
 export function StockLine({ product }: { product: Product }) {
   if (product.stock <= 0)
-    return <p className="text-sm font-bold text-danger">Out of stock. Ask on WhatsApp for the next delivery date.</p>;
+    return <p className="text-sm strong text-danger">Out of stock. Ask on WhatsApp when it’s due back.</p>;
   if (product.stock <= 5)
     return (
-      <p className="text-sm font-bold text-warning">
-        Only <span className="num">{product.stock}</span> left in stock.
+      <p className="text-sm strong text-warning">
+        Only <span className="num">{product.stock}</span> left.
       </p>
     );
-  return <p className="text-sm font-bold text-success">In stock, ready to deliver.</p>;
+  return <p className="text-sm strong text-success">In stock</p>;
 }
 
 export function SpecTable({ product }: { product: Product }) {
@@ -80,15 +62,13 @@ export function SpecTable({ product }: { product: Product }) {
     ["Warranty", `${product.warrantyMonths} months`],
   ];
   return (
-    <table className="w-full text-sm border-collapse">
+    <table className="data">
       <caption className="sr-only">Full specifications</caption>
       <tbody>
         {rows.map(([k, v]) => (
-          <tr key={k} className="border-b border-rule">
-            <th scope="row" className="py-3 pr-4 text-left font-normal text-ink-muted align-top w-1/2">
-              {k}
-            </th>
-            <td className="py-3 text-left num">{v}</td>
+          <tr key={k}>
+            <th scope="row" className="w-1/2">{k}</th>
+            <td className="num strong">{v}</td>
           </tr>
         ))}
       </tbody>
@@ -98,22 +78,20 @@ export function SpecTable({ product }: { product: Product }) {
 
 export function FitCheck({ product }: { product: Product }) {
   const d = product.dimensions;
-  const isTall = d.heightCm > 120;
+  const tall = d.heightCm > 120;
   return (
-    <div className="grid gap-3">
-      <p>
-        You need a space at least <strong className="num">{d.widthCm + 5} cm</strong> wide and{" "}
-        <strong className="num">{d.depthCm + 5} cm</strong> deep. That leaves 5 cm around it for air to flow
-        {isTall && (
+    <div className="grid gap-3 max-w-measure">
+      <p className="text-md">
+        Leave a space at least <strong className="num">{d.widthCm + 5} cm</strong> wide and{" "}
+        <strong className="num">{d.depthCm + 5} cm</strong> deep, so air can move around it.
+        {tall && (
           <>
-            , and the doorway it comes through must be wider than <strong className="num">{d.depthCm} cm</strong>
+            {" "}Doorways on the way in must be wider than <strong className="num">{d.depthCm} cm</strong>.
           </>
         )}
-        .
       </p>
-      <p className="text-sm text-ink-muted">
-        Exact size: <span className="num">{d.widthCm} × {d.depthCm} × {d.heightCm} cm</span> (W × D × H),{" "}
-        <span className="num">{product.weightKg} kg</span>.
+      <p className="text-sm num">
+        Exact size {d.widthCm} × {d.depthCm} × {d.heightCm} cm (W × D × H), {product.weightKg} kg.
       </p>
     </div>
   );
@@ -121,54 +99,114 @@ export function FitCheck({ product }: { product: Product }) {
 
 export function WarrantyBlock({ product }: { product: Product }) {
   return (
-    <div className="grid gap-2">
-      <p>
-        <strong className="num">{product.warrantyMonths}-month</strong> warranty from ABBY.{" "}
-        {product.warrantyTerms}
+    <div className="grid gap-3 max-w-measure">
+      <p className="text-md">
+        <strong className="num">{product.warrantyMonths} months</strong> from ABBY. {product.warrantyTerms}
       </p>
-      <p className="text-sm text-ink-muted">To claim, call us or send your order number on WhatsApp. [Confirm warranty terms with each brand.]</p>
+      <p className="text-sm">
+        To claim, call or WhatsApp us with your order number. <Link className="link" href="/support#warranty">How warranty claims work</Link>.
+        {" "}[Confirm terms with each brand.]
+      </p>
     </div>
   );
 }
 
-export function WhatsAppButton({ product, base }: { product: Product; base: string }) {
-  const url = `${store.siteUrl}${base}/p/${product.slug}`;
+export function WhatsAppLink({ product, className = "btn btn-outline btn-block" }: { product: Product; className?: string }) {
+  const url = `${store.siteUrl}${productHref(product)}`;
   return (
     <a
-      className="btn btn-quiet"
+      className={className}
       href={waLink(`Hello ABBY, I have a question about the ${product.brand} ${product.name} (${product.model}): ${url}`)}
       target="_blank"
       rel="noopener noreferrer"
     >
-      Ask about this on WhatsApp
+      Ask on WhatsApp
     </a>
   );
 }
 
-export const categoryName = (id: Product["category"]) => categories.find((c) => c.id === id)?.name ?? id;
+/** Product card for grids. `layout="list"` gives a horizontal row for list view. */
+export function ProductCard({
+  product: p,
+  layout = "grid",
+  priority = false,
+  children,
+}: {
+  product: Product;
+  layout?: "grid" | "list";
+  priority?: boolean;
+  children?: React.ReactNode;
+}) {
+  const list = layout === "list";
+  return (
+    <article className={list ? "grid grid-cols-[7rem_1fr] sm:grid-cols-[12rem_1fr_16rem] gap-x-4 gap-y-3 items-start" : "grid gap-3 content-start"}>
+      <Link
+        href={productHref(p)}
+        className={`group block ${list ? "row-span-2 sm:row-span-1" : ""}`}
+        aria-label={`${p.brand} ${p.name}, ${formatPrice(p.price)}`}
+        prefetch={priority ? true : undefined}
+      >
+        <div className={`photo ${list ? "aspect-square" : ""}`}>
+          <ApplianceArt category={p.category} label={!list} className="transition-transform duration-[var(--dur-base)] group-hover:scale-[1.04]" />
+          {p.oldPrice && (
+            <span className="absolute top-2 left-2 bg-accent text-on-accent num text-xs strong px-2 py-1">
+              −{formatPrice(p.oldPrice - p.price)}
+            </span>
+          )}
+        </div>
+      </Link>
+      <div className="grid gap-1 min-w-0">
+        <p className="num text-xs uppercase tracking-[var(--ls-caps)]">
+          {p.brand} / {p.model}
+        </p>
+        <h3 className="text-md leading-snug break-words">
+          <Link href={productHref(p)} className="dim-hover">
+            {p.name}
+          </Link>
+        </h3>
+        <Price product={p} size="md" />
+        <StockLine product={p} />
+      </div>
+      <div className={list ? "col-start-2 sm:col-start-3 grid gap-3" : "grid gap-3"}>
+        <RatingPlate product={p} rows={3} caption={false} />
+        {children}
+      </div>
+    </article>
+  );
+}
 
-export function productJsonLd(product: Product, base: string) {
+export function productJsonLd(product: Product) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: `${product.brand} ${product.name}`,
     sku: product.model,
+    mpn: product.model,
     brand: { "@type": "Brand", name: product.brand },
-    description: `${product.name}. ${product.plate.map((p) => `${p.label}: ${p.value}`).join(", ")}.`,
+    category: categoryName(product.category),
+    description: `${product.name}. ${product.plate.map((p) => `${p.label}: ${p.value}`).join(", ")}. ${product.warrantyMonths}-month warranty.`,
+    weight: { "@type": "QuantitativeValue", value: product.weightKg, unitCode: "KGM" },
     offers: {
       "@type": "Offer",
       priceCurrency: "NGN",
       price: product.price,
+      itemCondition: "https://schema.org/NewCondition",
       availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      url: `${store.siteUrl}${base}/p/${product.slug}`,
+      url: `${store.siteUrl}${productHref(product)}`,
+      seller: { "@type": "Organization", name: store.name },
     },
   };
 }
 
-export function MockNotice() {
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
+export function PageHead({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <p className="bg-surface text-ink text-xs py-2 text-center px-4">
-      Concept preview. Products, brands, prices and contact details are placeholders.
-    </p>
+    <header className="frame swiss pt-8 pb-10 sm:pt-12 sm:pb-14 gap-y-4">
+      <h1 className="split-head text-2xl">{title}</h1>
+      {children && <div className="split-body self-end max-w-measure text-md">{children}</div>}
+    </header>
   );
 }
