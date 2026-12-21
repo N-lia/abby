@@ -15,7 +15,7 @@ export function Toaster() {
   }, [t]);
 
   return (
-    <div role="status" aria-live="polite" className="fixed z-50 inset-x-0 bottom-0 p-3 sm:p-5 pointer-events-none flex justify-center sm:justify-end">
+    <div role="status" aria-live="polite" className="toaster fixed z-50 inset-x-0 bottom-0 p-3 sm:p-5 pointer-events-none flex justify-center sm:justify-end">
       {t && (
         <div
           key={t.id}

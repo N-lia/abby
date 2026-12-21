@@ -8,6 +8,8 @@ import { ArrowIcon, BoltIcon, BoxIcon, PeopleIcon, RoomIcon, ShieldIcon, StoreIc
 import { HelpStrip, JsonLd, Price, ProductCard, RatingPlate, StockLine, categoryName, productHref } from "@/components/product-bits";
 import { VisitForm } from "@/components/VisitForm";
 import { formatPrice, store } from "@/lib/store";
+import { isMarket } from "@/lib/style";
+import { MarketHome } from "@/components/market/MarketHome";
 
 // Rough sizing guides. General rules of thumb, flagged for ABBY to confirm.
 const guides = [
@@ -84,20 +86,24 @@ export default function Home() {
     { value: "On delivery", label: "pay in Lagos by card or transfer [confirm]" },
   ];
 
+  const storeLd = (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "ElectronicsStore",
+        name: store.name,
+        url: store.siteUrl,
+        telephone: store.phone,
+        address: store.address,
+        openingHours: store.hours,
+        currenciesAccepted: "NGN",
+      }}
+    />
+  );
+  if (isMarket) return <>{storeLd}<MarketHome /></>;
   return (
     <main>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "ElectronicsStore",
-          name: store.name,
-          url: store.siteUrl,
-          telephone: store.phone,
-          address: store.address,
-          openingHours: store.hours,
-          currenciesAccepted: "NGN",
-        }}
-      />
+      {storeLd}
 
       {/* 1. Statement hero: greeting, search, two buttons, facts strip */}
       <section className="frame pt-3" aria-labelledby="h-hero">

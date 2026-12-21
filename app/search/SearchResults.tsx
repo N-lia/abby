@@ -13,7 +13,11 @@ import { popularSearches, searchProducts } from "@/lib/search";
 export function SearchResults() {
   const params = useSearchParams();
   const q = (params.get("q") ?? "").trim();
-  const results = useMemo(() => searchProducts(q), [q]);
+  const cat = categories.find((c) => c.id === params.get("cat"));
+  const results = useMemo(() => {
+    const r = searchProducts(q);
+    return cat ? r.filter((p) => p.category === cat.id) : r;
+  }, [q, cat]);
   const recent = recentStore.useValue();
   useEffect(() => {
     if (q) rememberSearch(q);
@@ -22,7 +26,7 @@ export function SearchResults() {
   return (
     <>
       <header className="frame pt-6 pb-8 sm:pt-8 grid gap-4">
-        <h1 className="text-2xl break-words">{q ? <>Results for “{q}”</> : "What are you looking for?"}</h1>
+        <h1 className="text-2xl break-words">{q ? <>Results for “{q}”{cat && <> in {cat.name}</>}</> : "What are you looking for?"}</h1>
         <div className="grid gap-3 max-w-2xl">
           <SearchBox size="lg" initial={q} key={q} autoFocus={!q} />
           {recent && recent.length > 0 && (

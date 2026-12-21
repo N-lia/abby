@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories, categoryGroups } from "@/data/products";
 import { store } from "@/lib/store";
+import { StyleSwitch } from "./StyleSwitch";
 
 const help = [
   { href: "/track", label: "Track an order" },
@@ -58,6 +59,7 @@ export function Footer() {
           <Link className="underline underline-offset-4 hover:text-on-brand" href="/support#privacy">Privacy</Link>
           <Link className="underline underline-offset-4 hover:text-on-brand" href="/credits">Photo credits</Link>
         </p>
+        <StyleSwitch />
       </div>
     </footer>
   );

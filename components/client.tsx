@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { zones, type Product, type ZoneId } from "@/data/products";
+import { categories, zones, type Product, type ZoneId } from "@/data/products";
 import {
   COMPARE_MAX,
   MAX_QTY,
@@ -40,11 +40,11 @@ export function CartLink() {
 }
 
 /* ── Add to cart: idle / busy / added / out of stock ─────── */
-export function AddToCart({ product, size = "lg" }: { product: Product; size?: "lg" | "md" }) {
+export function AddToCart({ product, size = "lg" }: { product: Product; size?: "lg" | "md" | "sm" }) {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const t = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (t.current) clearTimeout(t.current); }, []);
-  const cls = `btn btn-block ${size === "lg" ? "btn-lg" : ""}`;
+  const cls = `btn btn-block ${size === "lg" ? "btn-lg" : size === "sm" ? "btn-sm" : ""}`;
 
   if (product.stock <= 0) {
     return (
@@ -244,21 +244,39 @@ export function QtyStepper({ id, qty, name }: { id: string; qty: number; name: s
 }
 
 /* ── Search box with typo-tolerant suggestions ───────────── */
-export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { size?: "lg" | "md"; autoFocus?: boolean; initial?: string }) {
+export function SearchBox({
+  size = "md",
+  autoFocus = false,
+  initial = "",
+  departments = false,
+}: {
+  size?: "lg" | "md";
+  autoFocus?: boolean;
+  initial?: string;
+  /** Marketplace-style department picker in front of the input (style 2). */
+  departments?: boolean;
+}) {
   const id = useId();
   const router = useRouter();
   const [q, setQ] = useState(initial);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const results = useMemo(() => searchProducts(q, 5), [q]);
+  const [dept, setDept] = useState("");
+  const results = useMemo(() => {
+    const r = searchProducts(q, dept ? 20 : 5);
+    return (dept ? r.filter((p) => p.category === dept) : r).slice(0, 5);
+  }, [q, dept]);
   const show = open && q.trim().length >= 2;
 
   function go(query: string) {
     const v = query.trim();
-    if (!v) return;
+    if (!v) {
+      if (dept) router.push(`/c/${dept}`);
+      return;
+    }
     rememberSearch(v);
     setOpen(false);
-    router.push(`/search?q=${encodeURIComponent(v)}`);
+    router.push(`/search?q=${encodeURIComponent(v)}${dept ? `&cat=${dept}` : ""}`);
   }
 
   return (
@@ -279,6 +297,23 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
         Search products
       </label>
       <div className={`search-pill ${size === "lg" ? "p-1.5 shadow-card" : ""}`}>
+        {departments && (
+          <>
+            <label htmlFor={`${id}-dept`} className="sr-only">Department</label>
+            <select
+              id={`${id}-dept`}
+              name="cat"
+              value={dept}
+              onChange={(e) => setDept(e.target.value)}
+              className="dept-select"
+            >
+              <option value="">All</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </>
+        )}
         <IconSearch aria-hidden="true" className="size-5 ml-3 shrink-0 text-brand" stroke={2.25} />
         <input
           id={id}

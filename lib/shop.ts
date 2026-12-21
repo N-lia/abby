@@ -150,3 +150,9 @@ export function newOrderId() {
   crypto.getRandomValues(n);
   return `AB-${String(n[0] % 1_000_000).padStart(6, "0")}`;
 }
+
+/* ── Recently viewed (newest first, max 12) ───────────────── */
+export const viewedStore = createLocalStore<string[]>("abby.viewed.v1", [], isArrayOf<string>((x) => typeof x === "string"));
+export function rememberView(id: string) {
+  viewedStore.update((cur) => [id, ...cur.filter((x) => x !== id)].slice(0, 12));
+}

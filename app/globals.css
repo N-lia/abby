@@ -487,3 +487,29 @@
   .slide-in { animation: slide-in var(--dur-slow) var(--ease) both; }
   @keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
 }
+
+/* ── Style 2: Market ── */
+@layer components {
+  /* Department picker inside the search pill */
+  .dept-select {
+    flex: none;
+    max-width: 9rem;
+    min-height: var(--tap);
+    padding-inline: var(--space-3) var(--space-2);
+    background: var(--mint);
+    color: var(--ink);
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: var(--wght-strong);
+    cursor: pointer;
+  }
+  .dept-select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+}
+
+/* Style 2 phones: room for the bottom tab bar */
+@media (max-width: 63.99rem) {
+  [data-style="market"] body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  [data-style="market"] .toaster { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+}

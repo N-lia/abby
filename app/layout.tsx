@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Nunito } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { MarketHeader } from "@/components/market/MarketHeader";
+import { MarketFooter } from "@/components/market/MarketFooter";
+import { STYLE, isMarket } from "@/lib/style";
 import { SwRegister } from "@/components/SwRegister";
 import { Toaster } from "@/components/Toaster";
 import { store } from "@/lib/store";
@@ -35,21 +38,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f7f4",
+  themeColor: isMarket ? "#0e5a3a" : "#f4f7f4",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" className={`${bricolage.variable} ${nunito.variable}`}>
+    <html lang="en-NG" data-style={STYLE} className={`${bricolage.variable} ${nunito.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <a href="#main" className="skip-link">Skip to content</a>
-        <Header />
+        {isMarket ? <MarketHeader /> : <Header />}
         <div id="main" className="flex-1" tabIndex={-1}>
           {children}
         </div>
-        <Footer />
+        {isMarket ? <MarketFooter /> : <Footer />}
         <Toaster />
         <SwRegister />
       </body>

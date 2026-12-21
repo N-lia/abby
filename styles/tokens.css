@@ -120,3 +120,14 @@
     --lift: 0px;
   }
 }
+
+/* ── Style 2: Market ──────────────────────────────────────────
+   Same palette and type as style 1. Marketplace density: tighter radii,
+   a taller two-row header, and a bottom tab bar on phones. */
+[data-style="market"] {
+  --radius-card: 1.125rem;    /* 18 */
+  --radius-inner: 0.75rem;    /* 12 */
+  --radius-control: 0.625rem; /* 10 */
+  --header-h: 4rem;
+  --tabbar-h: 4rem;
+}

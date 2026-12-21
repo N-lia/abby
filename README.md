@@ -29,7 +29,8 @@ Live preview: https://n-lia.github.io/abby/ (a static export on GitHub Pages; ca
 ```bash
 npm install
 cp .env.example .env.local   # then add your Paystack TEST keys
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3000, style 1
+NEXT_PUBLIC_STYLE=market npm run dev   # style 2
 npm run build && npm start   # production, includes the Paystack verify API
 node scripts/contrast.mjs    # WCAG report for every colour pair (exits 1 on any failure)
 ```
@@ -38,6 +39,7 @@ node scripts/contrast.mjs    # WCAG report for every colour pair (exits 1 on any
 
 | Name | Where it’s used |
 | - | - |
+| `NEXT_PUBLIC_STYLE` | Design style to build: unset for style 1 (warm), `market` for style 2 |
 | `NEXT_PUBLIC_SITE_URL` | Absolute URLs: sitemap, Open Graph, JSON-LD, WhatsApp links |
 | `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | `pk_test_…`: opens the Paystack payment window in the browser |
 | `PAYSTACK_SECRET_KEY` | `sk_test_…`: **server only**, used by `/api/paystack/verify` to confirm payments |
@@ -48,11 +50,29 @@ Without a public key, checkout offers only pay on delivery (Lagos) and collectio
 ## Deploy
 
 - **Full store (recommended):** any Node host (Vercel, Render, Railway, a VPS with `npm run build && npm start`). Set the variables above in the host’s dashboard. This includes the Paystack verify route.
-- **Static preview:** `STATIC_EXPORT=1 BASE_PATH=/abby npm run build` writes `./out`. `.github/workflows/pages.yml` does this on every push to `main`. Server-only files (`*.server.ts`) are left out, so Paystack payments are marked “unverified” and must be checked in the Paystack dashboard.
+- **Static preview:** `STATIC_EXPORT=1 BASE_PATH=/abby npm run build` writes `./out`. `.github/workflows/pages.yml` does this on every push to `main`, twice: style 1 at `/abby/`, style 2 at `/abby/market/`. Server-only files (`*.server.ts`) are left out, so Paystack payments are marked “unverified” and must be checked in the Paystack dashboard.
 
 ## What still needs a backend
 
 Orders, addresses, wishlist and warranty registrations are saved in the browser’s localStorage (wrapped in try/catch), so they live on one device only. The order status stays at “Order placed”. Connect a database or order system and replace `lib/shop.ts` stores and `data/products.ts` with API calls that return the same types.
+
+## Design styles
+
+ABBY is planned in three design styles over the same catalogue, cart and checkout. Each style is its own build, chosen with `NEXT_PUBLIC_STYLE` (`lib/style.ts`). The footer links between them, and the cart is shared because both builds sit on the same domain.
+
+1. **Warm** (default, `/abby/`): statement hero, showcase rows, visit form. Described under Design system below.
+2. **Market** (`/abby/market/`): the layout shoppers know from big marketplaces such as Amazon, Jumia and AliExpress, in ABBY’s colours and house rules. Built from the VESTA reference page (photo department tiles, buttons on every tile), with VESTA’s copied marketplace colours replaced by ABBY’s green and sun yellow.
+   - **Header:** green bar with logo, “Deliver to” area picker (drives every delivery estimate), search with a department picker, account, track order, and cart with a count. A second row has “All categories” (side drawer) and quick links, starting with Today’s deals, plus “Call to order”.
+   - **Phones:** an app-style tab bar (Home, Categories, Deals, Account, Cart).
+   - **Home:** department list, hero and order-help cards in one row. Then a trust strip, a Today’s deals rail with % off, four themed groups of four products, a photo grid of departments with “Shop now” buttons, one rail per product group, Recently viewed, and an order-by-phone banner.
+   - **Product cards:** % off badge, two-line name, price and old price, stock, and Add to cart on the card.
+   - **Product page:** gallery, details (“About this item”, Quick facts) and a buy box with delivery to your area, Add to cart, Buy now (straight to checkout), and who sells it. Then “Buy it with”, which ticks related items and adds them together, followed by specifications, fit and warranty, a related rail and Recently viewed.
+   - **Footer:** Back to top bar, columns, order by phone.
+   - **Tokens:** same colours and fonts as style 1, with tighter radii under `[data-style="market"]` in `styles/tokens.css`.
+   - **What it leaves out on purpose:** no countdown timers, “bestseller” tags, star ratings or “frequently bought together” claims, because there is no real data for them.
+3. **Third style:** not built yet.
+
+New in both styles: `/deals` lists everything on offer.
 
 ## Design system
 
@@ -94,7 +114,7 @@ This round was designed by hand. There was no Taste search, extract or verify, a
 - Both load the `latin` and `latin-ext` subsets, because ₦ (U+20A6) lives in `latin-ext`.
 - Neither font is on the brief’s banned list.
 
-### Colour (WCAG 2.2, from `node scripts/contrast.mjs`, 23 pairs, all pass)
+### Colour (WCAG 2.2, from `node scripts/contrast.mjs`, 28 pairs, all pass)
 
 | Pair | Ratio | Needs |
 | - | - | - |

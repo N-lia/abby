@@ -19,6 +19,8 @@ import {
   productJsonLd,
 } from "@/components/product-bits";
 import { formatPrice } from "@/lib/store";
+import { isMarket } from "@/lib/style";
+import { MarketProduct } from "@/components/market/MarketProduct";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -43,6 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = p.relatedIds.map(byId).filter((x): x is Product => Boolean(x));
   const cold = p.category === "fridges" || p.category === "freezers";
   const gadget = categories.find((c) => c.id === p.category)?.group === "gadgets";
+  if (isMarket) return <MarketProduct product={p} related={related} />;
 
   return (
     <main>

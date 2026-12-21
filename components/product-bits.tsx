@@ -3,6 +3,8 @@ import { categories, type Product } from "@/data/products";
 import { formatPrice, store, waLink } from "@/lib/store";
 import { ProductPhoto } from "./ProductPhoto";
 import { photoKeyFor } from "@/data/photos";
+import { isMarket } from "@/lib/style";
+import { AddToCart } from "./client";
 
 export const categoryName = (id: Product["category"]) => categories.find((c) => c.id === id)?.name ?? id;
 export const productHref = (p: Product) => `/p/${p.slug}`;
@@ -146,6 +148,7 @@ export function ProductCard({
   children?: React.ReactNode;
 }) {
   const list = layout === "list";
+  if (isMarket && !list) return <MarketCard product={p} priority={priority}>{children}</MarketCard>;
   return (
     <article
       className={`group relative bg-paper rounded-card shadow-card lift p-3 h-full ${
@@ -177,6 +180,47 @@ export function ProductCard({
       </div>
       <div className={list ? "col-start-2 sm:col-start-3 grid gap-2" : "grid gap-2 px-2 pb-1 mt-auto"}>
         <RatingPlate product={p} rows={3} compact />
+        {children}
+      </div>
+    </article>
+  );
+}
+
+/** Percentage off, from the real old and new price. */
+export const percentOff = (p: Product) => (p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0);
+
+/** Style 2: dense marketplace card. Photo, name, price with % off, stock, and the cart button on the card. */
+function MarketCard({ product: p, priority, children }: { product: Product; priority: boolean; children?: React.ReactNode }) {
+  const off = percentOff(p);
+  return (
+    <article className="group relative bg-paper rounded-card shadow-card lift p-2.5 h-full grid gap-2 content-start">
+      <Link href={productHref(p)} className="block" aria-label={`${p.brand} ${p.name}, ${formatPrice(p.price)}`} prefetch={priority ? true : undefined}>
+        <div className="photo">
+          <ProductPhoto
+            photo={photoKeyFor(p)}
+            sizes="(min-width: 1280px) 15vw, (min-width: 1024px) 20vw, (min-width: 640px) 30vw, 46vw"
+            priority={priority}
+            className="transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.05]"
+          />
+          {off > 0 && <span className="badge badge-sun num absolute top-2 left-2">−{off}%</span>}
+          <span className="badge bg-paper absolute bottom-2 left-2 text-xs whitespace-nowrap">[sample photo]</span>
+        </div>
+      </Link>
+      <div className="grid gap-1 min-w-0 px-1">
+        <h3 className="text-base leading-snug font-body font-semibold line-clamp-2 min-h-[2lh]">
+          <Link href={productHref(p)} className="hover:text-brand hover:underline underline-offset-2">
+            {p.name}
+          </Link>
+        </h3>
+        <p className="num text-xs soft truncate">{p.brand}, {p.model}</p>
+        <p className="num flex flex-wrap items-baseline gap-x-2">
+          <span className="text-lg font-extrabold">{formatPrice(p.price)}</span>
+          {p.oldPrice && <s className="text-sm soft" aria-label={`was ${formatPrice(p.oldPrice)}`}>{formatPrice(p.oldPrice)}</s>}
+        </p>
+        <StockLine product={p} />
+      </div>
+      <div className="grid gap-1 px-1 pb-1 mt-auto">
+        <AddToCart product={p} size="sm" />
         {children}
       </div>
     </article>
