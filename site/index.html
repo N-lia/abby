@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABBY: choose a store</title>
+<meta name="description" content="Three demo stores for ABBY, a household electronics shop in Minna, Niger State.">
+<meta name="theme-color" content="#0e5a3a">
+<style>
+  :root {
+    --brand: #0e5a3a; --brand-raised: #0b4a30; --sun: #ffc629; --ink: #12261c; --soft: #3e5348;
+    --paper: #ffffff; --canvas: #f4f7f4; --radius: 24px; --radius-inner: 16px;
+    --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+    --shadow: 0 1px 2px rgb(14 90 58 / 0.06), 0 8px 24px rgb(14 90 58 / 0.08);
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font); color: var(--ink); background: var(--canvas); line-height: 1.5; }
+  main { max-width: 1120px; margin: 0 auto; padding: var(--space-12) var(--space-4); }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .intro { color: var(--soft); font-size: 1.125rem; max-width: 44ch; margin-top: var(--space-3); }
+  ul { list-style: none; padding: 0; display: grid; gap: var(--space-6); margin-top: var(--space-12);
+       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  li { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-4);
+       display: grid; gap: var(--space-4); align-content: start; }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-inner); background: var(--canvas); }
+  h2 { font-size: 1.375rem; }
+  li p { color: var(--soft); }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-6);
+          border-radius: 999px; background: var(--sun); color: var(--ink); font-weight: 700; text-decoration: none; justify-self: start; }
+  a.btn:hover { background: #ffd65c; }
+  a.btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  footer { margin-top: var(--space-12); color: var(--soft); font-size: 0.875rem; }
+  @media (prefers-reduced-motion: no-preference) { li { transition: transform 220ms ease; } li:hover { transform: translateY(-3px); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>ABBY, Minna</h1>
+  <p class="intro">Three demo stores for ABBY's home electronics. Each has its own look, catalogue, cart and shopping helper. Checkout is a demo and charges nothing.</p>
+  <ul>
+    <li>
+      <img src="ask-abby/img/fridge.jpg" alt="" loading="lazy">
+      <h2>Ask ABBY</h2>
+      <p>A bright, milk-white store with a helper that suggests gifts, works out inverter loads and fills your cart.</p>
+      <a class="btn" href="ask-abby/">Open Ask ABBY</a>
+    </li>
+    <li>
+      <img src="minna/img/washer.jpg" alt="" loading="lazy">
+      <h2>Minna</h2>
+      <p>Deep green pages, a yellow welcome and tall headlines, with order tracking in a demo account.</p>
+      <a class="btn" href="minna/">Open Minna</a>
+    </li>
+    <li>
+      <img src="axiom/img/silence.jpg" alt="" loading="lazy">
+      <h2>Axiom</h2>
+      <p>A dark gallery showroom with large type, one red accent and add-on suggestions at checkout.</p>
+      <a class="btn" href="axiom/">Open Axiom</a>
+    </li>
+  </ul>
+  <footer>Products, prices and contact details in these stores are samples.</footer>
+</main>
+</body>
+</html>
