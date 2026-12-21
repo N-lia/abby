@@ -19,7 +19,7 @@ import {
 import { popularSearches, searchProducts } from "@/lib/search";
 import { formatPrice } from "@/lib/store";
 import { showToast } from "@/lib/toast";
-import { IconHeart, IconHeartFilled, IconSearch } from "@tabler/icons-react";
+import { IconCheck, IconHeart, IconHeartFilled, IconPlus, IconSearch } from "@tabler/icons-react";
 import { ProductPhoto } from "./ProductPhoto";
 import { photoKeyFor, photos } from "@/data/photos";
 import { CategoryIcon } from "./icons";
@@ -78,6 +78,30 @@ export function AddToCart({ product, size = "lg" }: { product: Product; size?: "
       </button>
 
     </div>
+  );
+}
+
+/* ── Round "+" quick add (style 3 tiles) ─────────────────── */
+export function QuickAdd({ product }: { product: Product }) {
+  const [done, setDone] = useState(false);
+  if (product.stock <= 0) return null;
+  return (
+    <button
+      type="button"
+      className="round-btn"
+      aria-label={`Add ${product.brand} ${product.name} to cart`}
+      onClick={() => {
+        cart.add(product.id);
+        setDone(true);
+        showToast({
+          title: "Added to your cart",
+          text: `${product.brand} ${product.name}, ${formatPrice(product.price)}`,
+          action: { href: "/cart", label: "View cart" },
+        });
+      }}
+    >
+      {done ? <IconCheck aria-hidden="true" className="size-5 text-brand" stroke={2.25} /> : <IconPlus aria-hidden="true" className="size-5" stroke={2} />}
+    </button>
   );
 }
 

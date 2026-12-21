@@ -18,6 +18,19 @@ import tvs from "@/assets/photos/tvs.webp";
 import washingMachines from "@/assets/photos/washing-machines.webp";
 import wearables from "@/assets/photos/wearables.webp";
 
+import cutAccessories from "@/assets/cutouts/accessories.webp";
+import cutAirConditioners from "@/assets/cutouts/air-conditioners.webp";
+import cutAudio from "@/assets/cutouts/audio.webp";
+import cutLaptops from "@/assets/cutouts/laptops.webp";
+import cutPhones from "@/assets/cutouts/phones.webp";
+import cutPowerStation from "@/assets/cutouts/power-station.webp";
+import cutGenerator from "@/assets/cutouts/power.webp";
+import cutBlender from "@/assets/cutouts/small-kitchen.webp";
+import cutSpeaker from "@/assets/cutouts/speaker.webp";
+import cutTablets from "@/assets/cutouts/tablets.webp";
+import cutWashingMachines from "@/assets/cutouts/washing-machines.webp";
+import cutWearables from "@/assets/cutouts/wearables.webp";
+
 /**
  * Sample photos from Wikimedia Commons, one per category, until the client
  * supplies their own product photos. They show the kind of item, not the
@@ -64,6 +77,27 @@ export const licenceUrl: Record<Photo["licence"], string | null> = {
   "Public domain": null,
   "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+};
+
+/**
+ * Style 3 shows products cut out on pale panels. These are the same Commons
+ * photos with the background removed (rembg, isnet-general-use model). Photos
+ * that did not cut cleanly (fridge, freezer, fan, TV) have no entry and show
+ * the normal photo instead.
+ */
+export const cutouts: Partial<Record<PhotoKey, StaticImageData>> = {
+  accessories: cutAccessories,
+  "air-conditioners": cutAirConditioners,
+  audio: cutAudio,
+  laptops: cutLaptops,
+  phones: cutPhones,
+  "power-station": cutPowerStation,
+  power: cutGenerator,
+  "small-kitchen": cutBlender,
+  speaker: cutSpeaker,
+  tablets: cutTablets,
+  "washing-machines": cutWashingMachines,
+  wearables: cutWearables,
 };
 
 /** The closest sample photo for a product: by category, with a few swaps where the category photo shows a different kind of item. */

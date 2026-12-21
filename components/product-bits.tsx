@@ -3,8 +3,8 @@ import { categories, type Product } from "@/data/products";
 import { formatPrice, store, waLink } from "@/lib/store";
 import { ProductPhoto } from "./ProductPhoto";
 import { photoKeyFor } from "@/data/photos";
-import { isMarket } from "@/lib/style";
-import { AddToCart } from "./client";
+import { isMarket, isStudio } from "@/lib/style";
+import { AddToCart, QuickAdd } from "./client";
 
 export const categoryName = (id: Product["category"]) => categories.find((c) => c.id === id)?.name ?? id;
 export const productHref = (p: Product) => `/p/${p.slug}`;
@@ -149,6 +149,7 @@ export function ProductCard({
 }) {
   const list = layout === "list";
   if (isMarket && !list) return <MarketCard product={p} priority={priority}>{children}</MarketCard>;
+  if (isStudio && !list) return <StudioCard product={p} priority={priority}>{children}</StudioCard>;
   return (
     <article
       className={`group relative bg-paper rounded-card shadow-card lift p-3 h-full ${
@@ -223,6 +224,41 @@ function MarketCard({ product: p, priority, children }: { product: Product; prio
         <AddToCart product={p} size="sm" />
         {children}
       </div>
+    </article>
+  );
+}
+
+/** Style 3: quiet grey tile. Name and a round "+" on top, the cut-out product, price underneath. */
+function StudioCard({ product: p, priority, children }: { product: Product; priority: boolean; children?: React.ReactNode }) {
+  const off = percentOff(p);
+  return (
+    <article className="group relative bg-mint rounded-card p-3 sm:p-4 h-full grid gap-2 content-start lift">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <h3 className="text-sm sm:text-md leading-snug line-clamp-2 min-h-[2lh]">
+          <Link href={productHref(p)} className="hover:underline underline-offset-4" prefetch={priority ? true : undefined}>
+            {p.name}
+          </Link>
+        </h3>
+        <QuickAdd product={p} />
+      </div>
+      <Link href={productHref(p)} tabIndex={-1} aria-hidden="true" className="photo !bg-transparent">
+        <ProductPhoto
+          photo={photoKeyFor(p)}
+          sizes="(min-width: 1024px) 22vw, 45vw"
+          priority={priority}
+          className="transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.04]"
+        />
+        {off > 0 && <span className="badge badge-sun num absolute top-1 left-1">−{off}%</span>}
+        <span className="badge bg-paper absolute bottom-1 left-1 text-xs whitespace-nowrap">[sample]</span>
+      </Link>
+      <div className="grid justify-items-center gap-0.5 text-center">
+        <p className="num">
+          <span className="text-md sm:text-lg font-semibold">{formatPrice(p.price)}</span>
+          {p.oldPrice && <s className="ml-2 text-xs sm:text-sm soft" aria-label={`was ${formatPrice(p.oldPrice)}`}>{formatPrice(p.oldPrice)}</s>}
+        </p>
+        <p className="num text-xs soft">{p.brand}, {p.model}{p.stock <= 0 ? ", out of stock" : p.stock <= 5 ? `, ${p.stock} left` : ""}</p>
+      </div>
+      {children && <div className="grid gap-1">{children}</div>}
     </article>
   );
 }

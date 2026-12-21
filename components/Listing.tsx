@@ -1,4 +1,5 @@
 "use client";
+import { isStudio } from "@/lib/style";
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -217,7 +218,7 @@ export function Listing({ items, emptyHint }: { items: Product[]; emptyHint?: Re
           <ul
             className={
               view === "grid"
-                ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
+                ? `grid ${isStudio ? "grid-cols-2 gap-3 sm:gap-4" : "grid-cols-1 sm:grid-cols-2 gap-4"} xl:grid-cols-3`
                 : "grid gap-4"
             }
           >

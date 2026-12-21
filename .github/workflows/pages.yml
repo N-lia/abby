@@ -39,6 +39,14 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/market
           NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/market
           NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY: ${{ vars.PAYSTACK_PUBLIC_KEY }}
+      # Style 3 (studio) at /<repo>/studio/
+      - run: npm run build && mv out _site/studio
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_STYLE: studio
+          BASE_PATH: /${{ github.event.repository.name }}/studio
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/studio
+          NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY: ${{ vars.PAYSTACK_PUBLIC_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

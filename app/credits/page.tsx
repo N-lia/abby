@@ -15,7 +15,9 @@ export default function CreditsPage() {
       <PageHead title="Photo and icon credits">
         <p>
           Until we photograph our own stock, the store shows sample photos from Wikimedia Commons. Each one shows the kind
-          of item, not the exact model on sale. Photos under CC BY-SA can be reused under the same licence.
+          of item, not the exact model on sale. Photos under CC BY-SA can be reused under the same licence. Design
+          style 3 shows some of these photos with the background removed; that edited version is shared under the same
+          licence as the original.
         </p>
       </PageHead>
       <div className="frame grid gap-6">

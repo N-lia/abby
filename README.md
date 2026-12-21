@@ -58,7 +58,7 @@ Orders, addresses, wishlist and warranty registrations are saved in the browser�
 
 ## Design styles
 
-ABBY is planned in three design styles over the same catalogue, cart and checkout. Each style is its own build, chosen with `NEXT_PUBLIC_STYLE` (`lib/style.ts`). The footer links between them, and the cart is shared because both builds sit on the same domain.
+ABBY is planned in three design styles over the same catalogue, cart and checkout. Each style is its own build, chosen with `NEXT_PUBLIC_STYLE` (`lib/style.ts`). The footer links between them, and the cart is shared because all builds sit on the same domain.
 
 1. **Warm** (default, `/abby/`): statement hero, showcase rows, visit form. Described under Design system below.
 2. **Market** (`/abby/market/`): the layout shoppers know from big marketplaces such as Amazon, Jumia and AliExpress, in ABBY’s colours and house rules. Built from the VESTA reference page (photo department tiles, buttons on every tile), with VESTA’s copied marketplace colours replaced by ABBY’s green and sun yellow.
@@ -70,9 +70,16 @@ ABBY is planned in three design styles over the same catalogue, cart and checkou
    - **Footer:** Back to top bar, columns, order by phone.
    - **Tokens:** same colours and fonts as style 1, with tighter radii under `[data-style="market"]` in `styles/tokens.css`.
    - **What it leaves out on purpose:** no countdown timers, “bestseller” tags, star ratings or “frequently bought together” claims, because there is no real data for them.
-3. **Third style:** not built yet.
+3. **Studio** (`/abby/studio/`, `NEXT_PUBLIC_STYLE=studio`): a calm, gallery-like layout in the manner of premium single-brand resellers. White page, big light-grey rounded panels and products shown as cut-outs.
+   - **Header:** white, logo, centred links (Catalogue opens a category panel; Deals, Delivery, Help), and round search and cart buttons. Search opens in a panel under the header. Escape closes it.
+   - **Home:** a big grey hero with a very large headline and floating product cut-outs; a “Find yours” bento of category tiles (the first one in ABBY green), each with a round arrow button; rows of grey product tiles; and a “Good appliances. A calm purchase.” panel with three promises and a “Help me choose” WhatsApp button.
+   - **Product cards:** grey tile with the name and a round “+” (adds to cart) on top, the cut-out in the middle and the price centred underneath. Two columns on phones.
+   - **Colour:** ABBY green as the single accent, where the reference used blue. Change `--brand` under `[data-style="studio"]` to swap it.
+   - **Type:** Golos Text, a plain neo-grotesk with tabular figures. It has no ₦ glyph, so the font stack falls back to Bricolage Grotesque for that one sign.
+   - **Cut-outs:** `assets/cutouts/*.webp` are background-removed copies of the Commons photos (made with rembg). Categories whose photo did not cut cleanly (fridges, freezers, fans, TVs) fall back to the normal photo.
+   - **Placeholders:** the team photo and the delivery and setup promises are marked `[confirm]` until ABBY supplies them.
 
-New in both styles: `/deals` lists everything on offer.
+New in all styles: `/deals` lists everything on offer.
 
 ## Design system
 

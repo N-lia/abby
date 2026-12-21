@@ -19,7 +19,7 @@ import {
   productJsonLd,
 } from "@/components/product-bits";
 import { formatPrice } from "@/lib/store";
-import { isMarket } from "@/lib/style";
+import { isMarket, isStudio } from "@/lib/style";
 import { MarketProduct } from "@/components/market/MarketProduct";
 
 export function generateStaticParams() {
@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               )}
             </div>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <ul className={`grid ${isStudio ? "grid-cols-2 gap-3 sm:gap-4" : "grid-cols-1 sm:grid-cols-2 gap-4"} lg:grid-cols-4`}>
             {related.map((r) => (
               <li key={r.id}><ProductCard product={r} /></li>
             ))}

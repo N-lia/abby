@@ -8,7 +8,8 @@ import { ArrowIcon, BoltIcon, BoxIcon, PeopleIcon, RoomIcon, ShieldIcon, StoreIc
 import { HelpStrip, JsonLd, Price, ProductCard, RatingPlate, StockLine, categoryName, productHref } from "@/components/product-bits";
 import { VisitForm } from "@/components/VisitForm";
 import { formatPrice, store } from "@/lib/store";
-import { isMarket } from "@/lib/style";
+import { isMarket, isStudio } from "@/lib/style";
+import { StudioHome } from "@/components/studio/StudioHome";
 import { MarketHome } from "@/components/market/MarketHome";
 
 // Rough sizing guides. General rules of thumb, flagged for ABBY to confirm.
@@ -101,6 +102,7 @@ export default function Home() {
     />
   );
   if (isMarket) return <>{storeLd}<MarketHome /></>;
+  if (isStudio) return <>{storeLd}<StudioHome /></>;
   return (
     <main>
       {storeLd}

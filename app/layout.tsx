@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Nunito } from "next/font/google";
+import { Bricolage_Grotesque, Golos_Text, Nunito } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MarketHeader } from "@/components/market/MarketHeader";
 import { MarketFooter } from "@/components/market/MarketFooter";
-import { STYLE, isMarket } from "@/lib/style";
+import { STYLE, isMarket, isStudio } from "@/lib/style";
+import { StudioHeader } from "@/components/studio/StudioHeader";
+import { StudioFooter } from "@/components/studio/StudioFooter";
 import { SwRegister } from "@/components/SwRegister";
 import { Toaster } from "@/components/Toaster";
 import { store } from "@/lib/store";
@@ -19,6 +21,14 @@ const bricolage = Bricolage_Grotesque({
   axes: ["wdth"],
   variable: "--font-bricolage",
   display: "swap",
+});
+// Golos Text: style 3 only. A plain, very readable neo-grotesk with tabular
+// figures. It has no ₦, so the stack falls back to Bricolage for that sign.
+const golos = Golos_Text({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-golos",
+  display: "swap",
+  preload: false,
 });
 const nunito = Nunito({
   subsets: ["latin", "latin-ext"],
@@ -38,21 +48,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: isMarket ? "#0e5a3a" : "#f4f7f4",
+  themeColor: isMarket ? "#0e5a3a" : isStudio ? "#ffffff" : "#f4f7f4",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" data-style={STYLE} className={`${bricolage.variable} ${nunito.variable}`}>
+    <html lang="en-NG" data-style={STYLE} className={`${bricolage.variable} ${nunito.variable} ${golos.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <a href="#main" className="skip-link">Skip to content</a>
-        {isMarket ? <MarketHeader /> : <Header />}
+        {isMarket ? <MarketHeader /> : isStudio ? <StudioHeader /> : <Header />}
         <div id="main" className="flex-1" tabIndex={-1}>
           {children}
         </div>
-        {isMarket ? <MarketFooter /> : <Footer />}
+        {isMarket ? <MarketFooter /> : isStudio ? <StudioFooter /> : <Footer />}
         <Toaster />
         <SwRegister />
       </body>

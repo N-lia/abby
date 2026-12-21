@@ -131,3 +131,34 @@
   --header-h: 4rem;
   --tabbar-h: 4rem;
 }
+
+/* ── Style 3: Studio ──────────────────────────────────────────
+   A quiet product-studio look: neutral light greys, white cards, big black
+   headlines in Golos Text, products cut out on pale panels, and ABBY green as
+   the one accent (primary buttons, the lead tile). Sun yellow stays for the
+   logo dot and deal badges only. ₦ falls back to Bricolage, which has it. */
+[data-style="studio"] {
+  --ff-display: var(--font-golos), var(--font-bricolage), system-ui, sans-serif;
+  --ff-body: var(--font-golos), var(--font-bricolage), system-ui, sans-serif;
+  --ls-display: -0.045em;
+  --ls-heading: -0.025em;
+  --wght-body: 400;
+  --wght-strong: 600;
+  --wght-display: 600;
+
+  --paper: #ffffff;
+  --canvas: #ffffff;         /* page */
+  --mint: #f1f3f2;           /* soft panels, chips: neutral grey */
+  --photo-ground: #eff1f0;   /* product panels */
+  --ink: #111613;
+  --ink-soft: #4a524d;
+  --field-border: #737b76;
+
+  --radius-card: 1.75rem;    /* 28 */
+  --radius-inner: 1.25rem;   /* 20 */
+  --radius-control: 0.875rem;
+
+  --elev-card: none;
+  --elev-lift: 0 10px 30px rgb(17 22 19 / 0.08);
+  --elev-float: 0 16px 48px rgb(17 22 19 / 0.14);
+}

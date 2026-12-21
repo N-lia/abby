@@ -10,7 +10,7 @@ export function StyleSwitch() {
           <span key={s.id} aria-current="true" className="badge badge-sun">{s.name}</span>
         ) : (
           // Plain <a>: the other style is a separate build, outside this one's base path.
-          <a key={s.id} href={styleHref(s.id)} className="underline underline-offset-4 hover:text-on-brand">
+          <a key={s.id} href={styleHref(s.id)} className="underline underline-offset-4 hover:decoration-2">
             {s.name}
           </a>
         ),
