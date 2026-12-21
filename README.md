@@ -1,6 +1,6 @@
 # ABBY: household electronics store
 
-An online store for home appliances and gadgets (phones, laptops, tablets, audio, smartwatches, power banks) in Nigeria (₦, Paystack), in a **warm and helpful** style: soft rounded cards on a faintly green page, a calm deep green for trust, one sunny yellow for the main action, simple line illustrations, and helper text that talks like a person (“Not sure? Ask us”).
+An online store for home appliances and gadgets (phones, laptops, tablets, audio, smartwatches, power banks) in Nigeria (₦, Paystack), in a **warm and helpful** style: soft rounded cards on a faintly green page, a calm deep green for trust, one sunny yellow for the main action, real photos, Tabler icons, and helper text that talks like a person (“Not sure? Ask us”).
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4. All products, brands and prices are **mock data** (`data/products.ts`, `mock: true`).
 
@@ -70,7 +70,9 @@ Direction: a friendly neighbourhood appliance shop. The page greets you (“Hi! 
   - Main column plus a 24rem side column (`.cols`) for the product, cart, checkout and order pages.
   - A filter sidebar on listings.
   - Rows that scroll sideways on phones (category chips, deals).
-- **Illustrations:** each category has a line drawing (`components/ApplianceArt.tsx`) on a soft yellow circle. It is a placeholder until real photos arrive, and also serves as the category icon.
+- **Photos:** one sample photo per category from Wikimedia Commons (`assets/photos/`, registered with author and licence in `data/photos.ts`, shown by `components/ProductPhoto.tsx`). Every slot is labelled “[sample photo]” because it shows the kind of item, not the exact model. `/credits` lists each photo's author, licence and source, as CC BY-SA requires. To use the client's own photos, replace the files or point `photoKeyFor` at per-product images.
+- **Icons:** [Tabler Icons](https://tabler.io/icons) (`@tabler/icons-react`, MIT), wrapped in `components/icons.tsx`.
+- **Image rule for this project:** never draw or generate art. Use real photos found online under a licence that allows commercial use (CC0, public domain, CC BY, CC BY-SA, or the Unsplash licence), credit them on `/credits`, and take icons from a well-known free icon set (Tabler).
 
 - **Home page structure** (layout ideas taken from a premium appliance store the client shared, with buttons in place of its underlined text links):
   - A statement hero with search, two buttons and a strip of facts worked out from the catalogue.
@@ -118,7 +120,7 @@ The previous neo-Swiss version was checked against https://terms.world/products 
 
 Search the code for `[` … `]`. In short:
 
-- **Catalogue:** real products, brands, prices, stock, specs and photos (`data/products.ts`, `public/`).
+- **Catalogue:** real products, brands, prices, stock, specs and photos (`data/products.ts`; photos now are Commons samples in `assets/photos/`).
   - 48 mock products in 14 categories, in two groups:
     - **Home appliances:** fridges, freezers, TVs, washing machines, ACs, fans, kitchen, and generators and inverters.
     - **Phones & gadgets:** phones, laptops, tablets, headphones and speakers, smartwatches, and power banks and chargers.

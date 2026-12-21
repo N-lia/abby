@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { IconCheck } from "@tabler/icons-react";
 import { useEffect } from "react";
 import { hideToast, holdToast, useToast } from "@/lib/toast";
 
@@ -24,7 +25,7 @@ export function Toaster() {
         >
           <div className="grid gap-1">
             <p className="font-display strong text-md flex items-center gap-2">
-              <span aria-hidden="true" className="grid place-items-center size-6 rounded-pill bg-sun text-on-sun text-sm">✓</span>
+              <span className="grid place-items-center size-6 rounded-pill bg-sun text-on-sun"><IconCheck aria-hidden="true" className="size-4" stroke={3} /></span>
               {t.title}
             </p>
             {t.text && <p className="soft text-sm">{t.text}</p>}

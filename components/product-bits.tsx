@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { categories, type Product } from "@/data/products";
 import { formatPrice, store, waLink } from "@/lib/store";
-import { ApplianceArt } from "./ApplianceArt";
+import { ProductPhoto } from "./ProductPhoto";
+import { photoKeyFor } from "@/data/photos";
 
 export const categoryName = (id: Product["category"]) => categories.find((c) => c.id === id)?.name ?? id;
 export const productHref = (p: Product) => `/p/${p.slug}`;
@@ -129,14 +130,8 @@ export function WhatsAppLink({ product, className = "btn btn-outline btn-block g
   );
 }
 
-export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z" />
-      <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z" />
-    </svg>
-  );
-}
+import { WhatsAppIcon } from "./icons";
+export { WhatsAppIcon };
 
 /** Rounded product card. `layout="list"` gives a horizontal row for list view. */
 export function ProductCard({
@@ -164,7 +159,7 @@ export function ProductCard({
         prefetch={priority ? true : undefined}
       >
         <div className="photo">
-          <ApplianceArt category={p.category} label={!list} className="transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.05]" />
+          <ProductPhoto photo={photoKeyFor(p)} sizes={list ? "(min-width: 640px) 11rem, 7rem" : "(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"} label={!list} priority={priority} className="transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.05]" />
           {p.oldPrice && <span className="badge badge-sun absolute top-3 left-3">On offer</span>}
         </div>
       </Link>

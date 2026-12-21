@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useId } from "react";
 import { byId } from "@/data/products";
-import { ApplianceArt } from "@/components/ApplianceArt";
+import { ProductPhoto } from "@/components/ProductPhoto";
+import { photoKeyFor } from "@/data/photos";
 import { QtyStepper, ZoneSelect } from "@/components/client";
 import { SummaryTable, useTotals } from "@/components/OrderSummary";
 import { PageHead } from "@/components/product-bits";
@@ -40,7 +41,7 @@ export function CartView() {
         <div className="frame grid gap-6">
           <div className="card-soft grid gap-5 md:grid-cols-[auto_1fr] md:items-center">
             <div aria-hidden="true" className="photo bg-paper rounded-card size-28 hidden md:grid">
-              <ApplianceArt category="small-kitchen" label={false} className="w-3/4" />
+              <ProductPhoto photo="small-kitchen" sizes="7rem" />
             </div>
             <div className="grid gap-4 justify-items-start">
               <p className="text-md">Not sure where to start? Tell us what you need on WhatsApp and we’ll suggest a few.</p>
@@ -61,7 +62,7 @@ export function CartView() {
                 return (
                   <li key={l.id} className="card !p-3 sm:!p-4 grid grid-cols-[5.5rem_1fr] sm:grid-cols-[8rem_1fr_auto] gap-x-4 gap-y-3 items-start">
                     <Link href={`/p/${p.slug}`} className="photo row-span-2 sm:row-span-1">
-                      <ApplianceArt category={p.category} label={false} className="w-2/5" />
+                      <ProductPhoto photo={photoKeyFor(p)} sizes="(min-width: 640px) 8rem, 5.5rem" />
                     </Link>
                     <div className="grid gap-1 min-w-0">
                       <p className="num text-xs soft">{p.brand}, {p.model}</p>

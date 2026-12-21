@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { byId, categories, type Product } from "@/data/products";
 import { AddToCart } from "@/components/client";
-import { ApplianceArt, CategoryIcon } from "@/components/ApplianceArt";
+import { CategoryIcon } from "@/components/icons";
+import { ProductPhoto } from "@/components/ProductPhoto";
+import { photoKeyFor } from "@/data/photos";
 import { PageHead } from "@/components/product-bits";
 import { compareStore, COMPARE_MAX } from "@/lib/shop";
 import { formatPrice } from "@/lib/store";
@@ -91,7 +93,7 @@ export function CompareView() {
                   <th key={p.id} scope="col" className="align-top font-normal min-w-44">
                     <div className="grid gap-2">
                       <Link href={`/p/${p.slug}`} className="photo">
-                        <ApplianceArt category={p.category} label={false} className="w-2/5" />
+                        <ProductPhoto photo={photoKeyFor(p)} sizes="12rem" />
                       </Link>
                       <Link href={`/p/${p.slug}`} className="font-display strong text-ink leading-snug hover:text-brand">{p.brand} {p.name}</Link>
                       <AddToCart product={p} size="md" />

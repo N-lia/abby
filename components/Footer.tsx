@@ -56,6 +56,7 @@ export function Footer() {
         <p className="flex gap-4">
           <Link className="underline underline-offset-4 hover:text-on-brand" href="/support#returns">Returns policy</Link>
           <Link className="underline underline-offset-4 hover:text-on-brand" href="/support#privacy">Privacy</Link>
+          <Link className="underline underline-offset-4 hover:text-on-brand" href="/credits">Photo credits</Link>
         </p>
       </div>
     </footer>

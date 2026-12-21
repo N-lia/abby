@@ -11,6 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: page("/"), changeFrequency: "daily", priority: 1 },
     ...categories.map((c) => ({ url: page(`/c/${c.id}/`), changeFrequency: "daily" as const, priority: 0.8 })),
     ...products.map((p) => ({ url: page(`/p/${p.slug}/`), changeFrequency: "weekly" as const, priority: 0.7 })),
-    ...["/support/", "/about/", "/track/"].map((p) => ({ url: page(p), changeFrequency: "monthly" as const, priority: 0.4 })),
+    ...["/support/", "/about/", "/track/", "/credits/"].map((p) => ({ url: page(p), changeFrequency: "monthly" as const, priority: 0.4 })),
   ];
 }

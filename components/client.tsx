@@ -19,7 +19,10 @@ import {
 import { popularSearches, searchProducts } from "@/lib/search";
 import { formatPrice } from "@/lib/store";
 import { showToast } from "@/lib/toast";
-import { ApplianceArt, CategoryIcon } from "./ApplianceArt";
+import { IconHeart, IconHeartFilled, IconSearch } from "@tabler/icons-react";
+import { ProductPhoto } from "./ProductPhoto";
+import { photoKeyFor, photos } from "@/data/photos";
+import { CategoryIcon } from "./icons";
 
 /* ── Header cart count ───────────────────────────────────── */
 export function CartLink() {
@@ -119,9 +122,7 @@ export function WishlistToggle({ product }: { product: Product }) {
       disabled={list === undefined}
       onClick={() => toggleWishlist(product.id)}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
-      </svg>
+      {on ? <IconHeartFilled aria-hidden="true" className="size-5" /> : <IconHeart aria-hidden="true" className="size-5" stroke={2} />}
       {on ? "Saved to wishlist" : "Save to wishlist"}
     </button>
   );
@@ -168,32 +169,44 @@ export function DeliveryEstimate({ product }: { product: Product }) {
 /* ── Gallery ─────────────────────────────────────────────── */
 export function Gallery({ product }: { product: Product }) {
   const [i, setI] = useState(0);
-  const views = ["Front", "Open", "Detail"];
+  const key = photoKeyFor(product);
+  // One sample photo per kind of item until the client's own product photos arrive,
+  // shown three ways: whole item, framed, close-up.
+  const views = [
+    { name: "Whole item", fit: "!object-contain" },
+    { name: "Framed", fit: "" },
+    { name: "Close-up", fit: "scale-[1.6]" },
+  ];
+  const alt = `Sample photo: ${photos[key].subject.toLowerCase()}. Not the exact ${product.brand} model.`;
   return (
     <div className="grid gap-3">
-      <div className="photo rounded-card bg-paper shadow-card lg:aspect-[5/4]" role="img" aria-label={product.images[i].alt}>
-        <ApplianceArt
-          category={product.category}
-          className={`fade-in ${i === 1 ? "scale-x-[-1]" : i === 2 ? "w-3/4" : ""}`}
+      <div className="photo rounded-card bg-paper shadow-card lg:aspect-[5/4]">
+        <ProductPhoto
           key={i}
+          photo={key}
+          alt={alt}
+          sizes="(min-width: 1024px) 45vw, 92vw"
+          priority
+          label
+          className={`fade-in ${views[i].fit}`}
         />
         <span className="absolute top-3 right-3 num text-xs badge bg-mint">
-          {i + 1}/{product.images.length}
+          {i + 1}/{views.length}
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-3" role="group" aria-label="Product photos">
-        {product.images.map((img, n) => (
+      <div className="grid grid-cols-3 gap-3" role="group" aria-label="Photo views">
+        {views.map((v, n) => (
           <button
-            key={n}
+            key={v.name}
             type="button"
             onClick={() => setI(n)}
             aria-pressed={i === n}
-            aria-label={`${views[n]} view`}
+            aria-label={`${v.name} view`}
             className={`photo bg-paper transition-opacity duration-[var(--dur-fast)] ${
-              i === n ? "shadow-[inset_0_0_0_var(--field-width)_var(--brand)]" : "opacity-70 hover:opacity-100"
+              i === n ? "outline-solid outline-[length:var(--field-width)] outline-brand outline-offset-2" : "opacity-70 hover:opacity-100"
             }`}
           >
-            <ApplianceArt category={product.category} label={false} className="w-2/5" />
+            <ProductPhoto photo={key} sizes="8rem" className={v.fit} />
           </button>
         ))}
       </div>
@@ -266,10 +279,7 @@ export function SearchBox({ size = "md", autoFocus = false, initial = "" }: { si
         Search products
       </label>
       <div className={`search-pill ${size === "lg" ? "p-1.5 shadow-card" : ""}`}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 ml-3 shrink-0 text-brand" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
+        <IconSearch aria-hidden="true" className="size-5 ml-3 shrink-0 text-brand" stroke={2.25} />
         <input
           id={id}
           name="q"

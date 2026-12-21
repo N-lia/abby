@@ -6,7 +6,7 @@ import { useEffect, useMemo } from "react";
 import { categories } from "@/data/products";
 import { Listing } from "@/components/Listing";
 import { SearchBox } from "@/components/client";
-import { CategoryIcon } from "@/components/ApplianceArt";
+import { CategoryIcon } from "@/components/icons";
 import { recentStore, rememberSearch } from "@/lib/shop";
 import { popularSearches, searchProducts } from "@/lib/search";
 

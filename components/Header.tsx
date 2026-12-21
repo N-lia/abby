@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categories, categoryGroups } from "@/data/products";
 import { store, waLink } from "@/lib/store";
-import { CategoryIcon } from "./ApplianceArt";
+import { CategoryIcon } from "./icons";
 import { CartLink, SearchBox } from "./client";
 
 const secondary = [

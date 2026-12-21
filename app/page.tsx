@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { byId, categories, categoryGroups, deals, inCategory, products, zones, type Product } from "@/data/products";
-import { ApplianceArt, CategoryIcon } from "@/components/ApplianceArt";
+import { CategoryIcon } from "@/components/icons";
+import { ProductPhoto } from "@/components/ProductPhoto";
+import { photoKeyFor } from "@/data/photos";
 import { AddToCart, SearchBox, CompareToggle } from "@/components/client";
 import { ArrowIcon, BoltIcon, BoxIcon, PeopleIcon, RoomIcon, ShieldIcon, StoreIcon, TruckIcon } from "@/components/icons";
 import { HelpStrip, JsonLd, Price, ProductCard, RatingPlate, StockLine, categoryName, productHref } from "@/components/product-bits";
@@ -115,16 +117,16 @@ export default function Home() {
               <Link className="btn btn-outline btn-lg" href="#visit">Book a shop visit</Link>
             </div>
           </div>
-          {/* Friendly illustration cluster (decorative) */}
+          {/* Photo cluster (decorative): sample photos, credited on /credits */}
           <div aria-hidden="true" className="hidden md:grid grid-cols-2 gap-4 max-w-md lg:max-w-none justify-self-center w-full">
-            <div className="photo bg-paper rounded-card row-span-2 aspect-auto">
-              <ApplianceArt category="fridges" label={false} className="w-3/4" />
+            <div className="photo rounded-card row-span-2 aspect-auto">
+              <ProductPhoto photo="fridges" sizes="(min-width: 1024px) 18vw, 30vw" priority />
             </div>
-            <div className="photo bg-paper rounded-card aspect-[4/3]">
-              <ApplianceArt category="laptops" label={false} className="w-3/4" />
+            <div className="photo rounded-card aspect-[4/3]">
+              <ProductPhoto photo="laptops" sizes="(min-width: 1024px) 18vw, 30vw" priority />
             </div>
-            <div className="photo bg-sun rounded-card aspect-[4/3]">
-              <ApplianceArt category="phones" label={false} className="w-3/4 [&_circle:first-child]:hidden" />
+            <div className="photo rounded-card aspect-[4/3]">
+              <ProductPhoto photo="tvs" sizes="(min-width: 1024px) 18vw, 30vw" priority />
             </div>
           </div>
           <dl className="lg:col-span-2 grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -191,7 +193,7 @@ export default function Home() {
           {showcase.map(({ p, why }, i) => (
             <article key={p.id} id={`pick-${p.id}`} className="card grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-12 lg:!p-10 scroll-mt-24">
               <Link href={productHref(p)} className={`photo aspect-[4/3] bg-mint rounded-card group ${i % 2 ? "lg:order-last" : ""}`} aria-label={`${p.brand} ${p.name}`}>
-                <ApplianceArt category={p.category} className="w-1/2 transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.05]" />
+                <ProductPhoto photo={photoKeyFor(p)} sizes="(min-width: 1024px) 38vw, 92vw" label className="transition-transform duration-[var(--dur-slow)] group-hover:scale-[1.05]" />
                 {p.oldPrice && <span className="badge badge-sun absolute top-4 left-4">On offer</span>}
               </Link>
               <div className="grid gap-4 content-start min-w-0">

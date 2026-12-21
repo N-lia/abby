@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories, type CategoryId } from "@/data/products";
-import { ApplianceArt, CategoryIcon } from "./ApplianceArt";
+import { CategoryIcon } from "./icons";
+import { ProductPhoto } from "./ProductPhoto";
 
 /** Shared layout for 404 / offline / error: same care as the home page. */
 export function StatePage({
@@ -26,7 +27,7 @@ export function StatePage({
           {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
         </div>
         <div aria-hidden="true" className="photo hidden md:grid bg-mint rounded-card">
-          <ApplianceArt category={art} label={false} className="w-3/4" />
+          <ProductPhoto photo={art} sizes="16rem" />
         </div>
       </div>
       <nav aria-label="Categories" className="mt-8">
