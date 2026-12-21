@@ -1,6 +1,6 @@
-import { STYLE, styleHref, styles } from "@/lib/style";
+import { STYLE, conceptHref, concepts, styleHref, styles } from "@/lib/style";
 
-/** Links between the three design styles of the store (each is its own build). */
+/** Links between the three design styles (each its own build) and the standalone concept stores. */
 export function StyleSwitch() {
   return (
     <nav aria-label="Design style" className="flex flex-wrap items-center gap-2">
@@ -15,6 +15,12 @@ export function StyleSwitch() {
           </a>
         ),
       )}
+      <span>Concepts:</span>
+      {concepts.map((c) => (
+        <a key={c.path} href={conceptHref(c.path)} className="underline underline-offset-4 hover:decoration-2">
+          {c.name}
+        </a>
+      ))}
     </nav>
   );
 }

@@ -24,11 +24,23 @@ export const styles: { id: StyleId; name: string; path: string }[] = [
 ];
 
 /**
- * Root of the deployed site, without this style's own path. On GitHub Pages
- * style 1 lives at /abby/ and style 2 at /abby/market/.
+ * Standalone concept stores (plain HTML, no build step) in `concepts/`.
+ * GitHub Pages serves each one at its own path next to the three styles.
  */
+export const concepts: { name: string; path: string }[] = [
+  { name: "Ask ABBY", path: "/ask-abby/" },
+  { name: "Minna", path: "/minna/" },
+  { name: "Axiom", path: "/axiom/" },
+];
+
+/** Root of the deployed site, without this style's own path. */
+function siteRoot() {
+  return (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/(market|studio)$/, "");
+}
+
+export const conceptHref = (path: string) => `${siteRoot()}${path}`;
+
+/** Link to another style's build. */
 export function styleHref(id: StyleId) {
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const root = base.replace(/\/(market|studio)$/, "");
-  return `${root}${styles.find((s) => s.id === id)!.path}`;
+  return `${siteRoot()}${styles.find((s) => s.id === id)!.path}`;
 }

@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABBY AXIOM store</title>
+<meta name="claude:search" content="A working electronics store demo for ABBY, a household electronics shop, in a dark gallery style with large expanded type and one red accent. Shoppers browse departments, search and filter the catalogue, ask an AI shopping advisor by typing or voice, get goes-well-with suggestions at checkout, and walk through a demo checkout that charges nothing. It resembles a premium online electronics showroom.">
+<meta name="theme-color" content="#0b0b0c">
+<script>{let s=false;try{s=sessionStorage.getItem("abby.hello")==="1"}catch(e){}if(!s)document.documentElement.classList.add("hi")}</script>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230b0b0c'/%3E%3Ctext x='6' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='19' fill='%23edeae3'%3EA%3C/text%3E%3Ccircle cx='25' cy='21' r='2.6' fill='%23e63a1e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ABBY, AXIOM direction: a quiet gallery for machines.
+   Ink and bone, one red reserved for the decision on each screen.
+   Archivo expanded for display (engineered, wide, like a nameplate),
+   Manrope for reading (kept from the concept), Plex Mono for codes and specs. */
+:root{
+  color-scheme:dark;
+  --ink:#0b0b0c;--ink2:#131315;--ink3:#1c1c1f;--ink4:#26262a;
+  --bone:#edeae3;--bone2:#e2ded4;--paper:#f6f4ef;--white:#fff;
+  --red:#d0341b;--red-dn:#b52d17;--red-on-ink:#e63a1e;--red-on-paper:#c9301a;
+  --mut-d:#a3a19c;--mut-l:#5f5e5c;
+  --line-d:rgba(237,234,227,.16);--line-l:rgba(11,11,12,.14);--line-l2:rgba(11,11,12,.32);
+  --ok:#2f7d4f;
+  --r:2px;--r-pill:99px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --pad:max(16px,min(4.5vw,64px),env(safe-area-inset-left,0px));
+  --t-xs:13px;--t-sm:14px;--t-md:16px;--t-lg:18px;--t-xl:22px;
+  --t-h3:clamp(22px,2.4vw,30px);--t-h2:clamp(34px,5.2vw,68px);--t-h1:clamp(56px,11vw,160px);
+  --disp:"Archivo",system-ui,sans-serif;--sans:"Manrope",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --fast:160ms;--mid:260ms;--slow:400ms;--ease:cubic-bezier(.2,.7,.2,1);
+  --head:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:var(--t-md);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+button:disabled{cursor:not-allowed}
+input,select,textarea{font:inherit;font-size:16px;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--white)}
+:focus-visible{outline:2px solid var(--red-on-ink);outline-offset:2px}
+.light :focus-visible,.sheet :focus-visible{outline-color:var(--red-on-paper)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1440px;margin:0 auto}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.code{font-family:var(--mono);font-size:var(--t-xs);color:var(--mut-d)}
+.light .code{color:var(--mut-l)}
+[hidden]{display:none!important}
+
+/* ---------- welcome ---------- */
+#hello{position:fixed;inset:0;z-index:200;background:var(--bone);color:var(--ink);display:none;place-items:center;padding:var(--pad);transition:transform var(--slow) var(--ease),opacity var(--slow) var(--ease)}
+html.hi #hello{display:grid}
+html.hi body{overflow:hidden}
+#hello.out{transform:translateY(-100%)}
+#hello .in{max-width:640px;width:100%}
+#hello .mark{font-family:var(--disp);font-weight:800;font-stretch:125%;letter-spacing:.2em;font-size:clamp(30px,6vw,52px);line-height:1}
+#hello .mark i{color:var(--red-on-paper);font-style:normal}
+#hello .greet{font-family:var(--disp);font-weight:300;font-stretch:108%;font-size:clamp(30px,5.4vw,54px);line-height:1.08;margin:var(--s6) 0 var(--s3)}
+#hello .greet b{font-weight:750}
+#hello p{color:#4f4d49;font-size:var(--t-lg);max-width:46ch}
+#hello .hbar{height:2px;background:rgba(11,11,12,.12);margin:var(--s6) 0 var(--s4);overflow:hidden}
+#hello .hbar div{height:100%;width:0;background:var(--red);transition:width var(--mid) linear}
+#hello .row{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
+#hello .open{font-size:var(--t-sm);color:#4f4d49;display:flex;gap:var(--s2);align-items:center}
+#hello .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+#hello .dot.shut{background:#8a877f}
+#hello button{min-height:44px;padding:0 var(--s5);border:1px solid var(--line-l2);border-radius:var(--r);font-weight:700;font-size:var(--t-sm);display:inline-flex;align-items:center;gap:var(--s2);transition:background var(--fast),color var(--fast)}
+#hello button:hover{background:var(--ink);color:var(--bone)}
+@media(prefers-reduced-motion:reduce){#hello.out{transform:none;opacity:0}}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:1px solid var(--line-d);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:var(--s5);height:var(--head)}
+.wordmark{font-family:var(--disp);font-weight:800;font-stretch:125%;letter-spacing:.22em;font-size:19px;white-space:nowrap}
+.wordmark i{color:var(--red-on-ink);font-style:normal}
+nav.main{display:flex;gap:var(--s1);margin-left:var(--s2)}
+nav.main a{font-size:var(--t-sm);font-weight:600;color:var(--mut-d);padding:var(--s2) var(--s3);border-radius:var(--r);transition:color var(--fast)}
+nav.main a:hover,nav.main a[aria-current=page]{color:var(--bone)}
+nav.main a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--red-on-ink)}
+.sp{flex:1}
+.acts{display:flex;gap:var(--s1);align-items:center}
+.iconbtn{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r);color:var(--bone);transition:background var(--fast)}
+.iconbtn:hover{background:var(--ink3)}
+.iconbtn:active{transform:scale(.96)}
+.count{position:absolute;top:4px;right:2px;background:var(--red);color:var(--white);font-family:var(--mono);font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;line-height:1}
+.count.bump{animation:bump var(--mid) var(--ease)}
+@keyframes bump{50%{transform:scale(1.25)}}
+#menuBtn{display:none}
+@media(max-width:1080px){nav.main{display:none}#menuBtn{display:grid}.bar{gap:var(--s2)}}
+@media(max-width:480px){.acts .hide-sm{display:none}.wordmark{font-size:16px;letter-spacing:.18em}}
+
+/* search overlay */
+.search-pop{position:fixed;inset:0;z-index:90;background:rgba(5,5,6,.72);display:none}
+.search-pop.on{display:block}
+.search-pop .panel{background:var(--ink2);border-bottom:1px solid var(--line-d);padding:var(--s5) 0 var(--s6)}
+.sfield{display:flex;align-items:center;gap:var(--s3);border-bottom:1px solid var(--bone);padding-bottom:var(--s3)}
+.sfield:focus-within{border-bottom-color:var(--red-on-ink)}
+.sfield input{flex:1;background:none;border:none;outline:none;font-family:var(--disp);font-stretch:110%;font-size:clamp(22px,3.4vw,34px);color:var(--bone);min-height:48px}
+.sfield input::placeholder{color:#7d7b77}
+.sres{margin-top:var(--s4);display:grid;gap:var(--s1)}
+.sres a{display:grid;grid-template-columns:56px 1fr auto;gap:var(--s4);align-items:center;padding:var(--s2);border-radius:var(--r);transition:background var(--fast)}
+.sres a:hover,.sres a:focus-visible{background:var(--ink3)}
+.sres img{width:56px;height:56px;object-fit:cover;border-radius:var(--r)}
+.sres b{font-family:var(--disp);font-stretch:112%;font-weight:750}
+.sres small{display:block;color:var(--mut-d);font-size:var(--t-xs)}
+.shint{color:var(--mut-d);font-size:var(--t-sm);margin-top:var(--s4)}
+
+/* mobile menu */
+.mnav{position:fixed;inset:0;z-index:95;background:var(--ink);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + var(--s3)) var(--pad) var(--s6)}
+.mnav.on{display:flex}
+.mnav .top{display:flex;justify-content:space-between;align-items:center;height:var(--head)}
+.mnav nav{display:grid;margin-top:var(--s5)}
+.mnav nav a{font-family:var(--disp);font-weight:750;font-stretch:115%;font-size:30px;padding:var(--s2) 0;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.mnav nav a[aria-current=page]{color:var(--red-on-ink)}
+.mnav .foot{margin-top:auto;color:var(--mut-d);font-size:var(--t-sm)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border-radius:var(--r);font-weight:700;font-size:var(--t-sm);letter-spacing:.02em;border:1px solid transparent;transition:background var(--fast),color var(--fast),border-color var(--fast),transform var(--fast);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:var(--white)}
+.btn-red:hover{background:var(--red-dn)}
+.btn-ghost{border-color:var(--line-d);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--bone)}
+.btn-dark{background:var(--ink);color:var(--bone)}
+.btn-dark:hover{background:var(--ink4)}
+.btn-line{border-color:var(--line-l2);color:var(--ink);background:var(--white)}
+.btn-line:hover{border-color:var(--ink)}
+.btn[disabled],.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+.btn .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.link{font-weight:700;font-size:var(--t-sm);border-bottom:1px solid var(--red-on-ink);padding:var(--s1) 0;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.light .link,.sheet .link{border-bottom-color:var(--red-on-paper)}
+
+/* ---------- views ---------- */
+[data-view]{display:none}
+[data-view].on{display:block}
+section{padding:clamp(64px,9vw,128px) 0}
+.light{background:var(--paper);color:var(--ink)}
+.head2{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin-bottom:clamp(32px,4.5vw,56px);flex-wrap:wrap}
+.head2 p{max-width:400px;color:var(--mut-d)}
+.light .head2 p{color:var(--mut-l)}
+h1,h2,h3,h4{font-family:var(--disp);font-stretch:115%;line-height:1.02}
+h2{font-weight:750;text-transform:uppercase;font-size:var(--t-h2);letter-spacing:-.01em}
+h2 .thin,h1 .thin{font-weight:250}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:rgba(11,11,12,.66)}
+.hero-in{position:relative;z-index:2;padding-top:var(--s9);width:100%}
+.hero .where{display:flex;align-items:center;gap:var(--s2);color:var(--bone);font-size:var(--t-sm);font-weight:600}
+.hero .where .ic{width:16px;height:16px;color:var(--red-on-ink)}
+h1{font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:.92;font-size:var(--t-h1);margin:var(--s5) 0 var(--s5)}
+h1 .thin{display:block;font-stretch:100%}
+h1 .dot{color:var(--red-on-ink)}
+.hero-sub{max-width:470px;color:#d6d3cc;font-size:var(--t-lg)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s6) 0 var(--s8)}
+.facts{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line-d);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:var(--s4) var(--pad) var(--s5);border-left:1px solid var(--line-d)}
+.facts div:first-child{border-left:none}
+.facts b{font-family:var(--disp);font-size:var(--t-xl);font-weight:700;display:block;font-stretch:110%}
+.facts span{color:var(--mut-d);font-size:var(--t-xs)}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:none}.facts div:nth-child(n+3){border-top:1px solid var(--line-d)}}
+
+/* departments */
+.depts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s3)}
+.dept{position:relative;overflow:hidden;border-radius:var(--r);min-height:300px;display:block;background:var(--ink2)}
+.dept img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease)}
+.dept:hover img{transform:scale(1.04)}
+.dept .lab{position:absolute;z-index:2;left:0;right:0;bottom:0;background:rgba(11,11,12,.86);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5)}
+.dept h3{font-size:clamp(22px,2.4vw,32px);font-weight:750;text-transform:uppercase}
+.dept .n{color:var(--mut-d);font-size:var(--t-xs);margin-top:2px;display:block}
+.dept .go{width:44px;height:44px;flex:none;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;transition:background var(--mid),border-color var(--mid)}
+.dept:hover .go{background:var(--red);border-color:var(--red)}
+.d1{grid-column:span 7;min-height:480px}.d2{grid-column:span 5;min-height:480px}.d3{grid-column:span 5}.d4{grid-column:span 7}
+@media(max-width:700px){.depts>*{grid-column:span 12!important;min-height:220px!important}.d1{min-height:300px!important}}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}}
+@media(max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--white);color:var(--ink);border:1px solid var(--line-l);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:border-color var(--mid)}
+.card:hover{border-color:var(--line-l2)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink2);display:block}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.heart{position:absolute;top:var(--s2);right:var(--s2);z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(11,11,12,.62);color:var(--bone);transition:background var(--fast)}
+.heart:hover{background:rgba(11,11,12,.85)}
+.heart[aria-pressed=true] .ic{fill:var(--red-on-ink);stroke:var(--red-on-ink)}
+.card .bd{padding:var(--s4) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.card .cat{font-size:var(--t-xs);color:var(--mut-l);display:flex;justify-content:space-between;gap:var(--s2)}
+.card h3{font-size:20px;font-weight:750;font-stretch:112%}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card .line{color:var(--mut-l);font-size:var(--t-sm);flex:1}
+.card .row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:var(--s3);gap:var(--s2);flex-wrap:wrap}
+.price{font-family:var(--disp);font-weight:700;font-size:var(--t-lg);font-stretch:105%;font-variant-numeric:tabular-nums}
+.add{position:relative;z-index:2;min-height:44px;padding:0 var(--s4);background:var(--ink);color:var(--bone);border-radius:var(--r);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:background var(--fast),transform var(--fast)}
+.add:hover{background:var(--red)}
+.add:active{transform:scale(.97)}
+.add.done{background:var(--ok);color:var(--white)}
+.stock{font-size:var(--t-xs);display:inline-flex;align-items:center;gap:6px;color:var(--mut-l)}
+.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.stock.later::before{background:#b08a2e}
+@media(max-width:760px){.card .line{display:none}.card h3{font-size:17px}.card .bd{padding:var(--s3)}.add .t{display:none}.add{padding:0 var(--s3)}}
+@media(max-width:400px){.card .line{display:block}.add .t{display:inline}}
+
+/* spotlight */
+.spot{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,80px);align-items:center}
+.spot .ph{position:relative;border-radius:var(--r);overflow:hidden;background:var(--ink2)}
+.spot .ph img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:filter var(--slow)}
+.spot .ring{position:absolute;inset:var(--s4);border:1px solid var(--line-d);border-radius:var(--r);pointer-events:none;transition:border-color var(--slow)}
+.spot h2{margin:0 0 var(--s4)}
+.lede{color:var(--mut-d);max-width:480px;font-size:var(--t-lg)}
+.fins{display:flex;gap:var(--s2);margin:var(--s5) 0 var(--s2);flex-wrap:wrap}
+.fin{display:flex;align-items:center;gap:var(--s2);border:1px solid var(--line-d);border-radius:var(--r-pill);min-height:44px;padding:0 var(--s4) 0 var(--s2);font-size:var(--t-sm);font-weight:600;transition:border-color var(--fast)}
+.fin .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.5)}
+.fin[aria-pressed=true]{border-color:var(--bone)}
+.light .fin,.pdp .fin{border-color:var(--line-l)}
+.light .fin[aria-pressed=true],.pdp .fin[aria-pressed=true]{border-color:var(--ink)}
+.specrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-d);margin:var(--s6) 0}
+.specrow div{padding:var(--s4) var(--s3) 0 0}
+.specrow b{font-family:var(--disp);font-size:clamp(26px,3vw,40px);font-weight:750;display:block;line-height:1}
+.specrow b em{color:var(--red-on-ink);font-style:normal}
+.specrow span{color:var(--mut-d);font-size:var(--t-xs)}
+.buyrow{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.spot .price{font-size:26px}
+@media(max-width:900px){.spot{grid-template-columns:minmax(0,1fr)}}
+
+/* rooms */
+.tabs{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s6)}
+.tab{min-height:44px;padding:0 var(--s5);border:1px solid var(--line-l);border-radius:var(--r-pill);font-weight:700;font-size:var(--t-sm);transition:border-color var(--fast),background var(--fast),color var(--fast)}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.bundle{display:grid;grid-template-columns:1.5fr .9fr;gap:var(--s3)}
+.bitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.bitem{background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);overflow:hidden;position:relative}
+.bitem img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bitem .bd{padding:var(--s4)}
+.bitem h4{font-size:17px;font-weight:750}
+.bitem h4 a::after{content:"";position:absolute;inset:0}
+.bitem p{color:var(--mut-l);font-size:13px;margin:var(--s1) 0 var(--s2)}
+.bitem .price{font-size:var(--t-md)}
+.bsum{background:var(--ink);color:var(--bone);border-radius:var(--r);padding:var(--s6);display:flex;flex-direction:column}
+.bsum h3{font-size:28px;font-weight:750;text-transform:uppercase;margin:0 0 var(--s3)}
+.bsum p{color:var(--mut-d);font-size:var(--t-sm);flex:1}
+.bsum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line-d);padding-top:var(--s4);margin:var(--s5) 0 var(--s4)}
+.bsum .tot b{font-family:var(--disp);font-size:30px}
+.bsum .note{font-size:var(--t-xs);color:var(--mut-d);margin-top:var(--s3);text-align:center}
+@media(max-width:900px){.bundle{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bitems{grid-template-columns:minmax(0,1fr)}.bitem{display:grid;grid-template-columns:110px minmax(0,1fr)}.bitem img{height:100%;aspect-ratio:auto}}
+
+/* ownership */
+.own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.own .ic{width:28px;height:28px;color:var(--red-on-ink);stroke-width:1.4}
+.own h3{font-size:20px;font-weight:750;text-transform:uppercase;margin:var(--s4) 0 var(--s2)}
+.own p{color:var(--mut-d);font-size:var(--t-sm)}
+@media(max-width:900px){.own{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.own{grid-template-columns:minmax(0,1fr)}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:start}
+.visit h2{margin-bottom:var(--s4)}
+.vlist{display:grid;gap:var(--s4);margin-top:var(--s5)}
+.vlist div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--s3);align-items:start}
+.vlist .ic{color:var(--mut-l);margin-top:2px}
+.vlist b{display:block}
+.vlist span{color:var(--mut-l);font-size:var(--t-sm)}
+.hours{background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);padding:var(--s5)}
+.hours h3{font-size:20px;font-weight:750;text-transform:uppercase;margin-bottom:var(--s3)}
+.hours table{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
+.hours td{padding:var(--s2) 0;border-bottom:1px solid var(--line-l)}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+.hours tr.today td{font-weight:800}
+.sample{font-size:var(--t-xs);color:var(--mut-l);margin-top:var(--s3)}
+@media(max-width:900px){.visit{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- shop ---------- */
+.pagehead{padding:var(--s7) 0 var(--s5)}
+.crumbs{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;font-size:var(--t-sm);color:var(--mut-l);margin-bottom:var(--s4)}
+.crumbs a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-l2)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs .ic{width:14px;height:14px}
+.pagehead h1{font-size:clamp(40px,6vw,84px);margin:0;line-height:.95}
+.pagehead p{color:var(--mut-l);max-width:560px;margin-top:var(--s3)}
+.shop{display:grid;grid-template-columns:250px minmax(0,1fr);gap:var(--s7);padding-bottom:var(--s9)}
+.filters{position:sticky;top:calc(var(--head) + var(--s4));align-self:start;display:grid;gap:var(--s5)}
+.filters fieldset{border:none;display:grid;gap:var(--s1)}
+.filters legend{font-weight:800;font-size:var(--t-sm);margin-bottom:var(--s2)}
+.opt{display:flex;align-items:center;gap:var(--s3);min-height:40px;font-size:var(--t-sm);cursor:pointer;border-radius:var(--r);padding:0 var(--s2);margin:0 calc(var(--s2) * -1)}
+.opt:hover{background:rgba(11,11,12,.04)}
+.opt input{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.opt .n{margin-left:auto;color:var(--mut-l);font-family:var(--mono);font-size:12px}
+.fhead{display:none}
+.fdone{display:none}
+.toolbar{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin-bottom:var(--s3)}
+.sbox{display:flex;align-items:center;gap:var(--s2);border:1px solid var(--line-l2);border-radius:var(--r);padding:0 var(--s3);background:var(--white);flex:1;min-width:200px;max-width:420px}
+.sbox .ic{color:var(--mut-l);width:18px;height:18px}
+.sbox input{border:none;background:none;outline:none;width:100%;min-height:44px;color:var(--ink)}
+.sbox:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+select.sel{border:1px solid var(--line-l2);border-radius:var(--r);background:var(--white);color:var(--ink);min-height:46px;padding:0 var(--s3);font-weight:600}
+.fbtn{display:none}
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap;margin:var(--s2) 0 var(--s4);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--s2) 0 var(--s3);border:1px solid var(--line-l2);border-radius:var(--r-pill);font-size:13px;font-weight:600;background:var(--white)}
+.chip:hover{border-color:var(--ink)}
+.chip .ic{width:14px;height:14px}
+.resline{color:var(--mut-l);font-size:var(--t-sm)}
+.empty{grid-column:1/-1;text-align:center;padding:var(--s8) var(--s5);border:1px dashed var(--line-l2);border-radius:var(--r);color:var(--mut-l)}
+.empty b{font-family:var(--disp);font-stretch:115%;font-size:24px;color:var(--ink);display:block;margin-bottom:var(--s2);text-transform:uppercase}
+.empty .btn{margin-top:var(--s4)}
+@media(max-width:960px){
+  .shop{grid-template-columns:minmax(0,1fr)}
+  .filters{position:fixed;inset:auto 0 0 0;top:auto;z-index:92;background:var(--paper);max-height:85svh;overflow-y:auto;padding:0 var(--pad) calc(var(--s5) + env(safe-area-inset-bottom,0px));border-radius:var(--s3) var(--s3) 0 0;transform:translateY(105%);transition:transform var(--mid) var(--ease);box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+  .filters.on{transform:none}
+  .fhead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);padding:var(--s4) 0;z-index:2}
+  .fhead b{font-family:var(--disp);font-stretch:115%;text-transform:uppercase;font-size:20px}
+  .fdone{display:flex;position:sticky;bottom:0;background:var(--paper);padding-top:var(--s3)}
+  .fdone .btn{flex:1}
+  .fbtn{display:inline-flex}
+  .sbox{max-width:none;flex-basis:100%}
+}
+
+/* ---------- product page ---------- */
+.pdp{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);padding-bottom:var(--s8);align-items:start}
+.gal{position:sticky;top:calc(var(--head) + var(--s4));border-radius:var(--r);overflow:hidden;background:var(--ink2);position:relative}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.gal .note{position:absolute;left:var(--s3);bottom:var(--s3);background:rgba(11,11,12,.8);color:var(--bone);font-size:12px;padding:6px 10px;border-radius:var(--r)}
+.pinfo .code{display:block;margin-bottom:var(--s2)}
+.pinfo h1{font-size:clamp(44px,6vw,80px);margin:0 0 var(--s3);line-height:.95}
+.pinfo .lede{color:var(--mut-l)}
+.pprice{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin:var(--s5) 0 var(--s1)}
+.pprice .price{font-size:32px}
+.pprice small{color:var(--mut-l);font-size:var(--t-sm)}
+.plabel{font-weight:800;font-size:var(--t-sm);margin:var(--s5) 0 var(--s2);display:flex;gap:var(--s2)}
+.plabel span{font-weight:500;color:var(--mut-l)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line-l2);border-radius:var(--r);background:var(--white);color:var(--ink)}
+.qty button{width:44px;height:44px;display:grid;place-items:center;transition:background var(--fast)}
+.qty button:hover{background:rgba(11,11,12,.06)}
+.qty button:disabled{opacity:.35}
+.qty .ic{width:16px;height:16px}
+.qty output{min-width:32px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.pbuy{display:flex;gap:var(--s3);margin-top:var(--s5);flex-wrap:wrap}
+.pbuy .btn-red{flex:1;min-width:180px}
+.save{min-height:48px;width:48px;border:1px solid var(--line-l2);border-radius:var(--r);display:grid;place-items:center;background:var(--white);color:var(--ink);transition:border-color var(--fast)}
+.save:hover{border-color:var(--ink)}
+.save[aria-pressed=true] .ic{fill:var(--red-on-paper);stroke:var(--red-on-paper)}
+.dbox{margin-top:var(--s5);border:1px solid var(--line-l);border-radius:var(--r);background:var(--white);padding:var(--s4);display:grid;gap:var(--s3)}
+.dbox .r{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s3);align-items:start;font-size:var(--t-sm)}
+.dbox .ic{color:var(--mut-l);margin-top:1px}
+.dbox b{font-weight:800}
+.dbox label{display:block;font-weight:700;margin-bottom:var(--s1)}
+.dbox select{width:100%}
+.spec{width:100%;border-collapse:collapse;margin-top:var(--s2)}
+.spec th,.spec td{text-align:left;padding:var(--s3) 0;border-bottom:1px solid var(--line-l);font-size:var(--t-sm);vertical-align:top}
+.spec th{color:var(--mut-l);font-weight:500;width:42%;padding-right:var(--s3)}
+.spec td{font-weight:700}
+.pmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7);padding:var(--s7) 0}
+.pmore h2{font-size:clamp(26px,3vw,36px);margin-bottom:var(--s3)}
+.pmore p{color:var(--mut-l);max-width:60ch}
+.box{list-style:none;display:grid;gap:var(--s2);margin-top:var(--s2)}
+.box li{display:flex;gap:var(--s2);align-items:center;font-size:var(--t-sm)}
+.box .ic{width:16px;height:16px;color:var(--ok)}
+@media(max-width:900px){.pdp,.pmore{grid-template-columns:minmax(0,1fr)}.gal{position:relative;top:0}.gal img{aspect-ratio:4/3}}
+
+/* ---------- bag ---------- */
+.bagwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--s7);padding-bottom:var(--s9);align-items:start}
+.lines{border-top:1px solid var(--line-l)}
+.ln{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line-l)}
+.ln img{width:110px;height:110px;object-fit:cover;border-radius:var(--r)}
+.ln h3{font-size:20px;font-weight:750}
+.ln h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.ln .meta{color:var(--mut-l);font-size:var(--t-sm)}
+.ln .ctl{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s3);flex-wrap:wrap}
+.ln .rm{display:inline-flex;gap:6px;align-items:center;font-size:var(--t-sm);color:var(--mut-l);min-height:44px;padding:0 var(--s2)}
+.ln .rm:hover{color:var(--red-on-paper)}
+.ln .rm .ic{width:16px;height:16px}
+.ln .amt{text-align:right}
+.ln .amt small{display:block;color:var(--mut-l);font-size:12px}
+.sum{position:sticky;top:calc(var(--head) + var(--s4));background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);padding:var(--s5)}
+.sum h2{font-size:24px;margin-bottom:var(--s4)}
+.trow{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--t-sm);padding:6px 0;color:var(--mut-l)}
+.trow b{color:var(--ink);font-variant-numeric:tabular-nums}
+.trow.grand{font-family:var(--disp);font-stretch:110%;font-weight:800;font-size:22px;color:var(--ink);border-top:1px solid var(--line-l);margin-top:var(--s2);padding-top:var(--s3)}
+.prog{margin:var(--s3) 0 var(--s4);font-size:13px;color:var(--mut-l)}
+.prog .tr{height:3px;background:var(--bone2);margin-top:var(--s2);overflow:hidden;border-radius:2px}
+.prog .fl{height:100%;background:var(--red);transition:width var(--slow) var(--ease)}
+.sum .btn{width:100%;margin-top:var(--s4)}
+.sum .fine{font-size:12px;color:var(--mut-l);text-align:center;margin-top:var(--s3)}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:var(--t-sm)}
+.field .hint{font-size:13px;color:var(--mut-l)}
+.inp{width:100%;min-height:48px;border:1px solid var(--line-l2);border-radius:var(--r);background:var(--white);color:var(--ink);padding:0 var(--s3);transition:border-color var(--fast),box-shadow var(--fast)}
+textarea.inp{padding:var(--s3);min-height:88px;resize:vertical}
+.inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.inp[aria-invalid=true]{border-color:var(--red-on-paper);box-shadow:0 0 0 1px var(--red-on-paper)}
+.err{color:var(--red-on-paper);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.err .ic{width:15px;height:15px}
+@media(max-width:960px){.bagwrap{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:520px){.ln{grid-template-columns:84px minmax(0,1fr)}.ln img{width:84px;height:84px}.ln .amt{grid-column:2;text-align:left}}
+
+/* ---------- checkout ---------- */
+.demo{display:flex;gap:var(--s3);align-items:flex-start;background:var(--ink);color:var(--bone);border-radius:var(--r);padding:var(--s4);font-size:var(--t-sm);margin-bottom:var(--s5)}
+.demo .ic{color:var(--red-on-ink);margin-top:2px}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--s7);padding-bottom:var(--s9);align-items:start}
+.co form{display:grid;gap:var(--s6)}
+.co fieldset{border:none;display:grid;gap:var(--s4)}
+.co legend{font-family:var(--disp);font-stretch:115%;font-weight:750;text-transform:uppercase;font-size:24px;margin-bottom:var(--s3);display:flex;gap:var(--s3);align-items:baseline}
+.co legend small{font-family:var(--sans);text-transform:none;font-weight:600;font-size:var(--t-sm);color:var(--mut-l)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.choice{display:grid;gap:var(--s2)}
+.ch{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:var(--s3);align-items:start;border:1px solid var(--line-l2);border-radius:var(--r);padding:var(--s4);background:var(--white);cursor:pointer;transition:border-color var(--fast),box-shadow var(--fast)}
+.ch:hover{border-color:var(--ink)}
+.ch:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ch input{width:18px;height:18px;margin-top:3px;accent-color:var(--ink)}
+.ch b{display:block}
+.ch span{color:var(--mut-l);font-size:var(--t-sm)}
+.ch em{font-style:normal;font-weight:800;font-size:var(--t-sm)}
+.errsum{border:1px solid var(--red-on-paper);border-radius:var(--r);padding:var(--s4);background:var(--white)}
+.errsum b{color:var(--red-on-paper)}
+.errsum ul{margin:var(--s2) 0 0 var(--s5);font-size:var(--t-sm)}
+.errsum a{text-decoration:underline}
+.mini{display:grid;gap:var(--s3);margin-bottom:var(--s3)}
+.mini div{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s3);align-items:center;font-size:var(--t-sm)}
+.mini img{width:56px;height:56px;object-fit:cover;border-radius:var(--r)}
+.mini b{display:block;font-family:var(--disp);font-stretch:110%}
+@media(max-width:960px){.co{grid-template-columns:minmax(0,1fr)}.co .sum{order:-1}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- order + account ---------- */
+.done-head{display:flex;gap:var(--s4);align-items:flex-start;flex-wrap:wrap}
+.done-head .ic{width:44px;height:44px;color:var(--ok);stroke-width:1.4}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin:var(--s6) 0}
+.steps li{border-top:3px solid var(--line-l);padding-top:var(--s3);font-size:var(--t-sm);color:var(--mut-l)}
+.steps li b{display:block;color:var(--ink);font-size:var(--t-md)}
+.steps li.now{border-top-color:var(--red)}
+.steps li.past{border-top-color:var(--ink)}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}
+.otbl{width:100%;border-collapse:collapse}
+.otbl th,.otbl td{text-align:left;padding:var(--s3) var(--s2) var(--s3) 0;border-bottom:1px solid var(--line-l);font-size:var(--t-sm)}
+.otbl th{color:var(--mut-l);font-weight:600}
+.otbl td.r,.otbl th.r{text-align:right;padding-right:0}
+.otbl a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.acct{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s7);padding-bottom:var(--s9)}
+.anav{display:grid;gap:var(--s1);align-self:start}
+.anav button{text-align:left;min-height:44px;padding:0 var(--s3);border-radius:var(--r);font-weight:700;font-size:var(--t-sm);display:flex;gap:var(--s2);align-items:center}
+.anav button:hover{background:rgba(11,11,12,.05)}
+.anav button[aria-selected=true]{background:var(--ink);color:var(--bone)}
+.apanel h2{font-size:28px;margin-bottom:var(--s4)}
+.card-plain{background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);padding:var(--s5)}
+.card-plain p{color:var(--mut-l);font-size:var(--t-sm)}
+@media(max-width:760px){.acct{grid-template-columns:minmax(0,1fr)}.anav{grid-auto-flow:column;overflow-x:auto}.anav button{white-space:nowrap}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line-l)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut-l)}.stack td:empty{display:none}}
+
+/* help */
+.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);padding-bottom:var(--s9)}
+.help h2{font-size:clamp(26px,3vw,36px);margin-bottom:var(--s4)}
+.faq details{border-bottom:1px solid var(--line-l)}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{transition:transform var(--mid) var(--ease);width:18px;height:18px}
+.faq details[open] summary .ic{transform:rotate(180deg)}
+.faq details p{color:var(--mut-l);padding-bottom:var(--s4);max-width:62ch}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.help{grid-template-columns:minmax(0,1fr)}}
+
+/* 404 */
+.lost{min-height:70svh;display:grid;align-content:center;padding:var(--s8) 0}
+.lost h1{font-size:clamp(64px,12vw,180px)}
+.lost p{color:var(--mut-d);max-width:44ch;margin-bottom:var(--s5);font-size:var(--t-lg)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-d);padding:var(--s8) 0 0;overflow:hidden;background:var(--ink)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:var(--s6);padding-bottom:var(--s7)}
+.fgrid h4{font-family:var(--sans);font-stretch:100%;font-size:var(--t-sm);font-weight:800;color:var(--bone);margin-bottom:var(--s3)}
+.fgrid a{display:flex;align-items:center;gap:var(--s2);min-height:36px;color:var(--mut-d);font-size:var(--t-sm);transition:color var(--fast)}
+.fgrid a:hover{color:var(--red-on-ink)}
+.fgrid p{color:var(--mut-d);font-size:var(--t-sm);max-width:320px}
+.fgrid .ic{width:16px;height:16px}
+.news{display:flex;gap:var(--s2);margin-top:var(--s4);max-width:360px}
+.news input{flex:1;min-height:46px;background:var(--ink3);border:1px solid var(--line-d);border-radius:var(--r);padding:0 var(--s3);color:var(--bone)}
+.news input::placeholder{color:#8f8d88}
+.news input:focus{outline:none;border-color:var(--bone)}
+.giant{font-family:var(--disp);font-weight:850;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(56px,15vw,260px);line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(237,234,227,.24);user-select:none;transform:translateY(12%);transition:-webkit-text-stroke-color var(--slow)}
+.giant:hover{-webkit-text-stroke-color:rgba(237,234,227,.5)}
+.giant i{font-style:normal;-webkit-text-stroke:1px var(--red-on-ink)}
+.legal{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;border-top:1px solid var(--line-d);padding:var(--s4) 0 calc(80px + env(safe-area-inset-bottom,0px));color:var(--mut-d);font-size:13px;position:relative;background:var(--ink)}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- ABBY advisor ---------- */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:0 var(--s5) 0 var(--s4);border-radius:var(--r-pill);background:var(--bone);color:var(--ink);font-weight:800;font-size:var(--t-sm);box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(11,11,12,.12);transition:transform var(--fast),background var(--fast)}
+.fab:hover{background:var(--white)}
+.fab:active{transform:scale(.97)}
+.fab .pip{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.fab[aria-expanded=true]{display:none}
+.adv{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:94;background:var(--ink2);color:var(--bone);border-left:1px solid var(--line-d);display:flex;flex-direction:column;transform:translateX(102%);transition:transform var(--mid) var(--ease);visibility:hidden}
+.adv.on{transform:none;visibility:visible}
+.adv-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:calc(var(--s3) + env(safe-area-inset-top,0px)) var(--s4) var(--s3) var(--s5);border-bottom:1px solid var(--line-d)}
+.adv-h h2{font-size:20px;text-transform:uppercase;font-weight:750}
+.adv-h p{font-size:var(--t-xs);color:var(--mut-d);display:flex;align-items:center;gap:6px;margin-top:2px}
+.adv-h p::before{content:"";width:7px;height:7px;border-radius:50%;background:#7d7b77}
+.adv-h p.live::before{background:#3fae6c}
+.adv-log{flex:1;overflow-y:auto;padding:var(--s5);display:grid;gap:var(--s5);align-content:start;overscroll-behavior:contain}
+.msg-u{justify-self:end;max-width:85%;background:var(--ink4);border-radius:var(--s3) var(--s3) 2px var(--s3);padding:var(--s2) var(--s4);font-size:var(--t-sm)}
+.msg-a{display:grid;gap:var(--s3);max-width:100%}
+.msg-a .say{white-space:pre-wrap;font-size:15px;line-height:1.6}
+.msg-a .say:empty::before{content:"Thinking…";color:var(--mut-d)}
+.msg-a .src{font-size:12px;color:var(--mut-d)}
+.recs{display:grid;gap:var(--s2)}
+.rec{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s3);align-items:center;background:var(--ink3);border:1px solid var(--line-d);border-radius:var(--r);padding:var(--s2)}
+.rec img{width:56px;height:56px;object-fit:cover;border-radius:var(--r)}
+.rec b{display:block;font-family:var(--disp);font-stretch:112%;font-weight:750}
+.rec a{display:block}
+.rec a:hover b{text-decoration:underline;text-underline-offset:3px}
+.rec small{color:var(--mut-d);font-size:var(--t-xs);display:block}
+.rec .addb{min-height:40px;padding:0 var(--s3);border:1px solid var(--line-d);border-radius:var(--r);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:border-color var(--fast),background var(--fast)}
+.rec .addb:hover{border-color:var(--bone)}
+.rec .addb.done{background:var(--ok);border-color:var(--ok);color:var(--white)}
+.rec .addb .ic{width:16px;height:16px}
+.acts2{display:flex;gap:var(--s2);flex-wrap:wrap}
+.sug{min-height:40px;padding:0 var(--s3);border:1px solid var(--line-d);border-radius:var(--r-pill);font-size:13px;font-weight:600;color:var(--bone);text-align:left;transition:border-color var(--fast)}
+.sug:hover{border-color:var(--bone)}
+.adv-f{border-top:1px solid var(--line-d);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom,0px))}
+.adv-f form{display:flex;gap:var(--s2);align-items:flex-end}
+.adv-f textarea{flex:1;resize:none;min-height:48px;max-height:140px;background:var(--ink3);border:1px solid var(--line-d);border-radius:var(--r);padding:12px var(--s3);color:var(--bone);line-height:1.4}
+.adv-f textarea::placeholder{color:#8f8d88}
+.adv-f textarea:focus{outline:none;border-color:var(--bone)}
+.mic,.send{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:var(--r);transition:background var(--fast),border-color var(--fast)}
+.mic{border:1px solid var(--line-d)}
+.mic:hover{border-color:var(--bone)}
+.mic[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.send{background:var(--red);color:var(--white)}
+.send:hover{background:var(--red-dn)}
+.send:disabled{opacity:.5}
+.adv-note{font-size:12px;color:var(--mut-d);margin-top:var(--s2)}
+.listen{display:none;align-items:center;gap:var(--s2);font-size:13px;color:var(--bone);margin-bottom:var(--s2)}
+.listen.on{display:flex}
+.listen i{width:6px;height:6px;border-radius:50%;background:var(--red-on-ink)}
+@media(prefers-reduced-motion:no-preference){.listen i{animation:blink 1.2s ease-in-out infinite}}
+@keyframes blink{50%{opacity:.25}}
+.pdp-ask{margin-top:var(--s3);display:inline-flex}
+@media(max-width:600px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.fab .t2{display:none}.fab{padding:0 var(--s4)}}
+
+/* goes well with */
+.pair{position:fixed;inset:auto 0 0 0;z-index:96;background:var(--paper);color:var(--ink);max-height:90svh;overflow-y:auto;border-radius:var(--s3) var(--s3) 0 0;transform:translateY(105%);transition:transform var(--mid) var(--ease);box-shadow:0 -20px 60px rgba(0,0,0,.4);visibility:hidden}
+.pair.on{transform:none;visibility:visible}
+@media(min-width:760px){.pair{inset:50% auto auto 50%;width:min(720px,calc(100vw - 48px));border-radius:var(--r);transform:translate(-50%,-46%);opacity:0;transition:transform var(--mid) var(--ease),opacity var(--mid)}.pair.on{transform:translate(-50%,-50%);opacity:1}}
+.pair-in{padding:var(--s6) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom,0px))}
+.pair h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:var(--s2)}
+.pair .why{color:var(--mut-l);max-width:56ch}
+.plist{display:grid;gap:var(--s3);margin:var(--s5) 0}
+.pitem{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:var(--s4);align-items:center;background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);padding:var(--s3)}
+.pitem img{width:88px;height:88px;object-fit:cover;border-radius:var(--r)}
+.pitem b{font-family:var(--disp);font-stretch:112%;font-weight:750;font-size:18px}
+.pitem p{font-size:var(--t-sm);color:var(--mut-l)}
+.pitem .price{font-size:var(--t-md);display:block;margin-top:2px}
+.pitem .add{background:var(--white);color:var(--ink);border:1px solid var(--line-l2)}
+.pitem .add:hover{background:var(--ink);color:var(--bone)}
+.pitem .add.done{background:var(--ok);border-color:var(--ok);color:var(--white)}
+.pfoot{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center}
+.pfoot .btn-red{flex:1;min-width:220px}
+.pair .x{position:absolute;top:var(--s3);right:var(--s3);color:var(--ink)}
+.pair .x:hover{background:rgba(11,11,12,.06)}
+@media(max-width:520px){.pitem{grid-template-columns:64px minmax(0,1fr)}.pitem img{width:64px;height:64px}.pitem .add{grid-column:2;justify-self:start}}
+
+/* scrim + toast */
+.scrim{position:fixed;inset:0;background:rgba(5,5,6,.6);z-index:91;opacity:0;pointer-events:none;transition:opacity var(--mid)}
+.scrim.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(var(--s5) + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 40px));background:var(--bone);color:var(--ink);padding:var(--s2) var(--s2) var(--s2) var(--s5);border-radius:var(--r);font-weight:700;font-size:var(--t-sm);z-index:120;transition:transform var(--slow) var(--ease);box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;gap:var(--s3);align-items:center;max-width:calc(100vw - 32px);min-height:52px}
+.toast.on{transform:translate(-50%,0)}
+.toast button{color:var(--red-on-paper);font-weight:800;min-height:40px;padding:0 var(--s3);border-radius:var(--r)}
+.toast button:hover{background:rgba(11,11,12,.06)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><!-- Lucide icons, ISC licence --><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4" /> <line x1="10" x2="3" y1="4" y2="4" /> <line x1="21" x2="12" y1="12" y2="12" /> <line x1="8" x2="3" y1="12" y2="12" /> <line x1="21" x2="16" y1="20" y2="20" /> <line x1="12" x2="3" y1="20" y2="20" /> <line x1="14" x2="14" y1="2" y2="6" /> <line x1="8" x2="8" y1="10" y2="14" /> <line x1="16" x2="16" y1="18" y2="22" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol></svg>
+
+<div id="hello" role="dialog" aria-modal="true" aria-labelledby="helloGreet">
+  <div class="in">
+    <div class="mark">ABBY<i>.</i></div>
+    <p class="greet" id="helloGreet"><b>Barka da yamma.</b><br>Good evening, and welcome in.</p>
+    <p>Minna's home for well-made electronics. Take your time; nobody here is in a hurry.</p>
+    <div class="hbar" aria-hidden="true"><div id="helloBar"></div></div>
+    <div class="row">
+      <span class="open" id="helloOpen"><span class="dot"></span><span>Showroom open today until 7 pm</span></span>
+      <button id="helloGo" type="button">Come in <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<a class="sr" href="#view">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <a class="wordmark" href="#home" aria-label="ABBY home">ABBY<i>.</i></a>
+    <nav class="main" aria-label="Main">
+      <a href="#shop" data-nav="shop">Shop all</a>
+      <a href="#shop-audio" data-nav="shop-audio">Audio</a>
+      <a href="#shop-computing" data-nav="shop-computing">Computing</a>
+      <a href="#shop-home" data-nav="shop-home">Home</a>
+      <a href="#shop-living" data-nav="shop-living">Living</a>
+      <a href="#rooms" data-nav="rooms">Rooms</a>
+      <a href="#help" data-nav="help">Visit &amp; help</a>
+    </nav>
+    <div class="sp"></div>
+    <div class="acts">
+      <button class="iconbtn" id="searchBtn" type="button" aria-label="Search the store"><svg class="ic"><use href="#i-search"/></svg></button>
+      <a class="iconbtn" href="#saved" aria-label="Saved items"><svg class="ic"><use href="#i-heart"/></svg><span class="count" id="savedCount" hidden>0</span></a>
+      <a class="iconbtn hide-sm" href="#account" aria-label="Your account"><svg class="ic"><use href="#i-user"/></svg></a>
+      <a class="iconbtn" href="#bag" aria-label="Your bag"><svg class="ic"><use href="#i-shopping-bag"/></svg><span class="count" id="bagCount" hidden>0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="search-pop" id="searchPop" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="panel"><div class="wrap">
+    <div class="sfield"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search fridges, TVs, headphones…" aria-label="Search products" autocomplete="off"><button class="iconbtn" id="searchClose" type="button" aria-label="Close search"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="sres" id="sres"></div>
+    <p class="shint" id="shint">Try "fridge", "inverter", "coffee" or "noise cancelling". Press Enter to see every match.</p>
+  </div></div>
+</div>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top"><a class="wordmark" href="#home">ABBY<i>.</i></a><button class="iconbtn" id="mnavClose" type="button" aria-label="Close menu"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Mobile">
+    <a href="#shop" data-nav="shop">Shop all <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#shop-audio" data-nav="shop-audio">Audio <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#shop-computing" data-nav="shop-computing">Computing <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#shop-home" data-nav="shop-home">Home <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#shop-living" data-nav="shop-living">Living <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#rooms" data-nav="rooms">Rooms <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#account" data-nav="account">Account <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+    <a href="#help" data-nav="help">Visit &amp; help <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+  </nav>
+  <p class="foot">ABBY showroom, Paiko Road, Minna. Open Monday to Saturday, 9 am to 7 pm.</p>
+</div>
+
+<main id="view">
+
+<!-- ===== HOME ===== -->
+<div data-view="home">
+  <div class="hero">
+    <div class="bg"><img src="img/slab.jpg" alt="A closed aluminium laptop on a dark desk lit by a red lamp" width="1400" height="1120" fetchpriority="high"></div>
+    <div class="wrap hero-in">
+      <p class="where"><svg class="ic"><use href="#i-map-pin"/></svg>Minna, Niger State. Delivered and installed across the city.</p>
+      <h1><span class="thin">Less</span>Noise<span class="dot">.</span></h1>
+      <p class="hero-sub">Sixteen machines chosen for homes that want quiet. Each one does its job well, then gets out of the way.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#shop">Shop the collection <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn-ghost" href="#p-slab" id="heroSlab">Meet SLAB</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Same day</b><span>delivery in Minna when you order by 2 pm</span></div>
+      <div><b>Installed</b><span>large appliances placed, levelled and connected</span></div>
+      <div><b>5 years</b><span>warranty on every machine</span></div>
+      <div><b>100 nights</b><span>to live with it, or we collect it</span></div>
+    </div>
+  </div>
+
+  <section id="departments">
+    <div class="wrap">
+      <div class="head2">
+        <h2>Four rooms.<br><span class="thin">One standard.</span></h2>
+        <p>Every department follows one rule: if it doesn't make the room calmer, we don't stock it.</p>
+      </div>
+      <div class="depts" id="depts"></div>
+    </div>
+  </section>
+
+  <section class="light" id="featured">
+    <div class="wrap">
+      <div class="head2">
+        <h2>Most asked for<br><span class="thin">in Minna.</span></h2>
+        <p>The pieces people walk into the showroom asking about. The price you see is the price.</p>
+      </div>
+      <div class="grid" id="featGrid"></div>
+      <p style="margin-top:var(--s6)"><a class="link" href="#shop">See all sixteen <svg class="ic"><use href="#i-arrow-right"/></svg></a></p>
+    </div>
+  </section>
+
+  <section id="spotlight">
+    <div class="wrap spot">
+      <div class="ph"><img id="spotImg" src="img/silence.jpg" alt="SILENCE over-ear headphones in matte black" width="1254" height="1254" loading="lazy"><div class="ring" id="spotRing"></div></div>
+      <div>
+        <h2>SILENCE,<br><span class="thin">worn.</span></h2>
+        <p class="lede">Forty hours of quiet, then music exactly as it was recorded. Lambskin, machined aluminium, and a hinge you'll open and close just to feel it.</p>
+        <div class="fins" id="spotFins" role="group" aria-label="Choose a finish"></div>
+        <p class="code" id="spotFinName">Finish: Obsidian</p>
+        <div class="specrow">
+          <div><b>40<em>h</em></b><span>battery, noise cancelling on</span></div>
+          <div><b>−42<em>dB</em></b><span>of the street, removed</span></div>
+          <div><b>248<em>g</em></b><span>lighter than most phones</span></div>
+        </div>
+        <div class="buyrow">
+          <div class="price" id="spotPrice"></div>
+          <button class="btn btn-red" id="spotAdd" type="button"><svg class="ic"><use href="#i-shopping-bag"/></svg>Add to bag</button>
+          <a class="btn btn-ghost" href="#p-silence">Full details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="rooms">
+    <div class="wrap">
+      <div class="head2">
+        <h2>Start with<br><span class="thin">the room.</span></h2>
+        <p>Three machines chosen to work as one: one delivery, one installation visit. Add the room, or take pieces one at a time.</p>
+      </div>
+      <div class="tabs" id="roomTabs" role="tablist" aria-label="Choose a room"></div>
+      <div class="bundle">
+        <div class="bitems" id="bitems"></div>
+        <aside class="bsum">
+          <h3 id="roomTitle"></h3>
+          <p id="roomText"></p>
+          <div class="tot"><span>Room total</span><b id="roomTotal"></b></div>
+          <button class="btn btn-red" id="roomAdd" type="button">Add the room to bag</button>
+          <p class="note">Delivered and installed together in one visit.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="ownership">
+    <div class="wrap">
+      <div class="head2">
+        <h2>After the<br><span class="thin">box is opened.</span></h2>
+        <p>Buying is the easy part. Year three, when it still works and still looks right, is what we're selling.</p>
+      </div>
+      <div class="own">
+        <div><svg class="ic"><use href="#i-wrench"/></svg><h3>Installed, not dropped off</h3><p>Two technicians place, level, connect and test large machines, then take every piece of packaging with them.</p></div>
+        <div><svg class="ic"><use href="#i-house"/></svg><h3>100 nights at home</h3><p>Live with it through ordinary days and power cuts. If it doesn't earn its place, we collect it and refund you.</p></div>
+        <div><svg class="ic"><use href="#i-shield-check"/></svg><h3>Five years covered</h3><p>Parts, labour and software updates for five years. Repairs are done in Minna, not shipped to Lagos.</p></div>
+        <div><svg class="ic"><use href="#i-zap"/></svg><h3>Ready for your power</h3><p>Every machine runs on 220 to 240 V and we tell you plainly which ones your inverter can carry.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Come and<br><span class="thin">sit with them.</span></h2>
+        <p class="lede" style="color:var(--mut-l)">Hear SILENCE, stand in front of VISTA, pull a shot on RITUAL. The showroom is set up like rooms in a house, so you can judge each piece where it will live.</p>
+        <div class="vlist">
+          <div><svg class="ic"><use href="#i-map-pin"/></svg><p><b>ABBY showroom</b><span>Paiko Road, opposite the stadium roundabout, Minna, Niger State</span></p></div>
+          <div><svg class="ic"><use href="#i-phone"/></svg><p><b>0800 000 0000</b><span>Call or WhatsApp. We answer during opening hours.</span></p></div>
+          <div><svg class="ic"><use href="#i-store"/></svg><p><b>Pick up in two hours</b><span>Order online, collect from the showroom the same day.</span></p></div>
+        </div>
+        <p class="sample">Address, phone and hours are sample details for this demo.</p>
+      </div>
+      <div class="hours">
+        <h3>Opening hours</h3>
+        <table id="hoursTbl"><tbody></tbody></table>
+        <p style="margin-top:var(--s4)"><a class="link" href="#help">Delivery areas and fees <svg class="ic"><use href="#i-arrow-right"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SHOP ===== -->
+<div data-view="shop" class="light">
+  <div class="wrap pagehead">
+    <nav class="crumbs" aria-label="Breadcrumb" id="shopCrumbs"></nav>
+    <h1 id="shopTitle">Shop all</h1>
+    <p id="shopIntro"></p>
+  </div>
+  <div class="wrap shop">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="fhead"><b>Filters</b><button class="iconbtn" id="fClose" type="button" aria-label="Close filters" style="color:var(--ink)"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <fieldset><legend>Department</legend><div id="fDept"></div></fieldset>
+      <fieldset><legend>Price</legend><div id="fPrice"></div></fieldset>
+      <fieldset><legend>Availability</legend>
+        <label class="opt"><input type="checkbox" id="fStock"> In stock in Minna <span class="n" id="nStock"></span></label>
+        <label class="opt"><input type="checkbox" id="fInstall"> Installation included <span class="n" id="nInstall"></span></label>
+        <label class="opt"><input type="checkbox" id="fSaved"> Saved only <span class="n" id="nSaved"></span></label>
+      </fieldset>
+      <div class="fdone"><button class="btn btn-dark" id="fDone" type="button">Show results</button></div>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <label class="sbox"><svg class="ic"><use href="#i-search"/></svg><input id="shopQ" type="search" placeholder="Search the collection" aria-label="Search the collection"></label>
+        <button class="btn btn-line fbtn" id="fOpen" type="button" aria-expanded="false" aria-controls="filters"><svg class="ic"><use href="#i-sliders-horizontal"/></svg>Filters</button>
+        <div class="sp"></div>
+        <label class="sr" for="sort">Sort by</label>
+        <select class="sel" id="sort">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="name">Name, A to Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="resline" id="resline" aria-live="polite"></p>
+      <div class="grid" id="shopGrid" style="margin-top:var(--s4)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT ===== -->
+<div data-view="product" class="light">
+  <div class="wrap pagehead" style="padding-bottom:var(--s4)"><nav class="crumbs" aria-label="Breadcrumb" id="pCrumbs"></nav></div>
+  <div class="wrap pdp" id="pdp"></div>
+  <div class="wrap pmore" id="pmore"></div>
+  <div class="wrap" style="padding-bottom:var(--s9)">
+    <div class="head2" style="margin-bottom:var(--s5)"><h2 style="font-size:clamp(28px,3.4vw,44px)">From the same room</h2></div>
+    <div class="grid" id="related"></div>
+  </div>
+</div>
+
+<!-- ===== BAG ===== -->
+<div data-view="bag" class="light">
+  <div class="wrap pagehead"><h1>Your bag</h1><p id="bagIntro"></p></div>
+  <div class="wrap bagwrap" id="bagwrap"></div>
+</div>
+
+<!-- ===== CHECKOUT ===== -->
+<div data-view="checkout" class="light">
+  <div class="wrap pagehead"><nav class="crumbs" aria-label="Breadcrumb"><a href="#bag">Bag</a><svg class="ic"><use href="#i-chevron-right"/></svg><span aria-current="page">Checkout</span></nav><h1>Checkout</h1></div>
+  <div class="wrap co">
+    <div>
+      <div class="demo"><svg class="ic"><use href="#i-info"/></svg><p><b>This is a demo checkout.</b> Placing an order here charges nothing, sends nothing and asks for no card details. Your order is kept only in this browser.</p></div>
+      <div class="errsum" id="errsum" tabindex="-1" hidden><b>A few details need fixing</b><ul id="errlist"></ul></div>
+      <form id="coForm" novalidate>
+        <fieldset>
+          <legend>Contact <small>so we can confirm by phone</small></legend>
+          <div class="field"><label for="coName">Full name</label><input class="inp" id="coName" name="name" autocomplete="name" required><p class="err" id="coName-e" hidden></p></div>
+          <div class="two">
+            <div class="field"><label for="coPhone">Phone number</label><input class="inp" id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000" required><p class="err" id="coPhone-e" hidden></p></div>
+            <div class="field"><label for="coEmail">Email <span style="font-weight:500;color:var(--mut-l)">(optional)</span></label><input class="inp" id="coEmail" name="email" type="email" inputmode="email" autocomplete="email"><p class="err" id="coEmail-e" hidden></p></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Delivery <small>or pick up in Minna</small></legend>
+          <div class="choice" role="radiogroup" aria-label="How you get it">
+            <label class="ch"><input type="radio" name="method" id="mDeliver" value="deliver" checked><p><b>Deliver and install</b><span>Our van and two technicians bring it to your door.</span></p><em id="mDeliverFee"></em></label>
+            <label class="ch"><input type="radio" name="method" id="mPickup" value="pickup"><p><b>Pick up at the showroom</b><span>Paiko Road, Minna. Ready two hours after we confirm.</span></p><em>Free</em></label>
+          </div>
+          <div id="addrBlock" style="display:grid;gap:var(--s4)">
+            <div class="field"><label for="coArea">Area</label><select class="inp" id="coArea" name="area" required></select><p class="hint" id="coAreaHint"></p><p class="err" id="coArea-e" hidden></p></div>
+            <div class="field"><label for="coAddr">Street address</label><textarea class="inp" id="coAddr" name="address" autocomplete="street-address" required></textarea><p class="err" id="coAddr-e" hidden></p></div>
+            <div class="field"><label for="coLandmark">Nearest landmark <span style="font-weight:500;color:var(--mut-l)">(optional)</span></label><input class="inp" id="coLandmark" name="landmark" placeholder="e.g. behind the mosque, blue gate"><p class="hint">Helps the driver find you on the first try.</p></div>
+          </div>
+          <div class="field"><label for="coDay">Preferred day</label><select class="inp" id="coDay" name="day"></select></div>
+        </fieldset>
+        <fieldset>
+          <legend>Payment <small>nothing is charged in this demo</small></legend>
+          <div class="choice" role="radiogroup" aria-label="Payment">
+            <label class="ch"><input type="radio" name="pay" id="pDoor" value="door" checked><p><b>Pay on delivery</b><span>By transfer or POS at your door, once it's installed and working.</span></p></label>
+            <label class="ch"><input type="radio" name="pay" id="pTransfer" value="transfer"><p><b>Bank transfer after we call</b><span>We confirm stock and your delivery time first, then send account details.</span></p></label>
+            <label class="ch"><input type="radio" name="pay" id="pParts" value="parts"><p><b>Pay in 3 parts</b><span>A third now, the rest over two months. Subject to a short call.</span></p></label>
+          </div>
+          <div class="field"><label for="coNotes">Notes for us <span style="font-weight:500;color:var(--mut-l)">(optional)</span></label><textarea class="inp" id="coNotes" name="notes" placeholder="Gate code, best time to call, stairs to climb…"></textarea></div>
+        </fieldset>
+        <button class="btn btn-red" id="placeBtn" type="submit" style="min-height:56px;font-size:16px">Place demo order</button>
+      </form>
+    </div>
+    <aside class="sum" id="coSum" aria-label="Order summary"></aside>
+  </div>
+</div>
+
+<!-- ===== ORDER ===== -->
+<div data-view="order" class="light"><div class="wrap" style="padding:var(--s7) var(--pad) var(--s9)" id="orderBody"></div></div>
+
+<!-- ===== ACCOUNT ===== -->
+<div data-view="account" class="light">
+  <div class="wrap pagehead"><h1>Your account</h1><p>In this demo your orders and saved items stay in this browser. The live store adds sign-in by phone number.</p></div>
+  <div class="wrap acct">
+    <div class="anav" role="tablist" aria-label="Account sections">
+      <button role="tab" id="tOrders" aria-selected="true" data-tab="orders"><svg class="ic"><use href="#i-package"/></svg>Orders</button>
+      <button role="tab" id="tSaved" aria-selected="false" data-tab="saved"><svg class="ic"><use href="#i-heart"/></svg>Saved</button>
+      <button role="tab" id="tAddr" aria-selected="false" data-tab="addr"><svg class="ic"><use href="#i-map-pin"/></svg>Delivery details</button>
+    </div>
+    <div class="apanel" id="apanel" role="tabpanel"></div>
+  </div>
+</div>
+
+<!-- ===== HELP ===== -->
+<div data-view="help" class="light">
+  <div class="wrap pagehead"><h1>Visit &amp; help</h1><p>Everything about getting a machine into your home in Minna, and looking after it once it's there.</p></div>
+  <div class="wrap help">
+    <div>
+      <h2>Delivery areas</h2>
+      <div class="scroll"><table class="otbl stack" id="areaTbl"><thead><tr><th>Area</th><th>When</th><th class="r">Fee</th></tr></thead><tbody></tbody></table></div>
+      <p class="sample">Delivery is free inside Minna on orders over ₦500,000. Fees and areas are sample details for this demo.</p>
+    </div>
+    <div class="faq">
+      <h2>Questions people ask</h2>
+      <details><summary>How does installation work?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>For fridges, washers, ovens, TVs and ACs, two technicians come with the delivery. They place and level the machine, connect water or mounting where needed, switch it on with you and take the packaging away. It's included in the price.</p></details>
+      <details><summary>Will it run on my inverter or generator?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Every machine runs on 220 to 240 V. Each product page lists its running power, and the showroom team will tell you plainly whether your inverter can carry it. Fridges and ACs come with a voltage guard.</p></details>
+      <details><summary>What if I change my mind?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>You have 100 nights. If a machine doesn't earn its place, call us and we collect it from your home and refund you in full, as long as it's undamaged.</p></details>
+      <details><summary>What does the warranty cover?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Parts, labour and software updates for five years on every machine. Repairs are booked within 48 hours and done in Minna.</p></details>
+      <details><summary>Can I pay in parts?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Yes. Pay a third when you order and the rest over two months, with no extra charge. We confirm it with a short phone call first.</p></details>
+      <details><summary>Do you deliver outside Minna?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Yes, to Suleja, Bida, Kontagora, Lapai and Abuja. Installation is included there too; it takes two to four days.</p></details>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SAVED ===== -->
+<div data-view="saved" class="light">
+  <div class="wrap pagehead"><h1>Saved</h1><p>Pieces you've marked with the heart. They stay here in this browser.</p></div>
+  <div class="wrap" style="padding-bottom:var(--s9)"><div class="grid" id="savedGrid"></div></div>
+</div>
+
+<!-- ===== 404 ===== -->
+<div data-view="lost">
+  <div class="wrap lost">
+    <h1>Not here<span style="color:var(--red-on-ink)">.</span></h1>
+    <p>That page doesn't exist, or it moved. The collection is still where you left it.</p>
+    <p><a class="btn btn-red" href="#shop">Go to the collection</a> <a class="btn btn-ghost" href="#home">Back home</a></p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="#home" style="display:inline-block;min-height:0">ABBY<i>.</i></a>
+        <p style="margin-top:var(--s4)">Household electronics for Minna, chosen to be kept. Delivered, installed and looked after by people in town.</p>
+        <form class="news" id="news" novalidate>
+          <label class="sr" for="newsPhone">Phone number for new arrivals</label>
+          <input id="newsPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone, for new arrivals">
+          <button class="btn btn-red" type="submit" style="min-height:46px">Join</button>
+        </form>
+      </div>
+      <div><h4>Shop</h4>
+        <a href="#shop-audio">Audio</a><a href="#shop-computing">Computing</a><a href="#shop-home">Home</a><a href="#shop-living">Living</a><a href="#rooms">Rooms</a>
+      </div>
+      <div><h4>Your things</h4>
+        <a href="#bag">Bag</a><a href="#saved">Saved</a><a href="#account">Orders</a><a href="#help">Delivery &amp; returns</a>
+      </div>
+      <div><h4>Visit</h4>
+        <a href="#visit"><svg class="ic"><use href="#i-map-pin"/></svg>Paiko Road, Minna</a>
+        <a href="tel:+2348000000000"><svg class="ic"><use href="#i-phone"/></svg>0800 000 0000</a>
+        <a href="mailto:hello@abby.example"><svg class="ic"><use href="#i-mail"/></svg>hello@abby.example</a>
+        <p style="margin-top:var(--s2)">Monday to Saturday, 9 am to 7 pm.</p>
+      </div>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">ABBY<i>.</i></div>
+  <div class="wrap"><div class="legal"><span>© 2026 ABBY. A working store demo; prices, stock and contact details are samples.</span><span>Prices in naira, VAT included.</span></div></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="adv"><span class="pip" aria-hidden="true"></span>Ask ABBY<span class="t2">, type or talk</span></button>
+<aside class="adv" id="adv" role="dialog" aria-modal="false" aria-labelledby="advTitle">
+  <div class="adv-h">
+    <div><h2 id="advTitle">Ask ABBY</h2><p id="advMode">Answers from ABBY's catalogue</p></div>
+    <button class="iconbtn" id="advClose" type="button" aria-label="Close ABBY advisor"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="adv-log" id="advLog" aria-live="polite"></div>
+  <div class="adv-f">
+    <p class="listen" id="listen"><i></i><span>Listening. Tap the square when you're done.</span></p>
+    <form id="advForm">
+      <label class="sr" for="advIn">Ask ABBY a question</label>
+      <textarea id="advIn" rows="1" placeholder="A gift for my dad under ₦600,000…" enterkeyhint="send"></textarea>
+      <button class="mic" id="mic" type="button" aria-pressed="false" aria-label="Speak your question" hidden><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button class="send" id="advSend" type="submit" aria-label="Send"><svg class="ic"><use href="#i-arrow-up"/></svg></button>
+    </form>
+    <p class="adv-note" id="advNote">ABBY can add pieces to your bag. It never takes payment or card details.</p>
+  </div>
+</aside>
+
+<div class="pair" id="pair" role="dialog" aria-modal="true" aria-labelledby="pairTitle">
+  <div class="pair-in">
+    <button class="iconbtn x" id="pairClose" type="button" aria-label="Close and stay in your bag"><svg class="ic"><use href="#i-x"/></svg></button>
+    <h2 id="pairTitle">Goes well with your bag</h2>
+    <p class="why" id="pairWhy"></p>
+    <div class="plist" id="plist"></div>
+    <div class="pfoot"><button class="btn btn-red" id="pairGo" type="button">Continue to checkout <svg class="ic"><use href="#i-arrow-right"/></svg></button><button class="link" id="pairSkip" type="button" style="border-bottom-color:var(--red-on-paper)">No thanks</button></div>
+  </div>
+</div>
+
+
+<script>
+{
+"use strict";
+const P=[
+ {id:"silence",sku:"AB-1101",name:"SILENCE",cat:"Audio",price:685000,img:"silence",alt:"Matte black over-ear headphones in low light",line:"Forty hours of quiet, then the recording exactly as it was made.",desc:"Adaptive noise cancelling that listens to the room forty times a second, drivers tuned flat so music sounds the way the studio heard it, and lambskin cushions that stay comfortable through a long flight or a long generator evening.",stock:"in",install:false,kw:"headphones over-ear noise cancelling bluetooth",fins:[["Obsidian","#17171a"],["Bone","#e8e2d4"],["Signal","#d0341b"]],specs:[["Battery","40 h with noise cancelling on"],["Noise cancelling","Adaptive, up to −42 dB"],["Weight","248 g"],["Charging","USB-C, 10 min for 5 h"],["Materials","Lambskin, machined aluminium"]],box:["SILENCE headphones","Hard travel case","USB-C cable","3.5 mm audio cable"]},
+ {id:"murmur",sku:"AB-1102",name:"MURMUR",cat:"Audio",price:289000,img:"murmur",alt:"Black wireless earbuds floating above their open case",line:"Earbuds that seal the world out and stay forgotten in the ear.",desc:"Pressure-balanced tips and a small, light body that sits flush in the ear. Calls stay clear on a busy road thanks to three microphones on each side.",stock:"in",install:false,kw:"earbuds in-ear wireless bluetooth",fins:[["Obsidian","#17171a"],["Bone","#e8e2d4"]],specs:[["Battery","9 h, 36 h with case"],["Noise cancelling","Up to −38 dB"],["Fit","4 tip sizes, pressure-balanced"],["Water resistance","IPX5, sweat and rain"],["Charging","USB-C and wireless"]],box:["MURMUR earbuds","Charging case","4 pairs of tips","USB-C cable"]},
+ {id:"resonate",sku:"AB-1103",name:"RESONATE",cat:"Audio",price:465000,img:"resonate",alt:"Fabric-wrapped smart speaker on a wooden table at night",line:"A room-filling speaker that tunes itself to the walls around it.",desc:"Place it, and it listens to the room for ten seconds, then shapes its sound to the walls and furniture. Pair two for stereo, or link it to VISTA for films.",stock:"in",install:false,kw:"speaker smart speaker bluetooth wifi",fins:[["Charcoal","#2a2a2d"],["Sand","#cfc6b4"]],specs:[["Output","60 W, 360°"],["Room tuning","Automatic, on placement"],["Connection","Wi-Fi, Bluetooth 5.3, AirPlay"],["Pairing","Stereo with a second unit"],["Power","220–240 V, 18 W idle"]],box:["RESONATE speaker","Power cable","Quick start card"]},
+ {id:"slab",sku:"AB-2101",name:"SLAB",cat:"Computing",price:2450000,img:"slab",alt:"Closed aluminium laptop on a dark desk lit by a red lamp",line:"A laptop milled from one piece of aluminium. Silent, because it has no fan.",desc:"A fanless 14-inch machine with a screen bright enough to use on a sunny veranda and a battery that lasts through a full day of power cuts. Three USB-C ports, HDMI and an SD slot, so you rarely need a dongle.",stock:"in",install:false,kw:"laptop computer notebook",fins:[["Silver","#c9c9c6"],["Graphite","#3a3a3e"]],specs:[["Display","14.2\" 120 Hz, 1600 nits"],["Battery","Up to 22 hours"],["Memory and storage","16 GB, 1 TB"],["Weight","1.19 kg"],["Ports","3× USB-C, HDMI, SD"]],box:["SLAB laptop","70 W USB-C charger","USB-C cable"]},
+ {id:"monolith",sku:"AB-2102",name:"MONOLITH",cat:"Computing",price:1650000,img:"monolith",alt:"Brushed titanium phone catching a line of light",line:"Titanium, one camera system that ends the argument, two days per charge.",desc:"A grade-5 titanium phone with a 5× optical zoom and a battery that lasts two ordinary days. Dual SIM, so your work and personal lines live on one phone.",stock:"in",install:false,kw:"phone smartphone mobile dual sim",fins:[["Natural","#9a968e"],["Black","#1d1d20"]],specs:[["Display","6.7\" 1–120 Hz"],["Camera","48 MP triple, 5× optical"],["Battery","2 days typical"],["SIM","Dual nano SIM and eSIM"],["Body","Grade-5 titanium"]],box:["MONOLITH phone","USB-C cable","SIM tool"]},
+ {id:"canvas",sku:"AB-2103",name:"CANVAS",cat:"Computing",price:1150000,img:"canvas",alt:"Tablet and stylus on a wooden desk under a brass lamp",line:"A drawing surface that feels like paper and thinks like a studio.",desc:"A matte 12.9-inch screen that takes a stylus the way paper takes a pencil. Good for students, designers and anyone who'd rather write notes than type them.",stock:"later",install:false,kw:"tablet stylus drawing ipad",fins:[],specs:[["Display","12.9\" matte, 120 Hz"],["Stylus","Included, 4,096 pressure levels"],["Battery","14 hours"],["Storage","256 GB"],["Weight","682 g"]],box:["CANVAS tablet","Stylus","USB-C charger"]},
+ {id:"cadence",sku:"AB-2104",name:"CADENCE",cat:"Computing",price:265000,img:"cadence",alt:"Compact mechanical keyboard on a grey desk",line:"Machined keys, a sound tuned like an instrument, one red key.",desc:"A compact 75% keyboard in a solid aluminium case. It connects by cable, Bluetooth or its own receiver, and switches between three devices with one key.",stock:"in",install:false,kw:"keyboard mechanical wireless",fins:[["Graphite","#3a3a3e"],["Bone","#e8e2d4"]],specs:[["Switches","Gasket-mounted, hot-swap"],["Case","CNC aluminium, 1.4 kg"],["Battery","4 months per charge"],["Layout","75%, three-device switching"]],box:["CADENCE keyboard","Braided USB-C cable","Wireless receiver","Keycap puller"]},
+ {id:"pulse",sku:"AB-2105",name:"PULSE",cat:"Computing",price:520000,img:"pulse",alt:"Black smartwatch resting on dark wood",line:"Health, time and nothing else competing for your wrist.",desc:"A titanium watch that tracks heart rhythm, blood oxygen and sleep, and lasts six days between charges. Notifications are off unless you choose otherwise.",stock:"in",install:false,kw:"watch smartwatch wearable fitness",fins:[["Black","#1d1d20"],["Natural","#9a968e"]],specs:[["Battery","6 days"],["Sensors","ECG, SpO₂, temperature"],["Case","Titanium, sapphire glass"],["Water resistance","100 m"]],box:["PULSE watch","Two strap sizes","Magnetic charger"]},
+ {id:"glacier",sku:"AB-3101",name:"GLACIER",cat:"Home",price:2890000,img:"glacier",alt:"A quiet dark kitchen with a French-door refrigerator",line:"Cold, kept steady and quiet, behind doors that close like a vault.",desc:"A 612-litre French-door fridge with two inverter compressors that hold temperature through power cuts for up to eight hours with the doors shut. A built-in voltage guard protects it from surges when power returns.",stock:"in",install:true,kw:"fridge refrigerator freezer inverter",fins:[["Graphite","#3a3a3e"],["Steel","#b9b8b3"]],specs:[["Capacity","612 L, French door"],["Cold hold","Up to 8 h in a power cut"],["Energy","A class, 182 kWh a year"],["Noise","34 dB"],["Power","220–240 V, voltage guard built in"]],box:["GLACIER fridge","Ice tray and egg tray","Voltage guard","Installation by our technicians"]},
+ {id:"current",sku:"AB-3102",name:"CURRENT",cat:"Home",price:1380000,img:"current",alt:"Front-load washing machine in a dark laundry room",line:"A full load in 39 minutes, at a whisper, on half the water.",desc:"An 11 kg front loader with an inverter motor that runs happily on a 3.5 kVA inverter. Its own tank mode means it keeps washing even when the water pressure drops.",stock:"in",install:true,kw:"washer washing machine laundry",fins:[["Graphite","#3a3a3e"],["White","#ecebe7"]],specs:[["Capacity","11 kg"],["Cycle","39 min full load"],["Energy","A class, inverter motor"],["Noise","41 dB washing"],["Water","Low-pressure tank mode"]],box:["CURRENT washer","Inlet and drain hoses","Installation by our technicians"]},
+ {id:"ember",sku:"AB-3103",name:"EMBER",cat:"Home",price:1750000,img:"ember",alt:"Built-in oven set into dark cabinetry",line:"Steam, convection and a self-cleaning cycle. Heat with intent.",desc:"A 76-litre built-in oven that steams, roasts and grills, then cleans itself at high heat while you sleep. Fits a standard 60 cm cabinet.",stock:"later",install:true,kw:"oven cooker steam built-in",fins:[["Black glass","#151517"]],specs:[["Capacity","76 L"],["Modes","Steam, convection, grill"],["Heat-up","30–300 °C in 6 min"],["Cleaning","Pyrolytic, 90 min"],["Size","Fits 60 cm cabinet"]],box:["EMBER oven","Two trays and a rack","Steam tray","Installation by our technicians"]},
+ {id:"ritual",sku:"AB-3104",name:"RITUAL",cat:"Home",price:980000,img:"ritual",alt:"Matte black espresso machine on a marble counter",line:"Ninety seconds from cold to a shot worth slowing down for.",desc:"A dual-boiler espresso machine with its own flat-burr grinder. Steady pressure means the tenth shot tastes like the first.",stock:"in",install:false,kw:"espresso coffee machine grinder",fins:[["Black","#1d1d20"],["Steel","#b9b8b3"]],specs:[["Heat-up","90 seconds"],["Pressure","9 bar, PID-steady"],["Boiler","Dual, brew and steam"],["Grinder","64 mm flat burr"],["Power","220–240 V, 1,800 W"]],box:["RITUAL machine","Portafilter and two baskets","Milk jug","Tamper"]},
+ {id:"vista",sku:"AB-4101",name:"VISTA",cat:"Living",price:3950000,img:"vista",alt:"Large television showing mountains in a dim living room",line:"A cinema that goes truly black, and a picture frame when it's off.",desc:"A 77-inch OLED that shows real black in a dark room and still holds up in the afternoon. Wall-mounted flush by our team, with the cables hidden.",stock:"in",install:true,kw:"tv television cinema oled smart",fins:[],specs:[["Panel","77\" OLED, 144 Hz"],["Brightness","2,400 nits peak"],["Audio","4.2.2, room-calibrated"],["Depth","24 mm, flush mount"],["Power","220–240 V"]],box:["VISTA television","Flush wall mount","Remote","Wall mounting by our technicians"]},
+ {id:"zephyr",sku:"AB-4102",name:"ZEPHYR",cat:"Living",price:1280000,img:"zephyr",alt:"White wall-mounted air conditioner above a sofa in a bright room",line:"Cooling you feel in the room and never hear.",desc:"A 2 HP inverter split unit that cools a large sitting room quickly, then holds it there on very little power. At night it drops to 19 dB.",stock:"in",install:true,kw:"air conditioner ac cooling climate inverter split",fins:[],specs:[["Capacity","2 HP (18,000 BTU) inverter"],["Noise","19 dB night mode"],["Energy","SEER 8.5"],["Air","Filtered, humidity-balanced"],["Power","Runs on a 5 kVA inverter"]],box:["ZEPHYR indoor and outdoor units","Remote","Copper piping, 3 m","Installation by our technicians"]},
+ {id:"stillair",sku:"AB-4103",name:"STILLAIR",cat:"Living",price:520000,img:"stillair",alt:"Tall air purifier in a dim bedroom",line:"Clean air through harmattan, at library volume.",desc:"A HEPA-14 purifier that clears a 90 m² room of dust and smoke, which matters most in harmattan. Its sleep mode is quieter than a ceiling fan.",stock:"in",install:false,kw:"air purifier hepa harmattan dust",fins:[["Sand","#cfc6b4"]],specs:[["Coverage","90 m²"],["Filtration","HEPA-14 and carbon"],["Noise","22 dB sleep mode"],["Filter life","12 months"]],box:["STILLAIR purifier","One filter fitted","Power cable"]},
+ {id:"orbit",sku:"AB-4104",name:"ORBIT",cat:"Living",price:890000,img:"orbit",alt:"Round robot vacuum on a dark wood floor",line:"Maps the house once, then keeps it clean without being asked.",desc:"A robot vacuum and mop that maps every room on its first run, empties itself into its dock and lifts its mop on rugs. One dock holds 60 days of dust.",stock:"later",install:false,kw:"robot vacuum cleaner mop",fins:[["Black","#1d1d20"]],specs:[["Navigation","LiDAR, room by room"],["Suction","8,000 Pa with mop lift"],["Runtime","180 min"],["Dock","Self-empties, 60 days"]],box:["ORBIT robot","Self-empty dock","Two mop pads","Spare side brush"]}
+];
+const DEPTS=[
+ {cat:"Audio",key:"shop-audio",img:"silence",alt:"Matte black over-ear headphones in low light",cls:"d1",intro:"Headphones, earbuds and a speaker, each tuned to sound like the recording and nothing else."},
+ {cat:"Computing",key:"shop-computing",img:"monolith",alt:"Brushed titanium phone catching a line of light",cls:"d2",intro:"A laptop, a phone, a tablet, a keyboard and a watch. Fewer devices, each one kept for years."},
+ {cat:"Home",key:"shop-home",img:"glacier",alt:"A quiet dark kitchen with a French-door refrigerator",cls:"d3",intro:"Kitchen and laundry machines that are quiet, steady through power cuts and installed by our team."},
+ {cat:"Living",key:"shop-living",img:"vista",alt:"A large television in a dim living room",cls:"d4",intro:"A television, cooling, clean air and a robot that sweeps. The things that make a room good to sit in."}
+];
+const ROOMS=[
+ {id:"living",tab:"Living room",title:"Cinema, then calm.",text:"VISTA for the film, RESONATE for the sound, STILLAIR so the room breathes through harmattan. One visit sets up all three.",items:["vista","resonate","stillair"]},
+ {id:"kitchen",tab:"Kitchen",title:"Cold, heat, ritual.",text:"GLACIER keeps the week, EMBER cooks it, RITUAL starts the morning. Installed together and tested before we leave.",items:["glacier","ember","ritual"]},
+ {id:"desk",tab:"The desk",title:"Work without friction.",text:"SLAB to think on, CADENCE to write with, SILENCE to disappear into. One charger runs all three.",items:["slab","cadence","silence"]}
+];
+const AREAS=[
+ {g:"Minna",list:["Bosso","Tunga","Chanchaga","Maitumbi","Kpakungu","Dutsen Kura","Barkin Sale","Sauka Kahuta","Tudun Fulani","Shango","Minna Central","Maikunkele","Gidan Kwano"],fee:4000,free:500000,days:0,when:"Same day if you order by 2 pm, otherwise next day"},
+ {g:"Niger State",list:["Suleja","Bida","Kontagora","Lapai","Paiko"],fee:12000,free:1500000,days:2,when:"Two to three days"},
+ {g:"FCT",list:["Abuja"],fee:15000,free:1500000,days:2,when:"Two days"}
+];
+const PRICES=[["any","Any price",0,Infinity],["u500","Under ₦500,000",0,500000],["m15","₦500,000 to ₦1.5m",500000,1500000],["m3","₦1.5m to ₦3m",1500000,3000000],["o3","Over ₦3m",3000000,Infinity]];
+const HOURS=[["Monday","9 am – 7 pm"],["Tuesday","9 am – 7 pm"],["Wednesday","9 am – 7 pm"],["Thursday","9 am – 7 pm"],["Friday","9 am – 7 pm"],["Saturday","10 am – 6 pm"],["Sunday","Closed"]];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const naira=n=>"₦"+Math.round(n).toLocaleString("en-NG");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const ic=(n,c)=>'<svg class="ic'+(c?" "+c:"")+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const byId=id=>P.find(p=>p.id===id);
+const src=p=>"img/"+p.img+".jpg";
+const store={get(k,d){try{const v=localStorage.getItem("abby."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("abby."+k,JSON.stringify(v))}catch(e){}}};
+let bag=store.get("bag",[]).filter(l=>byId(l.id));
+let saved=store.get("saved",[]).filter(byId);
+let orders=store.get("orders",[]);
+let details=store.get("details",{});
+const st={cat:"All",price:"any",stock:false,install:false,saved:false,q:"",sort:"featured",room:"living",spotFin:0,acctTab:"orders",area:details.area||"Bosso"};
+
+/* Minna time (WAT) */
+function nowMinna(){const s=new Date().toLocaleString("en-US",{timeZone:"Africa/Lagos"});return new Date(s)}
+function areaInfo(name){for(const a of AREAS)if(a.list.includes(name))return a;return AREAS[0]}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function nextOpen(d){let x=new Date(d);while(x.getDay()===0)x=addDays(x,1);return x}
+function eta(area){const a=areaInfo(area),now=nowMinna();let d=now;if(a.days===0){if(now.getHours()>=14||now.getDay()===0)d=addDays(now,1)}else d=addDays(now,a.days);return nextOpen(d)}
+function dayName(d){const t=nowMinna();if(d.toDateString()===t.toDateString())return"today";if(d.toDateString()===addDays(t,1).toDateString())return"tomorrow";return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}
+function areaOptions(sel){return AREAS.map(a=>'<optgroup label="'+a.g+'">'+a.list.map(n=>'<option'+(n===sel?" selected":"")+'>'+n+'</option>').join("")+'</optgroup>').join("")}
+function openState(){const n=nowMinna(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;if(d===0)return{open:false,txt:"Showroom closed today. Open Monday from 9 am"};const close=d===6?18:19,open=d===6?10:9;if(h<open)return{open:false,txt:"Showroom opens today at "+(open)+" am"};if(h>=close)return{open:false,txt:d===6?"Showroom closed for the night. Open Monday from 9 am":"Showroom closed for the night. Open tomorrow from "+(d===5?"10":"9")+" am"};return{open:true,txt:"Showroom open today until "+(close-12)+" pm"}}
+
+/* ---------- welcome ---------- */
+(function hello(){
+  const el=$("#hello");
+  if(!document.documentElement.classList.contains("hi"))return;
+  const h=nowMinna().getHours();
+  const g=h<12?["Barka da safe.","Good morning, and welcome in."]:h<16?["Barka da rana.","Good afternoon, and welcome in."]:["Barka da yamma.","Good evening, and welcome in."];
+  $("#helloGreet").innerHTML="<b>"+g[0]+"</b><br>"+g[1];
+  const o=openState();$("#helloOpen").innerHTML='<span class="dot'+(o.open?"":" shut")+'"></span><span>'+esc(o.txt)+"</span>";
+  $("#helloGo").focus({preventScroll:true});
+  const bar=$("#helloBar");let done=0;const total=3,t0=Date.now();
+  const tick=()=>{done++;bar.style.width=Math.min(100,done/total*100)+"%";if(done>=total)setTimeout(close,Math.max(500,1700-(Date.now()-t0)))};
+  const heroImg=$(".hero .bg img");if(heroImg.complete)tick();else{heroImg.addEventListener("load",tick,{once:true});heroImg.addEventListener("error",tick,{once:true})}
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(tick);
+  if(document.readyState==="complete")tick();else addEventListener("load",tick,{once:true});
+  const cap=setTimeout(close,4500);
+  let closed=false;
+  function close(){if(closed)return;closed=true;clearTimeout(cap);try{sessionStorage.setItem("abby.hello","1")}catch(e){}el.classList.add("out");setTimeout(()=>{document.documentElement.classList.remove("hi");el.classList.remove("out")},450)}
+  $("#helloGo").addEventListener("click",close);
+  el.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Enter")close()});
+})();
+
+/* ---------- toast ---------- */
+let tTimer;
+function toast(msg,act){const t=$("#toast");t.innerHTML="<span>"+esc(msg)+"</span>"+(act?'<button type="button" id="tAct">'+esc(act.label)+"</button>":"");t.classList.add("on");if(act)$("#tAct").addEventListener("click",()=>{t.classList.remove("on");act.fn()});clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove("on"),4200)}
+
+/* ---------- counts ---------- */
+function bump(el){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+function counts(b){const n=bag.reduce((s,l)=>s+l.qty,0);const bc=$("#bagCount");bc.hidden=!n;bc.textContent=n;if(b)bump(bc);const sc=$("#savedCount");sc.hidden=!saved.length;sc.textContent=saved.length}
+function saveBag(){store.set("bag",bag);counts(true)}
+
+/* ---------- cards ---------- */
+function card(p){
+  const sv=saved.includes(p.id);
+  return '<article class="card"><a class="ph" href="#p-'+p.id+'" tabindex="-1" aria-hidden="true"><img src="'+src(p)+'" alt="" loading="lazy" width="400" height="300"></a>'
+   +'<button class="heart" type="button" data-save="'+p.id+'" aria-pressed="'+sv+'" aria-label="Save '+p.name+'">'+ic("heart")+"</button>"
+   +'<div class="bd"><span class="cat"><span>'+p.cat+'</span><span class="stock'+(p.stock==="in"?"":" later")+'">'+(p.stock==="in"?"In stock":"3–5 days")+"</span></span>"
+   +'<h3><a href="#p-'+p.id+'">'+p.name+"</a></h3><p class=\"line\">"+p.line+"</p>"
+   +'<div class="row"><span class="price">'+naira(p.price)+'</span><button class="add" type="button" data-add="'+p.id+'" aria-label="Add '+p.name+' to bag">'+ic("plus")+'<span class="t">Add</span></button></div></div></article>';
+}
+
+/* ---------- home ---------- */
+$("#depts").innerHTML=DEPTS.map(d=>{const items=P.filter(p=>p.cat===d.cat),min=Math.min(...items.map(p=>p.price));
+ return '<a class="dept '+d.cls+'" href="#'+d.key+'"><img src="img/'+d.img+'.jpg" alt="'+esc(d.alt)+'" loading="lazy" width="1200" height="800"><span class="lab"><span><h3>'+d.cat+'</h3><span class="n">'+items.length+" pieces, from "+naira(min)+'</span></span><span class="go">'+ic("arrow-right")+"</span></span></a>"}).join("");
+$("#featGrid").innerHTML=["glacier","zephyr","vista","silence"].map(id=>card(byId(id))).join("");
+const SIL=byId("silence");
+const FILT=["none","brightness(1.55) contrast(.82) sepia(.28)","brightness(1.05) sepia(.65) hue-rotate(-32deg) saturate(2.2)"];
+const RING=["rgba(237,234,227,.16)","rgba(232,226,212,.75)","rgba(230,58,30,.85)"];
+function spot(){$("#spotFins").innerHTML=SIL.fins.map((f,i)=>'<button class="fin" type="button" data-sfin="'+i+'" aria-pressed="'+(i===st.spotFin)+'"><span class="sw" style="background:'+f[1]+'"></span>'+f[0]+"</button>").join("");$("#spotFinName").textContent="Finish: "+SIL.fins[st.spotFin][0]+(st.spotFin?" (photo tinted to preview the finish)":"");$("#spotImg").style.filter=FILT[st.spotFin];$("#spotRing").style.borderColor=RING[st.spotFin]}
+$("#spotPrice").textContent=naira(SIL.price);spot();
+$("#spotFins").addEventListener("click",e=>{const b=e.target.closest("[data-sfin]");if(!b)return;st.spotFin=+b.dataset.sfin;spot()});
+$("#spotAdd").addEventListener("click",function(){addToBag("silence",SIL.fins[st.spotFin][0],1,this)});
+function room(){const r=ROOMS.find(x=>x.id===st.room);
+ $("#roomTabs").innerHTML=ROOMS.map(x=>'<button class="tab" role="tab" type="button" data-room="'+x.id+'" aria-selected="'+(x.id===st.room)+'">'+x.tab+"</button>").join("");
+ $("#roomTitle").textContent=r.title;$("#roomText").textContent=r.text;let t=0;
+ $("#bitems").innerHTML=r.items.map(id=>{const p=byId(id);t+=p.price;return '<div class="bitem"><img src="'+src(p)+'" alt="'+esc(p.alt)+'" loading="lazy" width="400" height="300"><div class="bd"><h4><a href="#p-'+p.id+'">'+p.name+"</a></h4><p>"+p.line+'</p><span class="price">'+naira(p.price)+"</span></div></div>"}).join("");
+ $("#roomTotal").textContent=naira(t)}
+room();
+$("#roomTabs").addEventListener("click",e=>{const b=e.target.closest("[data-room]");if(b){st.room=b.dataset.room;room()}});
+$("#roomAdd").addEventListener("click",function(){const r=ROOMS.find(x=>x.id===st.room);r.items.forEach(id=>addToBag(id,null,1,null,true));toast(r.tab+" added: three pieces, one delivery.",{label:"View bag",fn:()=>{location.hash="bag"}});flash(this,"Added")});
+(function hours(){const d=nowMinna().getDay(),idx=d===0?6:d-1;$("#hoursTbl tbody").innerHTML=HOURS.map((h,i)=>'<tr'+(i===idx?' class="today"':"")+"><td>"+h[0]+(i===idx?" (today)":"")+"</td><td>"+h[1]+"</td></tr>").join("")})();
+
+/* ---------- bag actions ---------- */
+function flash(btn,label){if(!btn)return;const old=btn.innerHTML;btn.classList.add("done");btn.innerHTML=ic("check")+(btn.classList.contains("add")?'<span class="t">'+label+"</span>":label);setTimeout(()=>{btn.classList.remove("done");btn.innerHTML=old},1400)}
+function addToBag(id,fin,qty,btn,silent){const p=byId(id);fin=fin||(p.fins[0]?p.fins[0][0]:null);const l=bag.find(x=>x.id===id&&x.fin===fin);if(l)l.qty=Math.min(9,l.qty+qty);else bag.push({id,fin,qty});saveBag();if(btn)flash(btn,"Added");if(!silent)toast(p.name+(fin?", "+fin:"")+" is in your bag.",{label:"View bag",fn:()=>{location.hash="bag"}})}
+function toggleSave(id){const i=saved.indexOf(id);if(i>=0)saved.splice(i,1);else saved.push(id);store.set("saved",saved);counts();$$('[data-save="'+id+'"]').forEach(b=>b.setAttribute("aria-pressed",saved.includes(id)));toast(saved.includes(id)?byId(id).name+" saved.":"Removed from saved.",saved.includes(id)?{label:"See saved",fn:()=>{location.hash="saved"}}:null);if(cur==="saved")renderSaved();if(cur==="shop"&&st.saved)renderShop()}
+function totals(area,method){const sub=bag.reduce((s,l)=>s+byId(l.id).price*l.qty,0);const a=areaInfo(area);const del=method==="pickup"||!sub?0:(sub>=a.free?0:a.fee);return{sub,del,total:sub+del,a,count:bag.reduce((s,l)=>s+l.qty,0)}}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");if(a){addToBag(a.dataset.add,null,1,a);return}
+  const s=e.target.closest("[data-save]");if(s){toggleSave(s.dataset.save);return}
+});
+
+/* ---------- search overlay ---------- */
+function match(p,q){return(p.name+" "+p.cat+" "+p.line+" "+p.kw).toLowerCase().includes(q)}
+function openSearch(){$("#searchPop").classList.add("on");document.body.style.overflow="hidden";$("#q").value="";sres();setTimeout(()=>$("#q").focus(),20)}
+function closeSearch(){$("#searchPop").classList.remove("on");document.body.style.overflow=""}
+function sres(){const q=$("#q").value.trim().toLowerCase();const list=q?P.filter(p=>match(p,q)):[];
+ $("#sres").innerHTML=list.slice(0,6).map(p=>'<a href="#p-'+p.id+'"><img src="'+src(p)+'" alt="" width="56" height="56"><span><b>'+p.name+"</b><small>"+p.cat+", "+esc(p.line)+'</small></span><span class="price">'+naira(p.price)+"</span></a>").join("");
+ $("#shint").textContent=!q?'Try "fridge", "inverter", "coffee" or "noise cancelling". Press Enter to see every match.':list.length?list.length+(list.length===1?" match":" matches")+". Press Enter to see them in the shop.":'Nothing matches "'+$("#q").value.trim()+'". Try a room, like kitchen, or a thing, like fridge.'}
+$("#searchBtn").addEventListener("click",openSearch);$("#searchClose").addEventListener("click",closeSearch);
+$("#q").addEventListener("input",sres);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){st.q=$("#q").value.trim().toLowerCase();st.cat="All";closeSearch();$("#shopQ").value=$("#q").value.trim();if(location.hash==="#shop")route();else location.hash="shop"}});
+$("#searchPop").addEventListener("click",e=>{if(e.target.id==="searchPop")closeSearch();if(e.target.closest(".sres a"))closeSearch()});
+
+/* ---------- mobile menu ---------- */
+function menu(on){$("#mnav").classList.toggle("on",on);$("#menuBtn").setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":"";if(on)$("#mnavClose").focus()}
+$("#menuBtn").addEventListener("click",()=>menu(true));$("#mnavClose").addEventListener("click",()=>menu(false));
+$("#mnav").addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+
+/* ---------- shop ---------- */
+function filtered(skip){return P.filter(p=>{
+  if(skip!=="cat"&&st.cat!=="All"&&p.cat!==st.cat)return false;
+  if(skip!=="price"){const r=PRICES.find(x=>x[0]===st.price);if(p.price<r[2]||p.price>=r[3])return false}
+  if(skip!=="stock"&&st.stock&&p.stock!=="in")return false;
+  if(skip!=="install"&&st.install&&!p.install)return false;
+  if(skip!=="saved"&&st.saved&&!saved.includes(p.id))return false;
+  if(st.q&&!match(p,st.q))return false;return true})}
+function renderShop(){
+  const d=DEPTS.find(x=>x.cat===st.cat);
+  $("#shopTitle").textContent=st.cat==="All"?"Shop all":st.cat;
+  $("#shopIntro").textContent=d?d.intro:"Sixteen pieces across four departments, priced plainly in naira with VAT included.";
+  $("#shopCrumbs").innerHTML='<a href="#home">Home</a>'+ic("chevron-right")+(st.cat==="All"?'<span aria-current="page">Shop</span>':'<a href="#shop">Shop</a>'+ic("chevron-right")+'<span aria-current="page">'+st.cat+"</span>");
+  $("#fDept").innerHTML=["All","Audio","Computing","Home","Living"].map(c=>{const n=filtered("cat").filter(p=>c==="All"||p.cat===c).length;return '<label class="opt"><input type="radio" name="dept" value="'+c+'"'+(st.cat===c?" checked":"")+"> "+(c==="All"?"All departments":c)+'<span class="n">'+n+"</span></label>"}).join("");
+  $("#fPrice").innerHTML=PRICES.map(r=>{const n=filtered("price").filter(p=>p.price>=r[2]&&p.price<r[3]).length;return '<label class="opt"><input type="radio" name="price" value="'+r[0]+'"'+(st.price===r[0]?" checked":"")+"> "+r[1]+'<span class="n">'+n+"</span></label>"}).join("");
+  $("#fStock").checked=st.stock;$("#fInstall").checked=st.install;$("#fSaved").checked=st.saved;
+  $("#nStock").textContent=filtered("stock").filter(p=>p.stock==="in").length;$("#nInstall").textContent=filtered("install").filter(p=>p.install).length;$("#nSaved").textContent=filtered("saved").filter(p=>saved.includes(p.id)).length;
+  let list=filtered();
+  if(st.sort==="low")list.sort((a,b)=>a.price-b.price);if(st.sort==="high")list.sort((a,b)=>b.price-a.price);if(st.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  const chips=[];if(st.q)chips.push(["q",'"'+st.q+'"']);if(st.price!=="any")chips.push(["price",PRICES.find(x=>x[0]===st.price)[1]]);if(st.stock)chips.push(["stock","In stock in Minna"]);if(st.install)chips.push(["install","Installation included"]);if(st.saved)chips.push(["saved","Saved only"]);
+  $("#chips").innerHTML=chips.map(c=>'<button class="chip" type="button" data-chip="'+c[0]+'" aria-label="Remove filter '+esc(c[1])+'">'+esc(c[1])+ic("x")+"</button>").join("")+(chips.length>1?'<button class="link" type="button" id="clearAll" style="border-bottom-color:var(--red-on-paper)">Clear all</button>':"");
+  $("#resline").textContent=list.length===P.length?"Showing all 16 pieces":"Showing "+list.length+" of 16 pieces";
+  $("#fDone").textContent="Show "+list.length+(list.length===1?" result":" results");
+  $("#shopGrid").innerHTML=list.length?list.map(card).join(""):'<div class="empty"><b>Nothing matches yet</b>'+(st.saved&&!saved.length?"Tap the heart on any piece to save it here.":"Try a wider price range, or clear a filter.")+'<br><button class="btn btn-dark" type="button" id="emptyClear">Clear filters</button></div>';
+}
+function clearFilters(){st.price="any";st.stock=st.install=st.saved=false;st.q="";$("#shopQ").value="";renderShop()}
+$("#filters").addEventListener("change",e=>{const t=e.target;if(t.name==="dept"){location.hash=t.value==="All"?"shop":"shop-"+t.value.toLowerCase();return}if(t.name==="price")st.price=t.value;if(t.id==="fStock")st.stock=t.checked;if(t.id==="fInstall")st.install=t.checked;if(t.id==="fSaved")st.saved=t.checked;renderShop()});
+$("#shopQ").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();renderShop()});
+$("#sort").addEventListener("change",e=>{st.sort=e.target.value;renderShop()});
+$("[data-view=shop]").addEventListener("click",e=>{const c=e.target.closest("[data-chip]");if(c){const k=c.dataset.chip;if(k==="q"){st.q="";$("#shopQ").value=""}else if(k==="price")st.price="any";else st[k]=false;renderShop();return}if(e.target.closest("#clearAll")||e.target.closest("#emptyClear"))clearFilters()});
+function sheet(on){$("#filters").classList.toggle("on",on);$("#scrim").classList.toggle("on",on);$("#fOpen").setAttribute("aria-expanded",on);if(on)$("#fClose").focus()}
+$("#fOpen").addEventListener("click",()=>sheet(true));$("#fClose").addEventListener("click",()=>sheet(false));$("#fDone").addEventListener("click",()=>sheet(false));$("#scrim").addEventListener("click",()=>sheet(false));
+
+/* ---------- product ---------- */
+let pd={id:null,fin:null,qty:1};
+function renderProduct(id){
+  const p=byId(id);pd={id,fin:p.fins[0]?p.fins[0][0]:null,qty:1};
+  document.title=p.name+", "+p.cat+" | ABBY Minna";
+  $("#pCrumbs").innerHTML='<a href="#home">Home</a>'+ic("chevron-right")+'<a href="#shop-'+p.cat.toLowerCase()+'">'+p.cat+"</a>"+ic("chevron-right")+'<span aria-current="page">'+p.name+"</span>";
+  const sv=saved.includes(p.id);
+  $("#pdp").innerHTML='<div class="gal"><img src="'+src(p)+'" alt="'+esc(p.alt)+'" width="900" height="900"><span class="note" id="pNote"'+(p.fins.length>1?"":" hidden")+'>Photo shows '+(p.fins[0]?p.fins[0][0]:"")+"</span></div>"
+   +'<div class="pinfo"><span class="code">Code '+p.sku+"</span><h1>"+p.name+'</h1><p class="lede">'+p.line+"</p>"
+   +'<div class="pprice"><span class="price">'+naira(p.price)+"</span><small>or "+naira(Math.ceil(p.price/3/100)*100)+" now and two more monthly parts</small></div>"
+   +'<span class="stock'+(p.stock==="in"?"":" later")+'">'+(p.stock==="in"?"In stock at the Minna showroom":"Ships to Minna in 3 to 5 days")+"</span>"
+   +(p.fins.length?'<p class="plabel">Finish <span id="pFin">'+p.fins[0][0]+'</span></p><div class="fins" role="group" aria-label="Finish">'+p.fins.map((f,i)=>'<button class="fin" type="button" data-pfin="'+esc(f[0])+'" aria-pressed="'+(i===0)+'"><span class="sw" style="background:'+f[1]+'"></span>'+f[0]+"</button>").join("")+"</div>":"")
+   +'<p class="plabel">Quantity</p><div class="qty"><button type="button" id="pDec" aria-label="One fewer" disabled>'+ic("minus")+'</button><output id="pQty" aria-live="polite">1</output><button type="button" id="pInc" aria-label="One more">'+ic("plus")+"</button></div>"
+   +'<div class="pbuy"><button class="btn btn-red" type="button" id="pAdd">'+ic("shopping-bag")+'Add to bag</button><button class="save" type="button" data-save="'+p.id+'" aria-pressed="'+sv+'" aria-label="Save '+p.name+'">'+ic("heart")+"</button></div>"
+   +'<button class="link pdp-ask" type="button" data-askabout="'+p.id+'">'+ic("message-circle")+"Ask ABBY about "+p.name+"</button>"
+   +'<div class="dbox"><div class="r">'+ic("truck")+'<div><label for="pArea">Deliver to</label><select class="sel" id="pArea">'+areaOptions(st.area)+'</select><p style="margin-top:var(--s2)" id="pEta"></p></div></div>'
+   +'<div class="r">'+ic(p.install?"wrench":"store")+"<p>"+(p.install?"<b>Installation included.</b> Two technicians set it up and take the packaging away.":"<b>Pick up free</b> at the Paiko Road showroom, ready in two hours.")+"</p></div>"
+   +'<div class="r">'+ic("shield-check")+"<p><b>Five-year warranty</b> and 100 nights to return it.</p></div></div></div>";
+  $("#pmore").innerHTML='<div><h2>About '+p.name+"</h2><p>"+p.desc+'</p><h2 style="margin-top:var(--s6)">In the box</h2><ul class="box">'+p.box.map(b=>"<li>"+ic("check")+esc(b)+"</li>").join("")+"</ul></div>"
+   +'<div><h2>Specifications</h2><table class="spec"><tbody>'+p.specs.map(s=>"<tr><th scope=\"row\">"+esc(s[0])+"</th><td>"+esc(s[1])+"</td></tr>").join("")+"</tbody></table></div>";
+  $("#related").innerHTML=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4).map(card).join("");
+  pEta();
+}
+function pEta(){const a=areaInfo(st.area),sub=byId(pd.id).price*pd.qty;$("#pEta").innerHTML="Arrives <b>"+esc(dayName(eta(st.area)))+"</b>. Delivery "+(sub>=a.free?"<b>free</b>":naira(a.fee))+"."}
+$("#pdp").addEventListener("click",e=>{
+  const f=e.target.closest("[data-pfin]");if(f){pd.fin=f.dataset.pfin;$$("[data-pfin]").forEach(b=>b.setAttribute("aria-pressed",b===f));$("#pFin").textContent=pd.fin;return}
+  if(e.target.closest("#pInc")){pd.qty=Math.min(9,pd.qty+1)}else if(e.target.closest("#pDec")){pd.qty=Math.max(1,pd.qty-1)}else if(e.target.closest("#pAdd")){addToBag(pd.id,pd.fin,pd.qty,e.target.closest("#pAdd"));return}else return;
+  $("#pQty").textContent=pd.qty;$("#pDec").disabled=pd.qty<=1;$("#pInc").disabled=pd.qty>=9;pEta()});
+$("#pdp").addEventListener("change",e=>{if(e.target.id==="pArea"){st.area=e.target.value;pEta()}});
+
+/* ---------- bag page ---------- */
+let lastRemoved=null;
+function renderBag(){
+  const t=totals(st.area,"deliver");
+  $("#bagIntro").textContent=t.count?t.count+(t.count===1?" piece, ":" pieces, ")+"kept for you in this browser.":"";
+  if(!bag.length){$("#bagwrap").innerHTML='<div class="empty" style="grid-column:1/-1"><b>Your bag is empty</b>Nothing in it yet. The collection is a good place to start.<br><a class="btn btn-dark" href="#shop" style="margin-top:var(--s4)">Browse the collection</a></div>';return}
+  const pct=Math.min(100,t.sub/t.a.free*100);
+  $("#bagwrap").innerHTML='<div><div class="lines">'+bag.map((l,i)=>{const p=byId(l.id);return '<div class="ln"><a href="#p-'+p.id+'" tabindex="-1" aria-hidden="true"><img src="'+src(p)+'" alt="" width="110" height="110"></a><div><h3><a href="#p-'+p.id+'">'+p.name+'</a></h3><p class="meta">'+p.cat+(l.fin?", "+esc(l.fin):"")+(p.install?", installation included":"")+'</p><div class="ctl"><div class="qty"><button type="button" data-dec="'+i+'" aria-label="One fewer '+p.name+'"'+(l.qty<=1?" disabled":"")+">"+ic("minus")+'</button><output aria-label="Quantity">'+l.qty+'</output><button type="button" data-inc="'+i+'" aria-label="One more '+p.name+'"'+(l.qty>=9?" disabled":"")+">"+ic("plus")+'</button></div><button class="rm" type="button" data-rm="'+i+'">'+ic("trash-2")+'Remove</button></div></div><div class="amt"><b class="price">'+naira(p.price*l.qty)+"</b>"+(l.qty>1?"<small>"+naira(p.price)+" each</small>":"")+"</div></div>"}).join("")+"</div>"
+   +'<p style="margin-top:var(--s5)"><a class="link" href="#shop">'+ic("arrow-left")+"Keep shopping</a></p></div>"
+   +'<aside class="sum"><h2>Summary</h2><div class="field"><label for="bagArea">Delivering to</label><select class="inp" id="bagArea">'+areaOptions(st.area)+'</select></div>'
+   +'<div class="prog">'+(t.sub>=t.a.free?"<b>Free delivery.</b> Your order is over "+naira(t.a.free)+".":"<b>"+naira(t.a.free-t.sub)+"</b> more for free delivery to "+esc(st.area)+".")+'<div class="tr"><div class="fl" style="width:'+pct+'%"></div></div></div>'
+   +'<div class="trow"><span>Subtotal</span><b>'+naira(t.sub)+'</b></div><div class="trow"><span>Delivery, arrives '+esc(dayName(eta(st.area)))+"</span><b>"+(t.del?naira(t.del):"Free")+'</b></div><div class="trow"><span>Installation</span><b>Included</b></div><div class="trow grand"><span>Total</span><span>'+naira(t.total)+"</span></div>"
+   +'<button class="btn btn-red" type="button" data-gocheckout>Go to checkout '+ic("arrow-right")+'</button><p class="fine">VAT included. Pick up from the showroom for free at checkout.</p></aside>';
+}
+$("#bagwrap").addEventListener("click",e=>{const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+  if(inc)bag[+inc.dataset.inc].qty=Math.min(9,bag[+inc.dataset.inc].qty+1);else if(dec)bag[+dec.dataset.dec].qty=Math.max(1,bag[+dec.dataset.dec].qty-1);
+  else if(rm){const i=+rm.dataset.rm;lastRemoved={l:bag[i],i};bag.splice(i,1);toast(byId(lastRemoved.l.id).name+" removed.",{label:"Undo",fn:()=>{bag.splice(Math.min(lastRemoved.i,bag.length),0,lastRemoved.l);saveBag();renderBag()}})}else return;
+  saveBag();renderBag();
+  const f=inc?'[data-inc="'+inc.dataset.inc+'"]':dec?'[data-dec="'+dec.dataset.dec+'"]':null;if(f){const b=$(f);if(b&&!b.disabled)b.focus()}});
+$("#bagwrap").addEventListener("change",e=>{if(e.target.id==="bagArea"){st.area=e.target.value;renderBag();$("#bagArea").focus()}});
+
+/* ---------- checkout ---------- */
+const F={name:$("#coName"),phone:$("#coPhone"),email:$("#coEmail"),area:$("#coArea"),addr:$("#coAddr"),landmark:$("#coLandmark"),day:$("#coDay"),notes:$("#coNotes")};
+F.area.innerHTML=areaOptions(st.area);
+if(details.name)F.name.value=details.name;if(details.phone)F.phone.value=details.phone;if(details.email)F.email.value=details.email;if(details.addr)F.addr.value=details.addr;if(details.landmark)F.landmark.value=details.landmark;
+const method=()=>$("#mPickup").checked?"pickup":"deliver";
+function dayOpts(){const pick=method()==="pickup";let d=pick?nextOpen(nowMinna()):eta(F.area.value);const out=[];while(out.length<5){if(d.getDay()!==0)out.push(new Date(d));d=addDays(d,1)}const was=F.day.value;F.day.innerHTML=out.map((x,i)=>'<option value="'+x.toDateString()+'">'+(i===0?"Earliest: ":"")+x.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+"</option>").join("");if([...F.day.options].some(o=>o.value===was))F.day.value=was}
+function coSum(){const t=totals(F.area.value,method());
+  $("#mDeliverFee").textContent=t.sub>=areaInfo(F.area.value).free?"Free":naira(areaInfo(F.area.value).fee);
+  $("#coAreaHint").textContent=areaInfo(F.area.value).when+".";
+  $("#addrBlock").hidden=method()==="pickup";
+  $("#coSum").innerHTML='<h2>Your order</h2><div class="mini">'+bag.map(l=>{const p=byId(l.id);return '<div><img src="'+src(p)+'" alt="" width="56" height="56"><span><b>'+p.name+"</b>"+(l.fin?esc(l.fin)+", ":"")+"qty "+l.qty+'</span><span class="price" style="font-size:var(--t-sm)">'+naira(p.price*l.qty)+"</span></div>"}).join("")+"</div>"
+   +'<div class="trow"><span>Subtotal</span><b>'+naira(t.sub)+'</b></div><div class="trow"><span>'+(method()==="pickup"?"Pick up, Paiko Road":"Delivery to "+esc(F.area.value))+"</span><b>"+(t.del?naira(t.del):"Free")+'</b></div><div class="trow"><span>Installation</span><b>Included</b></div><div class="trow grand"><span>Total</span><span>'+naira(t.total)+'</span></div><p class="fine" style="margin-top:var(--s3);font-size:12px;color:var(--mut-l)">Demo only: nothing is charged.</p>'}
+const rules={
+  name:v=>v.trim().length<3?"Enter your full name, so the driver knows who to ask for.":"",
+  phone:v=>{const d=v.replace(/\D/g,"");return !d?"Enter a phone number. We call to confirm before delivery.":(/^(0\d{10}|234\d{10})$/.test(d)?"":"That doesn't look like a Nigerian number. Use 11 digits, like 0803 000 0000.")},
+  email:v=>v.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?"Check the email address, or leave it empty.":"",
+  addr:v=>method()==="deliver"&&v.trim().length<6?"Enter the street and house number.":""
+};
+const map={name:F.name,phone:F.phone,email:F.email,addr:F.addr};
+function check(k){const el=map[k],msg=rules[k](el.value),er=$("#"+el.id+"-e");el.setAttribute("aria-invalid",!!msg);er.hidden=!msg;er.innerHTML=msg?ic("info")+esc(msg):"";if(msg)el.setAttribute("aria-describedby",er.id);else el.removeAttribute("aria-describedby");return msg}
+Object.keys(map).forEach(k=>{map[k].addEventListener("blur",()=>{if(map[k].value||map[k].getAttribute("aria-invalid")==="true")check(k)});map[k].addEventListener("input",()=>{if(map[k].getAttribute("aria-invalid")==="true")check(k)})});
+$("#coForm").addEventListener("change",e=>{if(e.target.name==="method"||e.target.id==="coArea"){if(e.target.id==="coArea")st.area=F.area.value;dayOpts();coSum()}});
+$("#coForm").addEventListener("submit",e=>{e.preventDefault();
+  const errs=Object.keys(map).map(k=>[k,check(k)]).filter(x=>x[1]);
+  if(errs.length){$("#errlist").innerHTML=errs.map(x=>'<li><a href="#'+map[x[0]].id+'" data-focus="'+map[x[0]].id+'">'+esc(x[1])+"</a></li>").join("");$("#errsum").hidden=false;$("#errsum").focus();return}
+  $("#errsum").hidden=true;
+  const b=$("#placeBtn");b.setAttribute("aria-busy","true");b.innerHTML='<span class="spin" aria-hidden="true"></span>Placing your order…';
+  setTimeout(()=>{const t=totals(F.area.value,method());const ref="AB-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    const pay=$("input[name=pay]:checked").value;
+    const o={ref,at:Date.now(),name:F.name.value.trim(),phone:F.phone.value.trim(),method:method(),area:F.area.value,addr:F.addr.value.trim(),landmark:F.landmark.value.trim(),day:F.day.value,pay,lines:bag.map(l=>({id:l.id,fin:l.fin,qty:l.qty,price:byId(l.id).price})),sub:t.sub,del:t.del,total:t.total};
+    orders.unshift(o);store.set("orders",orders);
+    details={name:o.name,phone:o.phone,email:F.email.value.trim(),area:o.area,addr:o.addr,landmark:o.landmark};store.set("details",details);
+    bag=[];saveBag();b.removeAttribute("aria-busy");b.textContent="Place demo order";F.notes.value="";
+    location.hash="order-"+ref},900)});
+$("#errsum").addEventListener("click",e=>{const a=e.target.closest("[data-focus]");if(a){e.preventDefault();$("#"+a.dataset.focus).focus()}});
+function renderCheckout(){if(!bag.length){location.replace("#bag");return}F.area.value=st.area;dayOpts();coSum()}
+
+/* ---------- order ---------- */
+const PAY={door:"Pay on delivery",transfer:"Bank transfer after we call",parts:"Pay in 3 parts"};
+function renderOrder(ref){const o=orders.find(x=>x.ref===ref);if(!o){show("lost");return}
+  const first=esc(o.name.split(" ")[0]),day=new Date(o.day);
+  $("#orderBody").innerHTML='<div class="done-head">'+ic("circle-check")+'<div><span class="code">Order '+o.ref+'</span><h1 style="font-size:clamp(36px,5vw,64px);text-transform:uppercase;margin:var(--s2) 0">Thank you, '+first+'.</h1><p style="color:var(--mut-l);max-width:56ch">We\'ll call '+esc(o.phone)+" within the hour to confirm. "+(o.method==="pickup"?"Then your order waits for you at the Paiko Road showroom.":"Then two technicians bring it to "+esc(o.area)+" on "+esc(day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+".")+"</p></div></div>"
+   +'<ol class="steps"><li class="past"><b>Placed</b>Just now</li><li class="now"><b>Confirmed by phone</b>Within the hour</li><li><b>'+(o.method==="pickup"?"Ready to collect":"On the way")+"</b>"+esc(day.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))+"</li><li><b>"+(o.method==="pickup"?"Collected":"Installed")+"</b>"+(o.method==="pickup"?"At the showroom":"Same visit")+"</li></ol>"
+   +'<div class="bagwrap" style="padding-bottom:0"><div><table class="otbl stack"><thead><tr><th>Piece</th><th>Qty</th><th class="r">Amount</th></tr></thead><tbody>'+o.lines.map(l=>{const p=byId(l.id);return "<tr><td>"+p.name+(l.fin?", "+esc(l.fin):"")+"</td><td>"+l.qty+'</td><td class="r">'+naira(l.price*l.qty)+"</td></tr>"}).join("")+'</tbody></table>'
+   +'<p style="margin-top:var(--s5);display:flex;gap:var(--s3);flex-wrap:wrap"><button class="btn btn-dark" type="button" id="copyO">'+ic("copy")+'Copy order summary</button><a class="btn btn-line" href="#shop">Keep shopping</a></p></div>'
+   +'<aside class="sum"><h2>Summary</h2><div class="trow"><span>Subtotal</span><b>'+naira(o.sub)+'</b></div><div class="trow"><span>'+(o.method==="pickup"?"Pick up":"Delivery")+"</span><b>"+(o.del?naira(o.del):"Free")+'</b></div><div class="trow grand"><span>Total</span><span>'+naira(o.total)+'</span></div><div class="trow"><span>Payment</span><b>'+PAY[o.pay]+'</b></div><p class="fine">Demo order: nothing was charged and no message was sent.</p></aside></div>';
+  $("#copyO").addEventListener("click",function(){const txt="ABBY order "+o.ref+"\n"+o.lines.map(l=>byId(l.id).name+(l.fin?" ("+l.fin+")":"")+" x"+l.qty+": "+naira(l.price*l.qty)).join("\n")+"\nDelivery: "+(o.del?naira(o.del):"Free")+"\nTotal: "+naira(o.total)+"\n"+(o.method==="pickup"?"Pick up at Paiko Road showroom, Minna":"Deliver to "+o.area+", Minna");const btn=this;const ok=()=>{btn.innerHTML=ic("check")+"Copied";setTimeout(()=>{btn.innerHTML=ic("copy")+"Copy order summary"},1800)};try{navigator.clipboard.writeText(txt).then(ok,()=>toast("Copying isn't allowed here. Select the table to copy it."))}catch(e){toast("Copying isn't allowed here. Select the table to copy it.")}});
+}
+
+/* ---------- account ---------- */
+function renderAccount(){
+  $$(".anav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===st.acctTab));
+  const ap=$("#apanel");ap.setAttribute("aria-labelledby",{orders:"tOrders",saved:"tSaved",addr:"tAddr"}[st.acctTab]);
+  if(st.acctTab==="orders")ap.innerHTML="<h2>Orders</h2>"+(orders.length?'<table class="otbl stack"><thead><tr><th>Order</th><th>Placed</th><th>Pieces</th><th>Status</th><th class="r">Total</th></tr></thead><tbody>'+orders.map(o=>'<tr><td><a href="#order-'+o.ref+'">'+o.ref+"</a></td><td>"+new Date(o.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+"</td><td>"+o.lines.map(l=>byId(l.id).name).join(", ")+"</td><td>Awaiting call</td><td class=\"r\">"+naira(o.total)+"</td></tr>").join("")+"</tbody></table>":'<div class="empty"><b>No orders yet</b>Orders you place in this demo show up here, with their status.<br><a class="btn btn-dark" href="#shop" style="margin-top:var(--s4)">Browse the collection</a></div>');
+  if(st.acctTab==="saved")ap.innerHTML="<h2>Saved</h2>"+(saved.length?'<div class="grid">'+saved.map(id=>card(byId(id))).join("")+"</div>":'<div class="empty"><b>Nothing saved</b>Tap the heart on any piece to keep it here.</div>');
+  if(st.acctTab==="addr")ap.innerHTML="<h2>Delivery details</h2>"+(details.name?'<div class="card-plain"><b>'+esc(details.name)+"</b><p>"+esc(details.phone)+(details.email?"<br>"+esc(details.email):"")+"</p><p style=\"margin-top:var(--s3)\">"+esc(details.addr||"")+(details.addr?"<br>":"")+esc(details.area)+", Minna"+(details.landmark?"<br>Near "+esc(details.landmark):"")+'</p><p style="margin-top:var(--s4)"><button class="link" type="button" id="forget" style="border-bottom-color:var(--red-on-paper)">Forget these details</button></p></div>':'<div class="empty"><b>Nothing saved yet</b>Your name, phone and address are filled in for you next time, after your first order.</div>');
+  const fg=$("#forget");if(fg)fg.addEventListener("click",()=>{details={};store.set("details",{});renderAccount();toast("Delivery details forgotten.")});
+}
+$(".anav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){st.acctTab=b.dataset.tab;renderAccount();b.focus()}});
+$(".anav").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"&&e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;const tabs=["orders","saved","addr"];let i=tabs.indexOf(st.acctTab)+(e.key==="ArrowRight"||e.key==="ArrowDown"?1:-1);st.acctTab=tabs[(i+3)%3];renderAccount();$('[data-tab="'+st.acctTab+'"]').focus();e.preventDefault()});
+
+/* ---------- saved + help ---------- */
+function renderSaved(){$("#savedGrid").innerHTML=saved.length?saved.map(id=>card(byId(id))).join(""):'<div class="empty"><b>Nothing saved yet</b>Tap the heart on any piece and it waits for you here.<br><a class="btn btn-dark" href="#shop" style="margin-top:var(--s4)">Browse the collection</a></div>'}
+$("#areaTbl tbody").innerHTML=AREAS.map(a=>a.list.map(n=>"<tr><td>"+n+(a.g==="Minna"?", Minna":a.g==="FCT"?"":", Niger State")+"</td><td>"+a.when+'</td><td class="r">'+naira(a.fee)+(a.free<Infinity?", free over "+naira(a.free):"")+"</td></tr>").join("")).join("")+'<tr><td>Pick up, Paiko Road showroom</td><td>Two hours after we confirm</td><td class="r">Free</td></tr>';
+
+/* ---------- newsletter (demo) ---------- */
+$("#news").addEventListener("submit",e=>{e.preventDefault();const v=$("#newsPhone").value.replace(/\D/g,"");if(!/^(0\d{10}|234\d{10})$/.test(v)){toast("Enter an 11-digit phone number, like 0803 000 0000.");$("#newsPhone").focus();return}$("#newsPhone").value="";toast("Noted. In the live store, new arrivals come by WhatsApp; this demo sends nothing.")});
+
+/* ---------- pairings ---------- */
+const PAIR={
+ glacier:[["ritual","Cold milk and coffee beans keep best in GLACIER; RITUAL turns them into the morning."],["ember","Cook the week's shopping you keep cold."],["current","One installation visit for the kitchen and the laundry."]],
+ current:[["glacier","Same technicians, same visit, one delivery fee."],["orbit","Clean clothes, then clean floors without lifting a finger."]],
+ ember:[["glacier","What EMBER cooks, GLACIER keeps."],["ritual","Finish dinner with a proper coffee."]],
+ ritual:[["glacier","Milk for the flat white stays at a steady 3 °C."],["ember","The rest of a quiet kitchen."]],
+ vista:[["resonate","Links to VISTA for film sound, no cables."],["stillair","Keeps the air clear through long harmattan film nights."],["zephyr","A cool room makes a long film easier."]],
+ zephyr:[["stillair","Cool air and clean air in the same room."],["orbit","Keeps the dust down so the AC filter stays clean longer."]],
+ stillair:[["zephyr","Cool the room while STILLAIR cleans it."],["orbit","Catches the dust that settles on the floor."]],
+ orbit:[["stillair","Clean floors and clean air together."],["current","Two chores off the list."]],
+ resonate:[["vista","Pair it with VISTA and it becomes the film speaker."],["resonate","A second RESONATE plays in stereo."]],
+ slab:[["cadence","A full-size typing feel at your desk."],["silence","Quiet for deep work on a busy street."],["canvas","Draw and take notes beside your laptop."]],
+ monolith:[["murmur","Pairs instantly with MONOLITH for calls."],["pulse","Notifications on your wrist, phone in your bag."]],
+ canvas:[["slab","Sketch on CANVAS, finish on SLAB."],["cadence","Turns the tablet into a writing machine."]],
+ cadence:[["slab","Switches between SLAB and your phone with one key."],["silence","For long writing sessions."]],
+ silence:[["slab","The desk set: think, write, disappear."],["murmur","Earbuds for when over-ear is too much."]],
+ murmur:[["monolith","Calls stay clear on a busy road."],["pulse","Run with music and track your heart."]],
+ pulse:[["monolith","Answer calls from your wrist."],["murmur","Music on runs, phone left at home."]]
+};
+function pairsFor(lines){const inBag=new Set(lines.map(l=>l.id)),score={},why={};
+  lines.forEach(l=>(PAIR[l.id]||[]).forEach(([id,r],i)=>{if(inBag.has(id)&&id!==l.id)return;if(id===l.id&&id!=="resonate")return;score[id]=(score[id]||0)+3-i;if(!why[id])why[id]=r}));
+  return Object.keys(score).sort((a,b)=>score[b]-score[a]).slice(0,3).map(id=>({p:byId(id),why:why[id]}))}
+
+/* ---------- advisor ---------- */
+const AV={sample:null,dict:null,live:"unknown",busy:false,hist:[],lastIds:[],listening:false,rec:null};
+(async()=>{try{if(window.claude&&claude.use){AV.sample=await claude.use("sample");AV.dict=await claude.use("dictation")}}catch(e){}
+  advMode();setupMic()})();
+function advMode(){const m=$("#advMode");if(AV.live==="on"){m.textContent="Live answers from ABBY's advisor";m.className="live"}else if(AV.sample&&AV.live!=="off"){m.textContent="Live answers once you allow them";m.className=""}else{m.textContent="Demo answers from ABBY's catalogue";m.className=""}}
+function openAdv(){$("#adv").classList.add("on");$("#fab").setAttribute("aria-expanded","true");if(!$("#advLog").children.length)greet();setTimeout(()=>$("#advIn").focus(),60)}
+function closeAdv(){if(AV.listening)stopMic();$("#adv").classList.remove("on");$("#fab").setAttribute("aria-expanded","false");$("#fab").focus({preventScroll:true})}
+$("#fab").addEventListener("click",openAdv);$("#advClose").addEventListener("click",closeAdv);
+function greet(){const h=nowMinna().getHours(),g=h<12?"Good morning":h<16?"Good afternoon":"Good evening";
+  aMsg(g+". I'm ABBY's advisor. Tell me who you're shopping for and your budget, ask what your inverter can carry, or ask me to compare two pieces. Type, or tap the mic and talk.",[],["A birthday gift under ₦300,000","What can a 3.5 kVA inverter run?","Which AC for a big sitting room?","Set up a home office"])}
+function uMsg(t){const d=document.createElement("div");d.className="msg-u";d.textContent=t;$("#advLog").appendChild(d);scrollLog()}
+function aMsg(text,ids,chips){const d=document.createElement("div");d.className="msg-a";d.innerHTML='<p class="say"></p><div class="recs"></div><div class="acts2"></div>';d.querySelector(".say").textContent=text||"";$("#advLog").appendChild(d);if(ids&&ids.length)recs(d,ids);if(chips&&chips.length)sugs(d,chips);scrollLog();return d}
+function recs(d,ids){const box=d.querySelector(".recs");ids.filter(byId).forEach(id=>{if(box.querySelector('[data-aadd="'+id+'"]'))return;const p=byId(id);const r=document.createElement("div");r.className="rec";r.innerHTML='<img src="'+src(p)+'" alt="" width="56" height="56"><a href="#p-'+p.id+'" data-advnav><b>'+p.name+"</b><small>"+naira(p.price)+", "+(p.stock==="in"?"in stock in Minna":"3–5 days")+'</small></a><button class="addb" type="button" data-aadd="'+p.id+'" aria-label="Add '+p.name+' to bag">'+ic("plus")+"Add</button>";box.appendChild(r)});AV.lastIds=ids.slice();scrollLog()}
+function sugs(d,chips){d.querySelector(".acts2").innerHTML=chips.map(c=>'<button class="sug" type="button" data-sug="'+esc(c)+'">'+esc(c)+"</button>").join("")}
+function scrollLog(){const l=$("#advLog");l.scrollTop=l.scrollHeight}
+$("#advLog").addEventListener("click",e=>{
+  const a=e.target.closest("[data-aadd]");if(a){const p=byId(a.dataset.aadd);addToBag(p.id,null,1,null,true);a.classList.add("done");a.innerHTML=ic("check")+"Added";if(cur==="bag")renderBag();return}
+  const s=e.target.closest("[data-sug]");if(s){if(s.dataset.sug==="Go to checkout"){location.hash="bag";setTimeout(goCheckout,60);return}if(s.dataset.sug==="View my bag"){location.hash="bag";return}ask(s.dataset.sug);return}
+  if(e.target.closest("[data-advnav]")&&innerWidth<760)closeAdv()});
+const inp=$("#advIn");
+inp.addEventListener("input",()=>{inp.style.height="auto";inp.style.height=Math.min(140,inp.scrollHeight)+"px"});
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#advForm").requestSubmit()}});
+$("#advForm").addEventListener("submit",e=>{e.preventDefault();const t=inp.value.trim();if(!t||AV.busy)return;inp.value="";inp.style.height="";ask(t)});
+
+/* voice */
+function setupMic(){const m=$("#mic");const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(AV.dict||SR)m.hidden=false;
+  if(AV.dict){AV.dict.onPartial(({text})=>{inp.value=(AV.base||"")+text});AV.dict.onFinal(({text})=>{AV.base=(AV.base||"")+text+" ";inp.value=AV.base});AV.dict.onState(({state})=>{if(state==="listening")micUI(true);else if(AV.listening){micUI(false);sendSpoken()}})}}
+function micUI(on){AV.listening=on;$("#mic").setAttribute("aria-pressed",on);$("#mic").innerHTML=ic(on?"square":"mic");$("#mic").setAttribute("aria-label",on?"Stop and send":"Speak your question");$("#listen").classList.toggle("on",on)}
+function sendSpoken(){const t=inp.value.trim();AV.base="";if(t&&!AV.busy){inp.value="";ask(t)}}
+function stopMic(){if(AV.dict)AV.dict.stop().catch(()=>{});else if(AV.rec)try{AV.rec.stop()}catch(e){}}
+$("#mic").addEventListener("click",()=>{
+  if(AV.listening){stopMic();return}
+  AV.base=inp.value?inp.value.trim()+" ":"";
+  if(AV.dict){AV.dict.start().catch(err=>{micUI(false);if(err&&err.code==="not_granted"){$("#mic").hidden=true;toast("Voice is off for this page. You can still type.")}else toast("Couldn't start the microphone. Try again, or type your question.")});return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  const r=new SR();AV.rec=r;r.lang="en-NG";r.interimResults=true;r.continuous=false;
+  r.onresult=ev=>{let t="";for(const res of ev.results)t+=res[0].transcript;inp.value=AV.base+t};
+  r.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="audio-capture"){$("#mic").hidden=true;toast("Voice isn't available here. You can still type.")}};
+  r.onend=()=>{micUI(false);sendSpoken()};
+  try{r.start();micUI(true)}catch(e){micUI(false)}});
+
+/* scripted brain: always works, no network */
+const KW=[[/\b(fridges?|refrigerators?|freezers?)\b/,"glacier"],[/\b(tvs?|televisions?|telly|cinema|movies?|films?)\b/,"vista"],[/\b(ac|a\.c|air ?con\w*|cooling|too hot|heat)\b/,"zephyr"],[/\b(washers?|washing|laundry|clothes)\b/,"current"],[/\b(laptops?|computers?|notebooks?)\b/,"slab"],[/\b(phones?|smartphones?|mobile)\b/,"monolith"],[/\b(headphones?|over-ear)\b/,"silence"],[/\b(earbuds?|earpiece|airpods?|in-ear)\b/,"murmur"],[/\b(speakers?|music|sound system)\b/,"resonate"],[/\b(coffee|espresso|latte)\b/,"ritual"],[/\b(ovens?|bake|baking|roast)\b/,"ember"],[/\b(purifiers?|dust|harmattan|allerg\w*|air quality)\b/,"stillair"],[/\b(vacuums?|sweep\w*|robots?|mop)\b/,"orbit"],[/\b(keyboards?|typing)\b/,"cadence"],[/\b(watch|watches|smartwatch|fitness|steps)\b/,"pulse"],[/\b(tablets?|drawing|draw|sketch|stylus)\b/,"canvas"]];
+function budgetOf(t){const m=t.match(/(?:under|below|less than|budget(?: of| is)?|max(?:imum)?|within|around|about|up to|not more than)\s*(?:₦|n|ngn)?\s*([\d][\d.,]*)\s*(k|m|million|thousand)?/)||t.match(/₦\s*([\d][\d.,]*)\s*(k|m|million|thousand)?/)||t.match(/\b([\d][\d.,]*)\s*(k|m|million)\b/);if(!m)return null;let v=parseFloat(m[1].replace(/,/g,""));const u=m[2];if(u==="k"||u==="thousand")v*=1e3;else if(u==="m"||u==="million")v*=1e6;else if(v<1000)v*=1e3;return v>=1000?v:null}
+const GIFT_POOL=["pulse","murmur","silence","resonate","cadence","stillair","ritual","canvas","monolith","slab"];
+const WHO=[[/\b(dad|father|husband|uncle|boss|him|brother|grandpa)\b/,["silence","pulse","ritual","resonate"],"him"],[/\b(mum|mom|mother|wife|aunt|her|sister|grandma)\b/,["ritual","stillair","pulse","resonate"],"her"],[/\b(student|son|daughter|kid|child|teen\w*|nephew|niece)\b/,["murmur","cadence","canvas","pulse"],"them"],[/\b(friend|colleague|partner|someone)\b/,["murmur","pulse","resonate","silence"],"them"]];
+function brain(raw){const t=raw.toLowerCase(),names=P.filter(p=>new RegExp("\\b"+p.name.toLowerCase()+"\\b").test(t)).map(p=>p.id),budget=budgetOf(t);
+  const fit=ids=>budget?ids.filter(id=>byId(id).price<=budget):ids;
+  if(/\b(check ?out|pay now|place (the |my )?order|go to (my )?bag)\b/.test(t)){if(!bag.length)return{text:"Your bag is empty for now. Tell me what you're looking for and I'll find it.",chips:["A birthday gift under ₦300,000","Show me fridges"]};const n=bag.reduce((s,l)=>s+l.qty,0);return{text:"Your bag has "+n+(n===1?" piece":" pieces")+". I'll check what goes well with "+(n===1?"it":"them")+", then take you to checkout.",go:"checkout"}}
+  if(/\b(add|buy|i'?ll take|i will take|get (me|it|this)|put (it|this|that)|order (it|this|that))\b/.test(t)){const ids=names.length?names:AV.lastIds.slice(0,1);if(!ids.length)return{text:"Which piece should I add? Name it, like GLACIER or SILENCE, or ask me to find something first."};ids.forEach(id=>addToBag(id,null,1,null,true));return{text:"Done. "+ids.map(id=>byId(id).name).join(" and ")+(ids.length>1?" are":" is")+" in your bag. When you're ready, I'll show you what pairs well before checkout.",chips:["Go to checkout","What goes well with "+byId(ids[0]).name+"?"]}}
+  if(names.length>=2||(/\b(compare|vs|versus|difference|better)\b/.test(t)&&names.length===2)){const[a,b]=names.slice(0,2).map(byId);const d=Math.abs(a.price-b.price),hi=a.price>=b.price?a:b;return{text:a.name+" is "+naira(a.price)+" and "+b.name+" is "+naira(b.price)+", so "+hi.name+" costs "+naira(d)+" more.\n\n"+a.name+": "+a.specs.slice(0,2).map(s=>s[0].toLowerCase()+" "+(/^[A-Z][a-z]/.test(s[1])?s[1].charAt(0).toLowerCase()+s[1].slice(1):s[1])).join(", ")+".\n"+b.name+": "+b.specs.slice(0,2).map(s=>s[0].toLowerCase()+" "+(/^[A-Z][a-z]/.test(s[1])?s[1].charAt(0).toLowerCase()+s[1].slice(1):s[1])).join(", ")+".\n\n"+(a.cat===b.cat?"Both are "+a.cat.toLowerCase()+" pieces, so pick on what you'll use daily.":"They do different jobs, so many people take both."),ids:[a.id,b.id]}}
+  if(/\b(gift|birthday|present|anniversary|surprise|christmas|valentine|wedding|graduation)\b/.test(t)||/\bfor my\b/.test(t)){let pref=["pulse","murmur","resonate","silence"],who=null;for(const w of WHO)if(w[0].test(t)){pref=w[1];who=w[2];break}
+    const order=[...new Set([...pref,...GIFT_POOL])];let ids=fit(order).slice(0,3);
+    if(!ids.length)return{text:"Nothing in the collection is under "+naira(budget)+" yet. The closest is MURMUR at "+naira(byId("murmur").price)+", earbuds that suit almost anyone.",ids:["murmur"]};
+    return{text:(who?"For "+who+(budget?", under "+naira(budget):"")+", ":budget?"Under "+naira(budget)+", ":"")+(who||budget?"I'd":"I'd")+" look at these. "+byId(ids[0]).name+" is the one people are happiest to unwrap: "+byId(ids[0]).line.charAt(0).toLowerCase()+byId(ids[0]).line.slice(1)+" We can deliver in Minna the same day if you order by 2 pm.",ids,chips:["Add "+byId(ids[0]).name,"Something cheaper"]}}
+  if(/\b(inverter|kva|generator|nepa|phcn|power cut|no light|solar|voltage|surge)\b/.test(t)){const k=(t.match(/([\d.]+)\s*kva/)||[])[1];let s="Everything here runs on 220 to 240 V. ";if(k&&+k<3.5)s+="On "+k+" kVA, keep to the small pieces: STILLAIR, RITUAL one at a time, and all the computing and audio. ";else if(k&&+k<5)s+="On "+k+" kVA you can run CURRENT, RITUAL, STILLAIR and the small pieces comfortably, one big machine at a time. ";else if(k)s+="On "+k+" kVA you can also run ZEPHYR, the 2 HP AC. ";else s+="CURRENT runs on a 3.5 kVA inverter, ZEPHYR needs about 5 kVA. ";return{text:s+"GLACIER holds its cold for up to eight hours with the doors shut and has a voltage guard for when power returns.",ids:["glacier","current","zephyr"]}}
+  if(/\b(deliver\w*|minna|bosso|tunga|chanchaga|maitumbi|kpakungu|suleja|bida|abuja|install\w*|pick ?up|showroom|open|hours|location|where)\b/.test(t)){const a=AREAS[0].list.find(n=>t.includes(n.toLowerCase()))||AREAS[1].list.find(n=>t.includes(n.toLowerCase()))||"Bosso";const ai=areaInfo(a);return{text:"To "+a+": "+ai.when.toLowerCase()+", "+naira(ai.fee)+" or free over "+naira(ai.free)+". Large machines come with two technicians who install them and take the packaging. You can also pick up free at the Paiko Road showroom, open Monday to Saturday."}}
+  if(/\b(office|desk|work from home|wfh|study|remote work)\b/.test(t))return{text:"For a home office: SLAB to think on, CADENCE to write with, SILENCE to shut the street out. Together "+naira(["slab","cadence","silence"].reduce((s,i)=>s+byId(i).price,0))+".",ids:fit(["slab","cadence","silence"]).length?fit(["slab","cadence","silence"]):["slab","cadence","silence"]};
+  if(/\b(kitchen|cook\w*)\b/.test(t))return{text:"For the kitchen: GLACIER keeps the week, EMBER cooks it, RITUAL starts the morning. One installation visit for all three.",ids:["glacier","ember","ritual"]};
+  if(/\b(living|sitting|parlou?r|lounge)\b/.test(t)&&!/\bac\b/.test(t))return{text:"For the sitting room: VISTA for films, RESONATE for sound, STILLAIR for clean air in harmattan. If it gets hot, ZEPHYR cools it at 19 dB.",ids:["vista","resonate","stillair"]};
+  if(names.length===1){const p=byId(names[0]),pr=(PAIR[p.id]||[]).map(x=>x[0]).filter(id=>id!==p.id).slice(0,2);return{text:p.name+", "+naira(p.price)+". "+p.desc+(pr.length?"\n\nIt goes well with "+pr.map(id=>byId(id).name).join(" and ")+".":""),ids:[p.id,...pr],chips:["Add "+p.name]}}
+  const hits=[...new Set(KW.filter(k=>k[0].test(t)).map(k=>k[1]))];
+  if(/\b(big|large)\b/.test(t)&&hits.includes("zephyr"))return{text:"ZEPHYR is a 2 HP inverter split unit, sized for a large sitting room up to about 30 m². It cools fast, then holds the room on very little power, and runs on a 5 kVA inverter. Installation is included.",ids:["zephyr","stillair"]};
+  if(hits.length){const ids=fit(hits);if(!ids.length)return{text:"The "+byId(hits[0]).name+" is "+naira(byId(hits[0]).price)+", above "+naira(budget)+". I don't have one in that budget yet.",ids:[hits[0]]};return{text:ids.length===1?byId(ids[0]).name+", "+naira(byId(ids[0]).price)+". "+byId(ids[0]).line:"Here's what fits"+(budget?" under "+naira(budget):"")+".",ids,chips:["What goes well with "+byId(ids[0]).name+"?"]}}
+  if(/\b(cheaper|less|lower)\b/.test(t)&&AV.lastIds.length){const top=Math.min(...AV.lastIds.map(i=>byId(i).price));const ids=P.filter(p=>p.price<top).sort((a,b)=>b.price-a.price).slice(0,3).map(p=>p.id);return ids.length?{text:"Here are a few for less.",ids}:{text:"Those are already our most affordable pieces."}}
+  if(budget){const ids=P.filter(p=>p.price<=budget).sort((a,b)=>b.price-a.price).slice(0,3).map(p=>p.id);return ids.length?{text:"Under "+naira(budget)+", these are the strongest pieces.",ids}:{text:"Nothing is under "+naira(budget)+" yet. MURMUR at "+naira(byId("murmur").price)+" is the most affordable piece."}}
+  if(/^(hi|hello|hey|good (morning|afternoon|evening)|sannu|barka)/.test(t))return{text:"Hello, and welcome. What are you shopping for today?",chips:["A birthday gift under ₦300,000","Set up a home office"]};
+  if(/\b(thank|thanks|nagode)\b/.test(t))return{text:"You're welcome. I'm here if anything else comes up."};
+  return{text:"I can find a gift for someone, compare two pieces, tell you what your inverter can carry, set up a room, or add things to your bag. What would help?",chips:["A birthday gift under ₦300,000","Compare SLAB and CANVAS","What can a 3.5 kVA inverter run?"]}}
+
+/* live answers through Claude, when the viewer allows it */
+function catalogText(){return P.map(p=>p.id+" | "+p.name+" | "+p.cat+" | "+p.price+" naira | "+p.line+" | "+p.specs.map(s=>s[0]+": "+s[1]).join("; ")+" | "+(p.stock==="in"?"in stock in Minna":"ships in 3-5 days")+(p.install?" | installation included":"")).join("\n")}
+function context(){const where=cur==="product"&&pd.id?"product page for "+byId(pd.id).name:cur;return "Shopper is on: "+where+". Bag: "+(bag.length?bag.map(l=>byId(l.id).name+" x"+l.qty).join(", "):"empty")+"."}
+const RULES="You are ABBY's in-store advisor. ABBY is a household electronics store in Minna, Niger State, Nigeria, with a showroom on Paiko Road (open Mon-Fri 9am-7pm, Sat 10am-6pm). Delivery in Minna is same day if ordered by 2pm, N4,000, free over N500,000; Niger State towns 2-3 days N12,000; Abuja 2 days N15,000. Large machines are installed free. 5-year warranty, 100-night returns. Pay on delivery, bank transfer or 3 parts.\nRecommend ONLY products from this catalogue, by their names. Prices are in naira; write them like ₦685,000. Never invent products, discounts, stock or reviews. Keep answers under 70 words, warm and plain, in plain text with no markdown, no lists of more than 3 items, no emoji. When you recommend products, call show_products with their ids. Only call add_to_bag when the shopper clearly asks to add or buy. Never ask for card details, passwords or personal data. If asked about something unrelated to shopping here, answer briefly and steer back.\nCATALOGUE (id | name | department | price | summary | specs | stock):\n";
+async function live(q,el){const say=el.querySelector(".say");const msgs=AV.hist.slice(-10);
+  const prompt=RULES+catalogText()+"\n\n"+context()+"\n\nConversation so far:\n"+(msgs.map(m=>(m.r==="u"?"Shopper: ":"ABBY: ")+m.t).join("\n")||"(none)")+"\n\nShopper: "+q+"\nABBY:";
+  const tools=[
+   {name:"show_products",description:"Show product cards to the shopper. Use for every product you recommend.",inputSchema:{type:"object",properties:{ids:{type:"array",items:{type:"string"},description:"Product ids from the catalogue"}},required:["ids"]},execute:({ids})=>{const ok=(ids||[]).filter(byId).slice(0,4);recs(el,ok);return{shown:ok}}},
+   {name:"add_to_bag",description:"Add a product to the shopper's bag. Only when they ask to add or buy.",inputSchema:{type:"object",properties:{id:{type:"string"},qty:{type:"integer",minimum:1,maximum:9}},required:["id"]},execute:({id,qty})=>{if(!byId(id))throw new Error("unknown product");addToBag(id,null,Math.min(9,Math.max(1,qty||1)),null,true);if(cur==="bag")renderBag();return{added:byId(id).name,bagItems:bag.reduce((s,l)=>s+l.qty,0)}}},
+   {name:"go_to_checkout",description:"Take the shopper to checkout when they ask to check out or pay.",inputSchema:{type:"object",properties:{}},execute:()=>{setTimeout(()=>{location.hash="bag";setTimeout(goCheckout,80)},600);return{ok:true}}}
+  ];
+  const res=await AV.sample(prompt,{tools,cache:false,modelTier:"default",onText:({text})=>{say.textContent=text.replace(/\*\*/g,"");scrollLog()}});
+  const txt=(res.text||"").replace(/\*\*/g,"").trim();say.textContent=txt;return txt}
+
+async function ask(q){if(AV.busy)return;AV.busy=true;$("#advSend").disabled=true;uMsg(q);$$("#advLog .acts2").forEach(a=>a.innerHTML="");
+  let m=q.match(/^add (.+)$/i);
+  const el=aMsg("",[],[]);let answer="";
+  if(AV.sample&&AV.live!=="off"&&!m){
+    try{answer=await live(q,el);AV.live="on"}
+    catch(err){const c=err&&err.code;if(c==="not_granted"){AV.live="off"}else if(c==="rate_limited"){toast("Live answers are busy. Using demo answers for now.")}else AV.live=AV.live==="on"?"on":"off";answer=""}
+    advMode()}
+  if(!answer){const r=brain(q);el.querySelector(".say").textContent=r.text;if(r.ids&&r.ids.length)recs(el,r.ids);if(r.chips)sugs(el,r.chips);answer=r.text;if(r.go==="checkout")setTimeout(()=>{location.hash="bag";setTimeout(goCheckout,80)},700)}
+  AV.hist.push({r:"u",t:q},{r:"a",t:answer});
+  counts();AV.busy=false;$("#advSend").disabled=false;scrollLog()}
+
+/* ---------- goes well with, at checkout ---------- */
+function goCheckout(){if(!bag.length){location.hash="bag";return}
+  const pr=pairsFor(bag);if(!pr.length){location.hash="checkout";return}
+  const names=bag.map(l=>byId(l.id).name);
+  $("#pairWhy").textContent="Before you pay, these work well with "+(names.length>2?names.slice(0,2).join(", ")+" and the rest":names.join(" and "))+". Add any in one tap; they come in the same delivery.";
+  $("#plist").innerHTML=pr.map(x=>'<div class="pitem"><img src="'+src(x.p)+'" alt="" width="88" height="88"><div><b>'+x.p.name+"</b><p>"+esc(x.why)+'</p><span class="price">'+naira(x.p.price)+'</span></div><button class="add" type="button" data-padd="'+x.p.id+'" aria-label="Add '+x.p.name+' to bag">'+ic("plus")+'<span class="t">Add</span></button></div>').join("");
+  $("#pair").classList.add("on");$("#scrim").classList.add("on");AV.pairOpen=true;setTimeout(()=>$("#pairGo").focus(),40);
+  if(AV.live==="on"&&AV.sample){AV.sample("You are ABBY's in-store advisor in Minna. In one warm sentence of under 30 words, plain text, tell the shopper why these add-ons suit what's in their bag. Bag: "+names.join(", ")+". Suggested add-ons: "+pr.map(x=>x.p.name+" ("+x.why+")").join("; ")+". Don't mention prices or discounts.",{cache:false,modelTier:"default"}).then(r=>{if(AV.pairOpen&&r&&r.text)$("#pairWhy").textContent=r.text.replace(/\*\*/g,"").trim()}).catch(()=>{})}}
+function closePair(to){$("#pair").classList.remove("on");$("#scrim").classList.remove("on");AV.pairOpen=false;if(to)location.hash=to}
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-padd]");if(!b||b.classList.contains("done"))return;addToBag(b.dataset.padd,null,1,null,true);b.classList.add("done");b.innerHTML=ic("check")+'<span class="t">Added</span>';if(cur==="bag")renderBag()});
+$("#pairGo").addEventListener("click",()=>closePair("checkout"));$("#pairSkip").addEventListener("click",()=>closePair("checkout"));$("#pairClose").addEventListener("click",()=>closePair());
+$("#scrim").addEventListener("click",()=>{if(AV.pairOpen)closePair()});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gocheckout]");if(g){e.preventDefault();goCheckout()}const a=e.target.closest("[data-askabout]");if(a){openAdv();ask("Tell me about "+byId(a.dataset.askabout).name+" and what goes well with it")}});
+
+
+/* ---------- router ---------- */
+let cur="home";
+function show(v){$$("[data-view]").forEach(s=>s.classList.toggle("on",s.dataset.view===v));cur=v}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||"home";
+  closeSearch();menu(false);sheet(false);if(AV.pairOpen)closePair();document.title="ABBY AXIOM store";
+  let nav=h,scrollTo=null;
+  if(h==="home"||h==="rooms"||h==="visit"||h==="departments"){show("home");if(h!=="home")scrollTo=h}
+  else if(h==="shop"||h.startsWith("shop-")){const c=h==="shop"?"All":h.slice(5);const d=DEPTS.find(x=>x.cat.toLowerCase()===c.toLowerCase());if(c!=="All"&&!d){show("lost")}else{st.cat=d?d.cat:"All";show("shop");renderShop();document.title=(d?d.cat:"Shop all")+" | ABBY Minna"}}
+  else if(h.startsWith("p-")&&byId(h.slice(2))){show("product");renderProduct(h.slice(2))}
+  else if(h==="bag"){show("bag");renderBag();document.title="Your bag | ABBY Minna"}
+  else if(h==="checkout"){show("checkout");renderCheckout();document.title="Checkout | ABBY Minna"}
+  else if(h.startsWith("order-")){show("order");renderOrder(h.slice(6));nav="account"}
+  else if(h==="account"){show("account");renderAccount();document.title="Your account | ABBY Minna"}
+  else if(h==="saved"){show("saved");renderSaved();document.title="Saved | ABBY Minna"}
+  else if(h==="help"){show("help");document.title="Visit and help | ABBY Minna"}
+  else show("lost");
+  $$("[data-nav]").forEach(a=>{if(a.dataset.nav===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(scrollTo){requestAnimationFrame(()=>{const el=document.getElementById(scrollTo);if(el)el.scrollIntoView()})}else window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSearch();menu(false);sheet(false);if(AV.pairOpen)closePair();else if($("#adv").classList.contains("on"))closeAdv()}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openSearch()}});
+addEventListener("storage",e=>{if(e.key==="abby.bag"){bag=store.get("bag",[]).filter(l=>byId(l.id));counts();if(cur==="bag")renderBag()}});
+addEventListener("claude:export",e=>{e.detail.setRows("#shopGrid",P.map(p=>({Name:p.name,Department:p.cat,"Price (₦)":p.price,Availability:p.stock==="in"?"In stock in Minna":"3–5 days",Summary:p.line})))});
+counts();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

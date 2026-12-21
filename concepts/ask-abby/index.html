@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABBY store with Ask ABBY</title>
+<meta name="claude:search" content="A demo online store for ABBY, a household electronics shop in Minna, Niger State. Shoppers browse fridges, washing machines, air conditioners, TVs and kitchen appliances with real product photos, search and filter, compare products, open product pages, pay in parts, fill a cart and walk through a checkout that charges nothing. A shopping helper called Ask ABBY answers typed or spoken questions, suggests gifts, works out inverter loads and adds items to the cart. Clean milk-white store with glass navigation and a sea green accent, Naira prices, warm welcome screen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230D0F0E%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%233fcf86%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F6F7F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wHello" hidden>
+  <div class="card-w">
+    <a class="logo rise" href="#home" aria-label="ABBY" style="margin:0" tabindex="-1">abby<span class="led" aria-hidden="true"></span></a>
+    <h1 class="hello rise" id="wHello"><span id="wHa">Barka da safiya.</span></h1>
+    <p class="lead rise" id="wLine">Welcome to ABBY, home electronics from Minna. Fridges, washers, air conditioning and kitchen things, delivered and fitted by our own team.</p>
+    <div class="rise"><p class="stat"><span class="led" id="wLed"></span><span id="wOpen">The showroom is open until 7pm today.</span></p><div class="bar2" style="margin-top:14px" aria-hidden="true"><b id="wBar"></b></div></div>
+    <div class="acts rise"><button class="btn shine" id="wGo"><span>Start shopping</span></button><button class="btn ghost shine" id="wAsk"><span>Ask ABBY for help</span></button></div>
+  </div>
+</div>
+
+<div class="navwrap"><div class="nav glass shine" id="nav">
+  <a class="logo" href="#home" aria-label="ABBY home">abby<span class="led" aria-hidden="true"></span></a>
+  <nav aria-label="Main"><a href="#shop" data-nav="shop">Shop</a><a href="#shop-deals" data-nav="deals">Deals</a><a href="#compare" data-nav="compare">Compare</a><a href="#home-delivery" data-nav="delivery">Delivery</a></nav>
+  <button class="askpill" id="askTop" aria-haspopup="dialog"><svg class="i" data-i="message-circle"></svg><span>Ask ABBY</span></button>
+  <button class="icon-btn" id="sbtn" aria-label="Search"><svg class="i" data-i="search"></svg></button>
+  <a class="icon-btn bag" href="#cart" id="bag" aria-label="Cart, 0 items"><svg class="i" data-i="shopping-bag"></svg><span class="count num" id="count">0</span></a>
+  <button class="icon-btn menu-btn" id="mbtn" aria-label="Menu" aria-expanded="false"><svg class="i" data-i="menu"></svg></button>
+</div></div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><p style="color:var(--deep-ink);font-weight:600;font-size:1.1rem;letter-spacing:-.02em;max-width:24ch">Home electronics from Minna, delivered, fitted and paid your way.</p></div>
+    <div><h4>Shop</h4><a href="#shop-kitchen">Kitchen</a><a href="#shop-laundry">Laundry</a><a href="#shop-air">Air and cooling</a><a href="#shop-living">Living room and care</a></div>
+    <div><h4>Help</h4><a href="#home-delivery">Delivery and installation</a><a href="#home-tools">Paying in parts</a><a href="#home-tools">Will it run on my inverter?</a><a href="#compare">Compare products</a></div>
+    <div><h4>Visit</h4><p class="small">Showroom in Minna, Niger State. Street address, phone and WhatsApp line go here once ABBY confirms them.</p><p class="small" style="margin-top:8px">Monday to Saturday, 8am to 7pm</p></div>
+  </div>
+  <div class="mark" aria-hidden="true">abby<i></i></div>
+  <div class="base"><p>Website concept for ABBY.</p><p>Products, prices, stock and fees on this page are samples. Checkout charges nothing.</p></div>
+</div></footer>
+
+<div class="tray glass" id="tray" role="region" aria-label="Compare list"><span class="th" id="trayth"></span><span class="small" id="trayt" style="font-weight:500"></span><button class="tlink small" id="trayclear" style="min-height:40px">Clear</button><a class="btn sm dark" href="#compare"><span>Compare</span></a></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="fsheet" role="dialog" aria-modal="true" aria-label="Filters"><div class="scrim" data-close></div><div class="panelx"><div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="font-size:1.6rem">Filters</h2><button class="btn sm" data-close id="fshow"><span>Show results</span></button></div><div id="fbody"></div></div></div>
+<div class="sheet menu" id="msheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="scrim" data-close></div><div class="panelx"><div class="grab"></div>
+ <a href="#shop">Shop everything<svg class="i" data-i="chevron-right"></svg></a><a href="#shop-deals">Deals<svg class="i" data-i="chevron-right"></svg></a><a href="#compare">Compare<svg class="i" data-i="chevron-right"></svg></a><a href="#home-delivery">Delivery and installation<svg class="i" data-i="chevron-right"></svg></a><a href="#home-tools">Pay in parts and inverter check<svg class="i" data-i="chevron-right"></svg></a>
+ <p class="small muted" style="margin-top:18px">Delivering to <b id="mcity" style="color:var(--ink)"></b>. Change it under Delivery.</p></div></div>
+<div class="search-ov" id="sov" role="dialog" aria-modal="true" aria-label="Search"><div class="scrim" data-close></div><div class="box glass"><form class="sfield" id="sform" role="search"><svg class="i" data-i="search"></svg><label class="sr" for="sq">Search ABBY</label><input id="sq" type="search" placeholder="Search fridges, blenders, a gift for mum" autocomplete="off" enterkeyhint="search"><button type="button" class="icon-btn" data-close aria-label="Close search"><svg class="i" data-i="x"></svg></button></form><div class="sres" id="sres"></div></div></div>
+
+<button class="askfab" id="askFab" aria-haspopup="dialog" aria-expanded="false"><span class="led" aria-hidden="true"></span>Ask ABBY</button>
+<aside class="ask" id="askPanel" role="dialog" aria-modal="false" aria-labelledby="askTitle" aria-hidden="true">
+  <div class="ask-head"><b id="askTitle">Ask ABBY</b><span class="ask-state" id="askState"><i></i><span id="askStateT">Getting ready</span></span><button class="icon-btn" id="askClear" aria-label="Start a new chat"><svg class="i" data-i="rotate-ccw"></svg></button><button class="icon-btn" id="askClose" aria-label="Close Ask ABBY"><svg class="i" data-i="x"></svg></button></div>
+  <div class="ask-log" id="askLog" aria-live="polite" aria-relevant="additions"></div>
+  <div class="ask-foot">
+    <form id="askForm"><div class="cbox"><label class="sr" for="askIn">Ask ABBY a question</label><textarea id="askIn" rows="1" placeholder="Ask about a gift, power or delivery" enterkeyhint="send"></textarea><button class="mic" type="button" id="askMic" aria-label="Speak your question" aria-pressed="false" hidden><svg class="i" data-i="mic"></svg></button><button class="send" type="submit" id="askSend" aria-label="Send"><svg class="i" data-i="arrow-up"></svg></button></div></form>
+    <p class="ask-mode" id="askMode"></p>
+  </div>
+</aside>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="ask.js"></script>
+</body>
+</html>

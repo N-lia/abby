@@ -47,6 +47,11 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/studio
           NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/studio
           NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY: ${{ vars.PAYSTACK_PUBLIC_KEY }}
+      # Standalone concept stores, each at its own path
+      - run: |
+          cp -r concepts/ask-abby _site/ask-abby
+          cp -r concepts/minna _site/minna
+          cp -r concepts/axiom _site/axiom
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

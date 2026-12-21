@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d140f">
+<title>ABBY electricals, Minna</title>
+<meta name="claude:search" content="A demo online store for ABBY, a household electricals shop in Minna, Niger State. Shoppers browse fridges, air conditioners, washers and kitchen appliances, filter and search, open product pages, fill a basket and walk through a checkout that charges nothing, then track orders in a demo account. A shopping helper called Ask ABBY answers typed or spoken questions, suggests gifts, compares products and adds them to the basket. Dark green pages with a bright yellow welcome, tall condensed headlines and rounded panels, like a modern appliance retailer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23ffc531'/%3E%3Cpath d='M18 5 9 18h6l-1 9 9-13h-6z' fill='%231c3a10'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="welcome-in">
+    <div class="w-logo"><span>ABBY</span><svg class="i" data-i="zap"></svg></div>
+    <p class="w-greet" id="wGreet">Good day, Minna.</p>
+    <h1 id="wTitle"><span class="hand">Sannu da zuwa</span>Welcome in</h1>
+    <p class="w-sub">We're switching on the lights and setting out today's prices for you.</p>
+    <div class="w-cord" aria-hidden="true"><div class="w-bar"><i id="wBar"></i></div><span id="wStep">Plugging in</span></div>
+    <button class="w-skip" id="wSkip">Go straight to the shop</button>
+  </div>
+</div>
+
+<a class="sr" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <button class="icon-btn" id="menuBtn" aria-label="Browse departments" aria-controls="deptDrawer" aria-expanded="false"><svg class="i" data-i="menu"></svg></button>
+    <a class="logo" href="#home" aria-label="ABBY home">ABBY<svg class="i" data-i="zap"></svg></a>
+    <nav class="top-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#deals">Deals</a>
+      <a href="#help">Help</a>
+    </nav>
+    <form class="top-search" id="topSearch" role="search">
+      <svg class="i" data-i="search"></svg>
+      <label class="sr" for="topQ">Search the store</label>
+      <input id="topQ" type="search" placeholder="Search fridges, fans, blenders" autocomplete="off">
+    </form>
+    <div class="right">
+      <a class="icon-btn hdr-only-mob" href="#shop" aria-label="Search"><svg class="i" data-i="search"></svg></a>
+      <a class="icon-btn" href="#saved" aria-label="Saved items"><svg class="i" data-i="heart"></svg><span class="pip" id="wishPip" hidden>0</span></a>
+      <a class="icon-btn hdr-only-desk" href="#account" aria-label="Your account"><svg class="i" data-i="user"></svg></a>
+      <a class="icon-btn hdr-only-desk" href="#basket" aria-label="Basket"><svg class="i" data-i="shopping-bag"></svg><span class="pip" id="bagPip" hidden>0</span></a>
+    </div>
+  </div>
+</header>
+<p class="notice">Free delivery anywhere in Minna on orders over <b>₦150,000</b>. Same-day if you order by 2pm.</p>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="deptDrawer" aria-label="Departments" aria-hidden="true">
+  <div class="drawer-head"><h2>Departments</h2><button class="icon-btn" data-close aria-label="Close menu"><svg class="i" data-i="x"></svg></button></div>
+  <div id="drawerDepts"></div>
+  <p class="group">Your ABBY</p>
+  <a class="row" href="#account"><span class="dot" style="background:var(--panel3);color:var(--cream)"><svg class="i" data-i="user"></svg></span>Account and orders</a>
+  <a class="row" href="#track"><span class="dot" style="background:var(--panel3);color:var(--cream)"><svg class="i" data-i="truck"></svg></span>Track an order</a>
+  <a class="row" href="#help"><span class="dot" style="background:var(--panel3);color:var(--cream)"><svg class="i" data-i="circle-help"></svg></span>Delivery, returns and help</a>
+</aside>
+<aside class="drawer right" id="filterDrawer" aria-label="Filters" aria-hidden="true">
+  <div class="drawer-head"><h2>Filters</h2><button class="icon-btn" data-close aria-label="Close filters"><svg class="i" data-i="x"></svg></button></div>
+  <div id="filtersMobile"></div>
+  <button class="btn btn-green block" data-close id="filterDone" style="margin-top:12px">Show results</button>
+</aside>
+
+<main class="wrap" id="main" tabindex="-1">
+  <section class="view" id="view-home" aria-label="Home"></section>
+  <section class="view" id="view-shop" aria-label="Shop"></section>
+  <section class="view" id="view-deals" aria-label="Deals"></section>
+  <section class="view" id="view-product" aria-label="Product"></section>
+  <section class="view" id="view-saved" aria-label="Saved items"></section>
+  <section class="view" id="view-basket" aria-label="Basket"></section>
+  <section class="view" id="view-checkout" aria-label="Checkout"></section>
+  <section class="view" id="view-done" aria-label="Order placed"></section>
+  <section class="view" id="view-account" aria-label="Account"></section>
+  <section class="view" id="view-track" aria-label="Track an order"></section>
+  <section class="view" id="view-help" aria-label="Help"></section>
+  <section class="view" id="view-missing" aria-label="Page not found"></section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand">
+        <a class="logo" href="#home" style="margin:0;padding:0">ABBY<svg class="i" data-i="zap"></svg></a>
+        <p>Household electricals for homes across Minna and Niger State, delivered and installed by our own team.</p>
+      </div>
+      <div><h4>Shop</h4><a href="#shop-kitchen">Kitchen</a><a href="#shop-laundry">Laundry</a><a href="#shop-cooling">Cooling and heating</a><a href="#shop-home">Home and living</a><a href="#deals">Deals</a></div>
+      <div><h4>Help</h4><a href="#help">Delivery areas and fees</a><a href="#help-returns">Returns</a><a href="#help-warranty">Warranty and repairs</a><a href="#track">Track an order</a></div>
+      <div><h4>Visit us</h4><a href="#help-contact">Showroom in Minna</a><a href="#help-contact">Opening hours</a><a href="#account">Your account</a></div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year"></span> ABBY, Minna, Niger State.</span>
+      <span>Demo store: products, prices, fees and contact details are samples, and checkout charges nothing.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Main">
+  <a href="#home" aria-label="Home"><svg class="i" data-i="house"></svg></a>
+  <a href="#shop" aria-label="Shop"><svg class="i" data-i="layout-grid"></svg></a>
+  <a href="#deals" aria-label="Deals"><svg class="i" data-i="tag"></svg></a>
+  <a href="#basket" aria-label="Basket"><svg class="i" data-i="shopping-bag"></svg><span class="pip" id="dockPip" hidden>0</span></a>
+  <a href="#account" aria-label="Account"><svg class="i" data-i="user"></svg></a>
+</nav>
+
+<button class="ask-fab" id="askFab" aria-controls="askPanel" aria-expanded="false"><svg class="i" data-i="message-circle"></svg><span>Ask ABBY</span></button>
+<aside class="ask-panel" id="askPanel" aria-label="Ask ABBY" aria-hidden="true">
+  <div class="ask-head">
+    <div><h2>Ask ABBY</h2><p id="askMode">Getting ready</p></div>
+    <button class="icon-btn" id="askClose" aria-label="Close Ask ABBY"><svg class="i" data-i="x"></svg></button>
+  </div>
+  <div class="ask-log" id="askLog" aria-live="polite"></div>
+  <form class="ask-form" id="askForm">
+    <label class="sr" for="askIn">Ask about gifts, products, delivery or prices</label>
+    <textarea id="askIn" rows="1" placeholder="Ask about a gift or product" autocomplete="off"></textarea>
+    <button type="button" class="ask-mic" id="askMic" aria-label="Speak your question" hidden><svg class="i" data-i="mic"></svg></button>
+    <button class="ask-send" id="askSend" aria-label="Send"><svg class="i" data-i="arrow-up"></svg></button>
+  </form>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="t" id="toastText"></span><button id="toastAction" hidden></button></div>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="advisor.js"></script>
+</body>
+</html>
