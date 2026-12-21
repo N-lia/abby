@@ -18,10 +18,10 @@ export function Footer() {
         <section aria-labelledby="f-talk" className="grid gap-4 content-start">
           <p className="logo">abby</p>
           <h2 id="f-talk" className="text-lg max-w-[20ch]">Home appliances and gadgets, delivered with a warranty.</h2>
-          <ul className="grid gap-1">
-            <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={`https://wa.me/${store.whatsapp}`}>WhatsApp {store.whatsappDisplay}</a></li>
-            <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={store.phoneHref}>Call {store.phone}</a></li>
-            <li><a className="tap underline decoration-2 underline-offset-4 decoration-sun" href={`mailto:${store.email}`}>{store.email}</a></li>
+          <ul className="flex flex-wrap gap-2">
+            <li><a className="btn btn-primary btn-sm" href={`https://wa.me/${store.whatsapp}`}>WhatsApp us</a></li>
+            <li><a className="btn btn-sm text-on-brand shadow-[inset_0_0_0_var(--field-width)_var(--on-brand)]" href={store.phoneHref}>Call {store.phone}</a></li>
+            <li><a className="btn btn-sm text-on-brand shadow-[inset_0_0_0_var(--field-width)_var(--on-brand)]" href={`mailto:${store.email}`}>Email us</a></li>
           </ul>
         </section>
         {categoryGroups.map((g) => (

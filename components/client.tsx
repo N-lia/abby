@@ -18,6 +18,7 @@ import {
 } from "@/lib/shop";
 import { popularSearches, searchProducts } from "@/lib/search";
 import { formatPrice } from "@/lib/store";
+import { showToast } from "@/lib/toast";
 import { ApplianceArt, CategoryIcon } from "./ApplianceArt";
 
 /* ── Header cart count ───────────────────────────────────── */
@@ -61,19 +62,18 @@ export function AddToCart({ product, size = "lg" }: { product: Product; size?: "
           t.current = setTimeout(() => {
             cart.add(product.id);
             setState("done");
+            showToast({
+              title: "Added to your cart",
+              text: `${product.brand} ${product.name}, ${formatPrice(product.price)}`,
+              action: { href: "/cart", label: "View cart" },
+            });
           }, 200);
         }}
       >
         {state === "busy" && <span className="spinner" aria-hidden="true" />}
         {state === "done" ? "Add another" : "Add to cart"}
       </button>
-      <p role="status" className="text-sm min-h-[1.5em]">
-        {state === "done" && (
-          <span className="fade-in inline-block">
-            Added to your cart. <Link href="/cart" className="link">Go to cart</Link>
-          </span>
-        )}
-      </p>
+
     </div>
   );
 }
@@ -98,7 +98,7 @@ export function CompareToggle({ product }: { product: Product }) {
         />
         Compare
         {on && (list?.length ?? 0) > 1 && (
-          <Link href="/compare" className="link ml-auto">
+          <Link href="/compare" className="btn btn-soft btn-sm ml-auto">
             Compare {list?.length}
           </Link>
         )}

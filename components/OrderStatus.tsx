@@ -93,7 +93,7 @@ export function OrderDetail({ order: o, isNew }: { order: Order; isNew?: boolean
             <a className="btn btn-primary" href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`Hello ABBY, about order ${o.id}`)}`}>Chat on WhatsApp</a>
             <a className="btn btn-outline" href={store.phoneHref}>Call {store.phone}</a>
           </p>
-          <p><Link className="link" href="/">Continue shopping</Link></p>
+          <p><Link className="btn btn-outline" href="/">Continue shopping</Link></p>
         </section>
       </div>
       </div>

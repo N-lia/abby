@@ -16,6 +16,7 @@
   --color-soft: var(--ink-soft);
   --color-brand: var(--brand);
   --color-on-brand: var(--on-brand);
+  --color-brand-raised: var(--brand-raised);
   --color-on-brand-soft: var(--on-brand-soft);
   --color-sun: var(--sun);
   --color-on-sun: var(--on-sun);
@@ -42,6 +43,7 @@
   --text-xl: var(--fs-xl);
   --text-2xl: var(--fs-2xl);
   --text-3xl: var(--fs-3xl);
+  --text-hero: var(--fs-hero);
 
   --leading-tight: var(--lh-tight);
   --leading-snug: var(--lh-snug);

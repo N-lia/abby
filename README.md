@@ -72,6 +72,13 @@ Direction: a friendly neighbourhood appliance shop. The page greets you (“Hi! 
   - Rows that scroll sideways on phones (category chips, deals).
 - **Illustrations:** each category has a line drawing (`components/ApplianceArt.tsx`) on a soft yellow circle. It is a placeholder until real photos arrive, and also serves as the category icon.
 
+- **Home page structure** (layout ideas taken from a premium appliance store the client shared, with buttons in place of its underlined text links):
+  - A statement hero with search, two buttons and a strip of facts worked out from the catalogue.
+  - Large alternating showcase rows for four picks, each with Add to cart and See full details buttons.
+  - An "after you buy" section.
+  - A "See it working before you buy" visit form that opens WhatsApp with the booking written out.
+  - Adding to the cart shows one confirmation pop-up with "View cart" and "Keep shopping" buttons (`components/Toaster.tsx`).
+
 This round was designed by hand. There was no Taste search, extract or verify, as asked. `design/system.json` and `design/verify/` are kept from the earlier neo-Swiss rounds.
 
 ### Type

@@ -46,6 +46,7 @@
   --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);          /* 24–32 */
   --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);     /* 30–44 */
   --fs-3xl: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);    /* 36–60 */
+  --fs-hero: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);   /* 44–84 statement hero */
   --lh-tight: 1.05;
   --lh-snug: 1.2;
   --lh-body: 1.6;
@@ -94,6 +95,7 @@
   --ink-soft: #3e5348;       /* helper text (7:1+ on every light ground) */
   --brand: #0e5a3a;          /* deep green: links, secondary buttons, footer, help strip */
   --on-brand: #ffffff;
+  --brand-raised: #0b4a30;   /* darker panels inside green blocks (hero facts) */
   --on-brand-soft: #cde5d7;  /* helper text on green */
   --sun: #ffc629;            /* sunny yellow: the main action only, plus small highlights */
   --on-sun: #12261c;

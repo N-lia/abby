@@ -55,8 +55,8 @@ export function AccountView() {
                       <td className="num">{new Date(o.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</td>
                       <td className="num">{formatPrice(o.total)}</td>
                       <td className="text-right whitespace-nowrap">
-                        <Link className="link" href={`/order?id=${o.id}`}>Track</Link>
-                        <button type="button" className="btn btn-quiet text-sm ml-3" onClick={() => o.lines.forEach((l) => byId(l.id) && cart.add(l.id, l.qty))}>
+                        <Link className="btn btn-soft btn-sm" href={`/order?id=${o.id}`}>Track</Link>
+                        <button type="button" className="btn btn-outline btn-sm ml-2" onClick={() => o.lines.forEach((l) => byId(l.id) && cart.add(l.id, l.qty))}>
                           Reorder
                         </button>
                       </td>

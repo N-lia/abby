@@ -140,7 +140,7 @@ export function Header() {
               <a className="btn btn-primary" href={waLink("Hello ABBY, I need help choosing.")} target="_blank" rel="noopener noreferrer">
                 Chat on WhatsApp
               </a>
-              <a className="link justify-self-start" href={store.phoneHref}>Call {store.phone}</a>
+              <a className="btn btn-outline" href={store.phoneHref}>Call {store.phone}</a>
             </div>
           </div>
         </div>

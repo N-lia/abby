@@ -33,6 +33,8 @@ const pairs = [
   ["on-brand", "brand", 4.5, "Text on green (footer, help strip, buttons)"],
   ["on-brand-soft", "brand", 4.5, "Helper text on green"],
   ["focus-on-brand", "brand", 3, "Focus ring on green (UI)"],
+  ["sun", "brand-raised", 4.5, "Yellow figures on hero fact panels"],
+  ["on-brand-soft", "brand-raised", 4.5, "Fact labels on hero fact panels"],
   ["on-sun", "sun", 4.5, "Main button label (Add to cart, Pay)"],
   ["ink", "sun-soft", 4.5, "Deal badge"],
   ["sun", "brand", 3, "Yellow details on green (UI)"],

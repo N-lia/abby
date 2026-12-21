@@ -98,9 +98,9 @@ export default function SupportPage() {
       <section id="contact" className="card grid gap-4 content-start" aria-labelledby="h-con">
         <h2 id="h-con" className="text-xl">Contact</h2>
         <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-5 text-md">
-          <div><dt className="text-sm soft">WhatsApp</dt><dd><a className="link" href={`https://wa.me/${store.whatsapp}`}>{store.whatsappDisplay}</a></dd></div>
-          <div><dt className="text-sm soft">Phone</dt><dd><a className="link" href={store.phoneHref}>{store.phone}</a></dd></div>
-          <div><dt className="text-sm soft">Email</dt><dd><a className="link" href={`mailto:${store.email}`}>{store.email}</a></dd></div>
+          <div><dt className="text-sm soft">WhatsApp</dt><dd className="mt-1"><a className="btn btn-primary btn-sm" href={`https://wa.me/${store.whatsapp}`}>{store.whatsappDisplay}</a></dd></div>
+          <div><dt className="text-sm soft">Phone</dt><dd className="mt-1"><a className="btn btn-outline btn-sm" href={store.phoneHref}>{store.phone}</a></dd></div>
+          <div><dt className="text-sm soft">Email</dt><dd className="mt-1"><a className="btn btn-outline btn-sm" href={`mailto:${store.email}`}>{store.email}</a></dd></div>
           <div><dt className="text-sm soft">Shop</dt><dd>{store.address}<br />{store.hours}</dd></div>
         </dl>
       </section>

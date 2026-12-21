@@ -63,7 +63,7 @@ export function TrackForm() {
               </p>
             </div>
           )}
-          <p className="text-sm"><Link className="link" href="/account">See all orders placed on this device</Link></p>
+          <Link className="btn btn-soft justify-self-start" href="/account">See all orders on this device</Link>
         </form>
       </div>
     </>

@@ -208,7 +208,7 @@ export function CheckoutView() {
           <div className="mt-4"><SummaryTable {...totals} pickup={method === "pickup"} /></div>
         </details>
         <div className="hidden lg:block card !p-4"><SummaryTable {...totals} pickup={method === "pickup"} /></div>
-        <Link href="/cart" className="link text-sm justify-self-start px-2">Change items in your cart</Link>
+        <Link href="/cart" className="btn btn-soft btn-sm justify-self-start">Change items in your cart</Link>
       </aside>
 
       <form className="lg:col-start-1 lg:row-start-1 grid gap-4 min-w-0" noValidate onSubmit={placeOrder} aria-label="Checkout">

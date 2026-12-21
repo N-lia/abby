@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Nunito } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SwRegister } from "@/components/SwRegister";
+import { Toaster } from "@/components/Toaster";
 import { store } from "@/lib/store";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </div>
         <Footer />
+        <Toaster />
         <SwRegister />
       </body>
     </html>
