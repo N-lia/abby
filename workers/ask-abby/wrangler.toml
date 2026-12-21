@@ -1,0 +1,11 @@
+name = "abby-ask"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites allowed to call the helper. Add http://localhost:8080 to test locally.
+ALLOWED_ORIGINS = "https://n-lia.github.io"
+MODEL = "google/gemma-4-31b-it:free"
+
+# The OpenRouter key is a secret, never stored here:
+#   npx wrangler secret put OPENROUTER_API_KEY

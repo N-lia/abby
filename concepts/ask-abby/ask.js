@@ -1,5 +1,5 @@
 /* Ask ABBY: the store's shopping helper, typed or spoken.
-   Live answers come from Claude through the page's sample capability once the viewer allows it.
+   Live answers come from Claude inside Claude, or from the ABBY helper Worker (../shared/ai.js) elsewhere.
    Without it, a script on this page answers from the same catalogue, so the demo always works. */
 {
 const S = window.STORE;
@@ -285,7 +285,7 @@ ta.addEventListener("input", () => { base = ta.value; grow(); });
 function setMode(msg) {
   state.classList.toggle("live", live === "live");
   stateT.textContent = live === "live" ? "Live" : live === "waiting" ? "Getting ready" : "Shop answers";
-  mode.textContent = msg || (live === "live" ? "Answers come from Claude and use only this shop's products." + (dict ? " Tap the microphone to speak." : "") : "Answers come from the shop's own script." + (dict ? " Tap the microphone to speak." : ""));
+  mode.textContent = msg || (live === "live" ? "Live answers that use only this shop's products." + (dict ? " Tap the microphone to speak." : "") : "Answers come from the shop's own script." + (dict ? " Tap the microphone to speak." : ""));
 }
 
 /* ---------- voice ---------- */
@@ -307,7 +307,7 @@ function setupVoice(d) {
 let readyRes; const ready = new Promise(r => readyRes = r);
 setTimeout(() => { if (live === "waiting") { live = "off"; setMode(); readyRes(); } }, 3500);
 (async () => {
-  try { const s = window.claude && typeof window.claude.use === "function" ? await window.claude.use("sample") : null; if (s) { sample = s; live = "live"; } else if (live === "waiting") live = "off"; }
+  try { const s = (window.claude && typeof window.claude.use === "function" ? await window.claude.use("sample") : null) || (window.abbyAI && window.abbyAI.sample); if (s) { sample = s; live = "live"; } else if (live === "waiting") live = "off"; }
   catch (e) { if (live === "waiting") live = "off"; }
   setMode(); readyRes();
 })();

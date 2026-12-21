@@ -1,5 +1,5 @@
 /* Ask ABBY: the store's shopping helper.
-   Live answers come from Claude through the page's sample capability once the viewer allows it.
+   Live answers come from Claude inside Claude, or from the ABBY helper Worker (../shared/ai.js) elsewhere.
    Without it, a script on this page answers from the same catalogue, so the demo always works. */
 {
 const ST = window.STORE;
@@ -281,7 +281,7 @@ async function ask(text) {
     if (!mobile()) ta.focus({ preventScroll: true });
   }
 }
-function setMode() { mode.textContent = liveState === "live" ? "Answers by Claude, using this store's catalogue" : "Answers from the store's own script"; }
+function setMode() { mode.textContent = liveState === "live" ? "Live answers, using this store's catalogue" : "Answers from the store's own script"; }
 form.addEventListener("submit", e => { e.preventDefault(); if (busy) { if (ctrl) ctrl.abort(); return; } ask(ta.value); });
 const grow = () => { ta.style.height = ""; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; };
 ta.addEventListener("input", grow);
@@ -315,7 +315,7 @@ function setupVoice(d) {
 document.querySelectorAll("#askPanel svg[data-i], #askFab svg[data-i]").forEach(s => { s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = window.ICONS[s.dataset.i] || ""; });
 let readyRes; const ready = new Promise(r => readyRes = r);
 (async () => {
-  try { const s = window.claude && typeof window.claude.use === "function" ? await window.claude.use("sample") : null; if (s) { sample = s; liveState = "live"; } else liveState = "off"; }
+  try { const s = (window.claude && typeof window.claude.use === "function" ? await window.claude.use("sample") : null) || (window.abbyAI && window.abbyAI.sample); if (s) { sample = s; liveState = "live"; } else liveState = "off"; }
   catch (e) { liveState = "off"; }
   setMode(); readyRes();
 })();

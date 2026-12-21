@@ -52,6 +52,7 @@ jobs:
           cp -r concepts/ask-abby _site/ask-abby
           cp -r concepts/minna _site/minna
           cp -r concepts/axiom _site/axiom
+          cp -r concepts/shared _site/shared
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

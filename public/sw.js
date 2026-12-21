@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   // The standalone concept stores (concepts/) are separate sites: leave them alone.
-  if (/^(ask-abby|minna|axiom)\//.test(req.url.slice(scope.length))) return;
+  if (/^(ask-abby|minna|axiom|shared)\//.test(req.url.slice(scope.length))) return;
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).catch(async () => (await caches.match(OFFLINE)) || (await caches.match(OFFLINE_ALT)) || Response.error()),

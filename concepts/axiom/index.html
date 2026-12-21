@@ -981,6 +981,7 @@ footer{border-top:1px solid var(--line-d);padding:var(--s8) 0 0;overflow:hidden;
 </div>
 
 
+<script src="../shared/ai.js"></script>
 <script>
 {
 "use strict";
@@ -1311,6 +1312,7 @@ function pairsFor(lines){const inBag=new Set(lines.map(l=>l.id)),score={},why={}
 /* ---------- advisor ---------- */
 const AV={sample:null,dict:null,live:"unknown",busy:false,hist:[],lastIds:[],listening:false,rec:null};
 (async()=>{try{if(window.claude&&claude.use){AV.sample=await claude.use("sample");AV.dict=await claude.use("dictation")}}catch(e){}
+  if(!AV.sample&&window.abbyAI&&window.abbyAI.sample){AV.sample=window.abbyAI.sample;AV.live="on"}
   advMode();setupMic()})();
 function advMode(){const m=$("#advMode");if(AV.live==="on"){m.textContent="Live answers from ABBY's advisor";m.className="live"}else if(AV.sample&&AV.live!=="off"){m.textContent="Live answers once you allow them";m.className=""}else{m.textContent="Demo answers from ABBY's catalogue";m.className=""}}
 function openAdv(){$("#adv").classList.add("on");$("#fab").setAttribute("aria-expanded","true");if(!$("#advLog").children.length)greet();setTimeout(()=>$("#advIn").focus(),60)}
